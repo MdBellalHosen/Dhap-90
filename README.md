@@ -34,7 +34,7 @@
 এখনও নেই:
 
 - Weekly Test 9, 10 ও 11-এর Listening ও Reading (Writing ও Speaking আছে), আর Full Test 2, 3, 4। ওই দিনগুলোতে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
-- General Training, backup, আর আরও পাঁচটা ছোট section (Phase 5)।
+- General Training, ২৫ ও ৫০ মিনিটের ছোট mock, backup, আর আরও পাঁচটা ছোট section (Phase 5)।
 
 **AI-এর অংশ আসল key দিয়ে এখনও পরীক্ষা করা হয়নি।** Code পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা ঠিক উত্তর, ভুল উত্তর, ব্যস্ত থাকা আর বন্ধ থাকা সব অভিনয় করে। আসল AI কত ভালো বিচার করে তা আপনার key বসানোর পরই দেখা যাবে। তাই প্রথমে **Calibration** করে নেওয়া ভালো।
 

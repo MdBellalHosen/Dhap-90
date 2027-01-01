@@ -493,7 +493,7 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 ### 8.1 দেওয়ার ধরন
 - **Full Mock:** Listening → Reading → Writing → Speaking, প্রায় ২ ঘণ্টা ৪৫ মিনিট।
 - **আলাদা part:** চারটার যেকোনো একটা আলাদা করে দেওয়া যাবে। চারটা শেষ হলে overall band আসবে।
-- **Express (২৫ মিনিট) ও Mini (৫০ মিনিট):** ব্যস্ত দিনের জন্য। British Council-ও এই দুই মাপের mock দেয় [38]।
+- **Express (২৫ মিনিট) ও Mini (৫০ মিনিট):** ব্যস্ত দিনের জন্য। British Council-ও এই দুই মাপের mock দেয় [38]। Phase 5-এ।
 - **Full Test 1:** চারটা part-ই আছে। এক বসায় পরপর বা আলাদা আলাদা দিনে দেওয়া যায়। প্রতিটা part-এর শেষ band নিয়ে overall band হয়, কোনটা বাকি সেটাও দেখায়।
 - **Weekly Test (প্রায় ৭৫ মিনিট):** Listening 20 প্রশ্ন, Reading এক passage 13 প্রশ্ন, Writing এক task, Speaking P2। সপ্তাহ 4, 8, 12-এ এর জায়গায় Full Mock। সপ্তাহ ১-এর Writing ও Speaking ছোট, lesson-এর মতো। কোন test-এর কী এখনও বাকি তা অংশ 15-এ।
 - **One Skill:** আগের mock-এর একটা skill আবার দেওয়া, কারণ আসল পরীক্ষাতেও computer test-এর ৬০ দিনের মধ্যে একটা skill আবার দেওয়া যায় [13]।
@@ -693,7 +693,7 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 8 | Spelling and Numbers | নাম, নম্বর, তারিখ, বানান। ৬টা set, Dictation পাতায় | 3, তৈরি |
 | 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা। এখন ৬টা talk, বাক্য ধরে বা একটানা | 4, তৈরি |
 | 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress। এখন ৬টা ধ্বনির জোড়া শুনে চেনা, ১৬টা শব্দের stress, নিজের উচ্চারণ record করে তুলনা | 4, তৈরি |
-| 11 | Speaking Examiner | AI examiner-এর সাথে পূর্ণ interview | 4, তৈরি |
+| 11 | Speaking Examiner | Computer-এর examiner-এর সাথে পূর্ণ interview। প্রশ্নগুলো আগে record করা, উত্তর শুনে নতুন প্রশ্ন বানায় না | 4, তৈরি |
 | 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ। এখন ৩৬টা card, প্রতিটার P3 সহ, আর ১৮টা Part 1 topic | 4, তৈরি |
 | 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল। ৬টা লেখা, A2 থেকে C1 | 3, তৈরি |
 | 14 | Paraphrase Trainer | একই কথা অন্যভাবে। এখন ৪টা set, ৩০টা প্রশ্ন | 4, তৈরি |
@@ -969,7 +969,7 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | 2. Test engine (তৈরি) | সব প্রশ্নের ধরন, mock-এর পর্দা, Listening/Reading score, Placement, Error Log | একটা পূর্ণ Listening ও Reading test দিয়ে সাথে সাথে সঠিক band পাওয়া যায় |
 | 3. শেখার অংশ (তৈরি) | Module 0, 72 grammar lesson, ১,৪৪০ শব্দ ও review, সপ্তাহ ১-এর skill lesson, Weekly Test 1, ছোট practice | Module 0 থেকে Day 7 একটানা করা যায় |
 | 4. AI (তৈরি) | Writing ও Speaking score, calibration, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, Weekly Test 2, 3, 5, 6, 7, Full Mock 1-এর চার part, ১১টা নতুন section | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
-| 5. পূর্ণতা | বাকি ৫টা section, Content Manager, GT mode, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
+| 5. পূর্ণতা | বাকি ৫টা section, Content Manager, GT mode, Express ও Mini mock, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
 
 প্রতিটা phase-এ deploy হবে, তাই শুরু থেকেই ব্যবহার করা যাবে।
 
