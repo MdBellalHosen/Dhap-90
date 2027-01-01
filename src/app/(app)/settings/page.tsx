@@ -65,7 +65,7 @@ export default async function SettingsPage() {
             lang={lang}
             text={{
               en: "One file with everything that is yours: plan, scores, essays, mistakes, words and chat. The sound of your recordings is not in it, only the words.",
-              bn: "আপনার সবকিছু এক file-এ: plan, score, essay, ভুল, শব্দ আর chat। Recording-এর শব্দ থাকে না, শুধু কথাগুলো থাকে।",
+              bn: "আপনার সবকিছু এক file-এ: plan, score, essay, ভুল, শব্দ আর chat। Recording-এর audio থাকে না, শুধু কী বলেছিলেন তা লেখা থাকে।",
             }}
           />
         </p>
