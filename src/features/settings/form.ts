@@ -3,7 +3,7 @@ import { z } from "zod";
 import { isDateString } from "@/lib/dates";
 import type { Text } from "@/lib/i18n";
 
-import { TARGET_BANDS, type UserSettings } from "./types";
+import { type SettingsInput, TARGET_BANDS } from "./types";
 
 const schema = z.object({
   targetBand: z.coerce.number().refine((value) => TARGET_BANDS.includes(value)),
@@ -14,7 +14,7 @@ const schema = z.object({
     .transform((value) => value || null),
 });
 
-export function readSettings(form: FormData): { value: UserSettings } | { error: Text } {
+export function readSettings(form: FormData): { value: SettingsInput } | { error: Text } {
   const result = schema.safeParse({
     targetBand: form.get("targetBand"),
     dayLength: form.get("dayLength"),

@@ -5,12 +5,13 @@ import { sql } from "drizzle-orm";
 import { connect } from "../src/db/connect";
 import { lessons, modules } from "../src/db/schema";
 import { CURRICULUM, MODULES } from "../src/features/plan/curriculum";
+import { seedTests } from "./seed-tests";
 
-/* Safe to run again: it refreshes the plan and never touches progress. */
+/* Safe to run again: it refreshes the plan and the tests, and never touches progress. */
 
 const { db, pool } = connect();
 try {
-  await db.transaction(async (tx) => {
+  const added = await db.transaction(async (tx) => {
     await tx
       .insert(modules)
       .values(
@@ -58,8 +59,9 @@ try {
           tasks: sql`excluded.tasks`,
         },
       });
+    return seedTests(tx);
   });
-  console.log(`Added ${MODULES.length} modules and ${CURRICULUM.length} days.`);
+  console.log(`Added ${MODULES.length} modules and ${CURRICULUM.length} days, and ${added}.`);
 } finally {
   await pool.end();
 }

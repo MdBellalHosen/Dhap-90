@@ -1,5 +1,6 @@
 import "@fontsource-variable/anek-bangla/wght.css";
 import "@fontsource-variable/anek-latin/wght.css";
+import "@fontsource-variable/literata/wght.css";
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";

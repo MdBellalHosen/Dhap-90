@@ -4,11 +4,13 @@ import Link from "next/link";
 import { BandRail } from "@/components/band-rail";
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
+import { countDue } from "@/features/mistakes/queries";
 import { doBothToday, movePlanToToday } from "@/features/plan/actions";
 import { DayView } from "@/features/plan/day-view";
 import { getPlan, type PlanEntry } from "@/features/plan/queries";
 import { canCatchUp, type Situation, situationOn } from "@/features/plan/schedule";
 import { StartForm } from "@/features/plan/start-form";
+import { getScores, latestBand } from "@/features/scores/queries";
 import type { UserSettings } from "@/features/settings/types";
 import { requireUser } from "@/lib/auth/session";
 import { appToday, daysBetween, formatDate } from "@/lib/dates";
@@ -37,11 +39,17 @@ export default async function TodayPage() {
             }}
           />
         </p>
+        {!user.settings.track && <FindLevel lang={lang} />}
         <StartForm lang={lang} today={today} settings={user.settings} />
       </>
     );
   }
 
+  const [scores, mistakesDue] = await Promise.all([getScores(user.id), countDue(user.id)]);
+  const bands = {
+    listening: latestBand(scores, "listening"),
+    reading: latestBand(scores, "reading"),
+  };
   const situation = situationOn(plan, today);
   const byNo = (no: number) => plan[no - 1]!;
 
@@ -49,6 +57,7 @@ export default async function TodayPage() {
     <div className="grid gap-10 lg:grid-cols-[1fr_17rem]">
       <div className="grid gap-10">
         {situation.kind === "missed" && <Missed lang={lang} situation={situation} />}
+        {!user.settings.track && scores.length === 0 && <FindLevel lang={lang} />}
 
         {(situation.kind === "missed" || situation.kind === "today") &&
           situation.today.map((no) => (
@@ -95,7 +104,14 @@ export default async function TodayPage() {
         )}
       </div>
 
-      <Aside lang={lang} plan={plan} settings={user.settings} today={today} />
+      <Aside
+        lang={lang}
+        plan={plan}
+        settings={user.settings}
+        today={today}
+        bands={bands}
+        mistakesDue={mistakesDue}
+      />
     </div>
   );
 }
@@ -140,17 +156,44 @@ function Missed({ lang, situation }: { lang: Lang; situation: Extract<Situation,
   );
 }
 
+function FindLevel({ lang }: { lang: Lang }) {
+  return (
+    <section className="my-6 max-w-2xl border-l-4 border-petrol pl-4">
+      <h2 className="text-xl font-bold">
+        {pick(lang, { en: "Find your level first", bn: "আগে নিজের level জানুন" })}
+      </h2>
+      <p className="mt-1 max-w-prose">
+        <Bi
+          lang={lang}
+          text={{
+            en: "The Placement Test takes about 25 minutes and tells you how to use these 90 days.",
+            bn: "Placement Test-এ প্রায় ২৫ মিনিট লাগে। এই ৯০ দিন কীভাবে কাজে লাগাবেন তা বলে দেবে।",
+          }}
+        />
+      </p>
+      <Link href="/tests" className="link mt-2 inline-block py-1">
+        {pick(lang, { en: "Go to the Placement Test", bn: "Placement Test-এ যান" })}
+      </Link>
+    </section>
+  );
+}
+
 function Aside({
   lang,
   plan,
   settings,
   today,
+  bands,
+  mistakesDue,
 }: {
   lang: Lang;
   plan: PlanEntry[];
   settings: UserSettings;
   today: string;
+  bands: { listening: number | null; reading: number | null };
+  mistakesDue: number;
 }) {
+  const hasBand = bands.listening !== null || bands.reading !== null;
   const mock = plan.find((day) => (day.kind === "full_mock" || day.kind === "final_mock") && !day.done);
   const finished = plan.filter((day) => day.done).length;
   const daysLeft = (date: string) => {
@@ -163,23 +206,43 @@ function Aside({
   return (
     <aside className="grid content-start gap-6 lg:pt-7">
       <section>
-        <h2 className="font-semibold">{pick(lang, { en: "Your band", bn: "আপনার band" })}</h2>
-        <BandRail lang={lang} target={settings.targetBand} />
-        <p className="text-[0.9375rem] text-soft">
-          <Bi
-            lang={lang}
-            text={{
-              en: "Your own score will appear here after the first test.",
-              bn: "প্রথম test-এর পর আপনার score এখানে দেখা যাবে।",
-            }}
-          />
-        </p>
+        {hasBand ? (
+          <>
+            <h2 className="font-semibold">Listening</h2>
+            <BandRail lang={lang} target={settings.targetBand} now={bands.listening} />
+            <h2 className="mt-4 font-semibold">Reading</h2>
+            <BandRail lang={lang} target={settings.targetBand} now={bands.reading} />
+            <Link href="/progress" className="link">
+              {pick(lang, { en: "See all progress", bn: "পুরো অগ্রগতি দেখুন" })}
+            </Link>
+          </>
+        ) : (
+          <>
+            <h2 className="font-semibold">{pick(lang, { en: "Your band", bn: "আপনার band" })}</h2>
+            <BandRail lang={lang} target={settings.targetBand} />
+            <p className="text-[0.9375rem] text-soft">
+              <Bi
+                lang={lang}
+                text={{
+                  en: "Your own score will appear here after the first whole test.",
+                  bn: "প্রথম পুরো test-এর পর আপনার score এখানে দেখা যাবে।",
+                }}
+              />
+            </p>
+          </>
+        )}
       </section>
       <dl className="grid gap-3 border-t border-line pt-4">
         <Fact
           name={pick(lang, { en: "Days finished", bn: "শেষ হয়েছে" })}
           value={pick(lang, { en: `${finished} of 90`, bn: `৯০ দিনের ${num("bn", finished)}` })}
         />
+        {mistakesDue > 0 && (
+          <Fact
+            name={pick(lang, { en: "Mistakes to redo", bn: "আবার করার ভুল" })}
+            value={num(lang, mistakesDue)}
+          />
+        )}
         {mock && mock.date >= today && <Fact name={pick(lang, mock.title)} value={daysLeft(mock.date)} />}
         {settings.examDate && settings.examDate >= today && (
           <Fact

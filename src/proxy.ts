@@ -8,6 +8,7 @@ export function proxy(request: NextRequest) {
   const secret = sessionSecret();
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   if (secret && readToken(token, secret) !== null) return NextResponse.next();
+  if (request.nextUrl.pathname.startsWith("/api/")) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   return NextResponse.redirect(new URL("/login", request.url));
 }
 

@@ -9,10 +9,15 @@ next-env.d.ts
 .env.*
 !.env.example
 
-# books and recordings never go into this repository
+# books and their recordings never go into this repository
 *.pdf
 *.mp3
 *.wav
+# these are our own, made by npm run audio:make
+!public/audio/**/*.mp3
 
 .DS_Store
 npm-debug.log*
+
+# working files of npm run audio:make
+.audio/

@@ -9,12 +9,23 @@
 | Phase | কাজ | অবস্থা |
 |---|---|---|
 | 1 | Login, database, ৯০ দিনের plan, Today, Plan ও Settings page | তৈরি |
-| 2 | Test engine, Listening ও Reading score, placement test, Error Log | বাকি |
+| 2 | Test engine, Listening ও Reading score, placement test, Error Log, Progress, band tool | তৈরি |
 | 3 | Module 0, grammar lesson, vocabulary | বাকি |
 | 4 | Writing ও Speaking-এর AI score, chat box | বাকি |
 | 5 | বাকি section, General Training, backup | বাকি |
 
-Phase 1-এ app আপনার দৈনিক রুটিন চালায়: আজ কী পড়বেন দেখায়, কাজে টিক দেওয়া যায়, দিন বাদ গেলে plan পিছিয়ে নেয়। Lesson আর test নিজে app-এর ভেতরে আসবে পরের phase-গুলোতে। ততদিন নিজের বই থেকে পড়তে হবে।
+এখন app-এ যা করা যায়:
+
+- **Today, Plan:** আজ কী পড়বেন দেখা, কাজে টিক দেওয়া, দিন বাদ গেলে plan পিছিয়ে নেওয়া
+- **Tests:** ৩০ প্রশ্নের Placement Test, আর Full Test 1-এর Listening ও Reading। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে, জমা দিলেই score আর আনুমানিক band
+- **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন
+- **Question types:** ১৬ ধরনের প্রশ্নের কৌশল আর ১৮টা ছোট drill
+- **Mistakes:** প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
+- **Progress, Bands and target, Book scores:** band-এর হিসাব, লক্ষ্যের হিসাব, নিজের বইয়ের test-এর score
+
+এখনও নেই: lesson, vocabulary, Writing ও Speaking test, AI score, chat box। Full Test আছে একটাই। সেটা দেওয়া হয়ে গেলে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
+
+**প্রশ্নগুলো AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে, কিন্তু কোনো শিক্ষক এখনও দেখেননি। কোনো উত্তর ভুল মনে হলে সেটা হতে পারে।
 
 ## সব phase শেষে যা থাকবে
 
@@ -50,7 +61,8 @@ Phase 1-এ app আপনার দৈনিক রুটিন চালায�
 | Database | Neon Postgres, Drizzle ORM |
 | Login | নিজস্ব: scrypt hash আর signed cookie |
 | Hosting | Vercel Hobby |
-| পরে যোগ হবে | Vercel Blob (audio), Gemini ও Groq (AI score, chat), Kokoro TTS |
+| Listening-এর audio | Kokoro TTS দিয়ে একবার বানানো MP3, repo-র ভেতরে |
+| পরে যোগ হবে | Gemini ও Groq (AI score, chat), Vercel Blob (নিজের speaking recording) |
 
 ## যা লাগবে
 
@@ -121,10 +133,23 @@ Browser-এ http://localhost:3000 খুলুন।
 3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
 4. **Environment Variables**-এ ওপরের পাঁচটা মান বসান।
 5. Deploy করুন, তারপর live link-এ login করুন।
+6. Vercel-এর **Settings → Functions**-এ function-এর region আর Neon project-এর region কাছাকাছি রাখুন (বাংলাদেশ থেকে দুটোই Singapore ভালো)। দূরে থাকলে page আর score আসতে দেরি হয়।
 
 কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
 
-নতুন code merge করার পর `drizzle/` folder-এ নতুন file থাকলে `npm run db:migrate` আবার চালাতে হবে। `npm run db:seed` আবার চালালে plan নতুন হয়, আপনার progress মোছে না।
+### নতুন phase merge করার আগে
+
+App live থাকলে **আগে database আপডেট করুন, তারপর merge করুন।** Merge হলেই Vercel নতুন code চালু করে, আর তখন নতুন table না থাকলে app error দেখাবে। নিজের PC-তে, `.env.local`-এ Neon-এর `DATABASE_URL` রেখে:
+
+```bash
+git fetch
+git checkout phase-2-test-engine
+npm install
+npm run db:migrate
+npm run db:seed
+```
+
+এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan আর test নতুন হয়, আপনার progress, উত্তর ও score থেকে যায়।
 
 ### Email বা password বদলানো
 
@@ -145,30 +170,47 @@ Browser-এ http://localhost:3000 খুলুন।
 |---|---|
 | `npm run dev` | নিজের PC-তে চালানো |
 | `npm run build` | Production build |
-| `npm test` | Login, plan ও তারিখের নিয়মের test |
+| `npm test` | Login, plan, marking, band ও content-এর test |
 | `npm run typecheck` | TypeScript-এর ভুল ধরা |
 | `npm run lint` | Code-এর নিয়ম দেখা |
 | `npm run admin:hash` | Password-এর hash |
 | `npm run db:migrate` | Database-এর গঠন আপডেট |
-| `npm run db:seed` | ৯০ দিনের plan database-এ ঢোকানো |
+| `npm run db:seed` | ৯০ দিনের plan ও সব test database-এ ঢোকানো |
 | `npm run db:generate` | `schema.ts` বদলালে নতুন migration বানানো |
+| `npm run content:check` | সব test-এর প্রশ্ন, উত্তর, প্রমাণ ও audio মিলিয়ে দেখা |
+| `npm run audio:make` | Listening script থেকে MP3 বানানো (শুধু script বদলালে লাগে) |
 
 ## Folder
 
 ```
 Dhap-90/
+  content/            সব test-এর লেখা: passage, script, প্রশ্ন, উত্তর, ব্যাখ্যা
   drizzle/            database migration
-  scripts/            migrate, seed, admin-hash
+  public/audio/       Listening-এর MP3
+  scripts/            migrate, seed, admin-hash, content-check, audio
   src/
     app/              page আর login
     components/       Band Rail, menu, form
     db/               schema ও connection
     features/
       plan/           ৯০ দিনের curriculum, schedule-এর নিয়ম
+      tests/          marking, band, পরীক্ষার পর্দা (player/), ফল (result/)
+      mistakes/       Error Log
+      practice/       ১৬ ধরনের প্রশ্নের কৌশল
+      scores/         Progress, band tool, বইয়ের score
       settings/
     lib/              login, ভাষা, তারিখ
   tests/
 ```
+
+## নতুন test যোগ করা
+
+1. `content/drills/` বা `content/tests/`-এ আগের কোনো file দেখে নতুন test লিখুন, তারপর `content/index.ts`-এ যোগ করুন। Passage, প্রশ্ন ও audio নিজের হতে হবে।
+2. Listening হলে `npm run audio:make`। এর জন্য Python, ffmpeg আর Kokoro-র দুটো file লাগে, কোথায় পাবেন তা `scripts/make_audio.py`-র শুরুতে লেখা।
+3. `npm run content:check` আর `npm test`। Error থাকলে `db:seed` চলবে না।
+4. `npm run db:seed`
+
+যে test একবার দেওয়া হয়েছে তার প্রশ্ন বদলাবেন না, নতুন `id` দিয়ে নতুন test বানান।
 
 ## Free রাখার নিয়ম
 
@@ -186,8 +228,11 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | সমস্যা | সমাধান |
 |---|---|
 | "The app is not set up yet" | যে নামগুলো দেখাচ্ছে সেগুলো Vercel-এ ঠিক করে redeploy |
-| "The database did not answer" | `DATABASE_URL` দেখুন, `npm run db:migrate` চালান |
-| "The lessons are not in the database yet" | `npm run db:seed` চালান |
+| "The database did not answer" | `DATABASE_URL` দেখুন। নতুন code merge করার পর হলে `npm run db:migrate` আর `npm run db:seed` চালান |
+| "The lessons are not in the database yet", "The tests are not in the database yet" | `npm run db:seed` চালান |
+| Listening-এ "The browser paused the sound" | **Continue the recording** চাপুন। Page refresh করলে browser শব্দ আটকায় |
+| পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
+| ঠিক উত্তরকে ভুল ধরেছে | Result page-এ **My answer is also right** চাপুন, score আবার হিসাব হবে |
 | "Too many wrong tries" | ৫ বার ভুল হলে ১৫ মিনিট বন্ধ থাকে, অপেক্ষা করুন |
 | প্রথম page খুলতে দেরি | Neon ঘুম থেকে জাগছে, আবার চেষ্টা করুন |
 
@@ -195,7 +240,8 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 
 - Cambridge IELTS বা অন্য কোনো বইয়ের PDF, passage, প্রশ্ন বা audio এই repo-তে যোগ করবেন না, repo private হলেও। `.gitignore`-এ `*.pdf` থাকবে।
 - বই থেকে নেওয়া হয়েছে শুধু কাঠামোর হিসাব (PRD, অংশ 5)।
-- সব test নতুন লেখা। বাইরের উৎসের নাম ও licence **Credits** page-এ থাকবে।
+- `public/audio/`-র MP3 আমাদের নিজের script থেকে [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) দিয়ে বানানো।
+- সব test নতুন লেখা। বাইরের উৎস থেকে কিছু নিলে তার নাম ও licence **Credits** page-এ থাকবে।
 - নিজের বইয়ের test-এর score **Book Score Log**-এ রাখুন।
 
 ## Score নিয়ে

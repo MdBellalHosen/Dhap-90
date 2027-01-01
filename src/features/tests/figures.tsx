@@ -1,0 +1,152 @@
+import type { FigureId } from "./types";
+
+/* Plans and diagrams, drawn so that they follow the theme and the text size. */
+
+const TITLES: Record<FigureId, string> = {
+  "ashmere-park":
+    "Map of Ashmere Park. Reception is at the bottom, in the middle, with the car park to its left. From Reception the main path runs north to a crossroads, and on to a lake. At the crossroads one path goes west and one goes east. The east path crosses a stream by a bridge. A is between the car park and Reception. B is at the far end of the west path. C is on the north side of the west path. D is at the crossroads, on the north-east corner. E is on the south side of the east path, before the stream. F is on the east path, beyond the bridge. G is on the north shore of the lake. H is on the west shore of the lake.",
+  "harbour-museum":
+    "Plan of a museum. The entrance is at the bottom, in the middle, and a round hall is in the centre. A is the room to the left of the entrance. B is the room to the right of the entrance. The ship gallery is on the left of the hall. C is on the right of the hall. The stairs are at the back, in the middle. D is the back corner to the left of the stairs. E is the back corner to the right of the stairs.",
+  "drip-irrigation":
+    "Diagram of a drip system. 1 is a container on a platform about two metres high. Water leaves it through 2, a small box on the pipe. 3 is the pipe that runs along the edge of the field. Narrow tubes lead off it between the plants. 4 is a small hole in a tube beside a plant, with a drop of water coming out.",
+};
+
+function Spot({ x, y, children }: { x: number; y: number; children: string }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r="17" className="fill-petrol" />
+      <text x={x} y={y + 7} textAnchor="middle" className="fill-on-petrol text-[20px] font-bold">
+        {children}
+      </text>
+    </g>
+  );
+}
+
+function Label({ x, y, children, anchor = "middle" }: { x: number; y: number; children: string; anchor?: "middle" | "start" | "end" }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} className="fill-ink text-[17px] font-semibold">
+      {children}
+    </text>
+  );
+}
+
+function Park() {
+  return (
+    <svg viewBox="0 0 600 420" role="img" aria-label={TITLES["ashmere-park"]} className="w-full">
+      <rect x="1" y="1" width="598" height="418" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* lake and stream */}
+      <ellipse cx="300" cy="130" rx="125" ry="62" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <path d="M420 148 C470 180 440 230 452 280 S480 370 462 418" className="fill-none stroke-petrol" strokeWidth="9" opacity="0.45" />
+      <Label x={300} y={136}>Lake</Label>
+      <Label x={490} y={385} anchor="start">Stream</Label>
+      {/* paths */}
+      <path
+        d="M300 350 V198 M300 280 H95 M300 280 H560"
+        className="fill-none stroke-soft"
+        strokeWidth="9"
+        strokeDasharray="2 0"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <path d="M432 266 h40 M432 294 h40" className="stroke-ink" strokeWidth="4" />
+      <Label x={484} y={314} anchor="start">Bridge</Label>
+      {/* buildings */}
+      <rect x="252" y="352" width="96" height="44" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <Label x={300} y={380}>Reception</Label>
+      <rect x="38" y="340" width="118" height="58" rx="3" className="fill-mist stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <Label x={97} y={375}>Car park</Label>
+      {/* north */}
+      <path d="M556 70 V28 M556 28 l-9 14 M556 28 l9 14" className="fill-none stroke-ink" strokeWidth="3" strokeLinecap="round" />
+      <Label x={556} y={92}>N</Label>
+      <Spot x={204} y={368}>A</Spot>
+      <Spot x={70} y={280}>B</Spot>
+      <Spot x={190} y={246}>C</Spot>
+      <Spot x={334} y={246}>D</Spot>
+      <Spot x={400} y={314}>E</Spot>
+      <Spot x={535} y={246}>F</Spot>
+      <Spot x={300} y={42}>G</Spot>
+      <Spot x={146} y={130}>H</Spot>
+    </svg>
+  );
+}
+
+function Museum() {
+  return (
+    <svg viewBox="0 0 600 420" role="img" aria-label={TITLES["harbour-museum"]} className="w-full">
+      <rect x="20" y="20" width="560" height="360" className="fill-sheet stroke-ink" strokeWidth="4" />
+      {/* walls */}
+      <path
+        d="M215 380 V270 H20 M385 380 V270 H580 M20 145 H190 V20 M580 145 H410 V20"
+        className="fill-none stroke-ink"
+        strokeWidth="3"
+      />
+      {/* doors */}
+      <path d="M215 345 V310 M385 345 V310 M190 110 V75 M410 110 V75" className="stroke-sheet" strokeWidth="7" />
+      <path d="M262 380 H338" className="stroke-sheet" strokeWidth="9" />
+      <circle cx="300" cy="200" r="72" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <Label x={300} y={206}>Hall</Label>
+      {/* stairs */}
+      <path d="M255 30 H345 M255 42 H345 M255 54 H345 M255 66 H345 M255 78 H345" className="stroke-soft" strokeWidth="3" />
+      <Label x={300} y={106}>Stairs</Label>
+      <Label x={108} y={214}>Ship gallery</Label>
+      <path d="M300 412 V392 M300 392 l-8 9 M300 392 l8 9" className="fill-none stroke-ink" strokeWidth="3" strokeLinecap="round" />
+      <Label x={352} y={409}>Entrance</Label>
+      <Spot x={118} y={328}>A</Spot>
+      <Spot x={482} y={328}>B</Spot>
+      <Spot x={482} y={208}>C</Spot>
+      <Spot x={104} y={82}>D</Spot>
+      <Spot x={496} y={82}>E</Spot>
+    </svg>
+  );
+}
+
+function Drip() {
+  const plants = [250, 350, 450, 550];
+  return (
+    <svg viewBox="0 0 640 380" role="img" aria-label={TITLES["drip-irrigation"]} className="w-full">
+      <rect x="1" y="1" width="638" height="378" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* platform and container */}
+      <path d="M40 320 V170 H150 V320 M40 245 L150 170 M40 320 L150 245" className="fill-none stroke-soft" strokeWidth="4" />
+      <rect x="45" y="80" width="100" height="88" rx="8" className="fill-petrol-wash stroke-ink" strokeWidth="3" />
+      <path d="M47 105 H143" className="stroke-petrol" strokeWidth="3" />
+      {/* pipe, with the small box on it */}
+      <path d="M120 168 V205 H195 V330 H620" className="fill-none stroke-petrol" strokeWidth="11" strokeLinejoin="round" />
+      <rect x="144" y="190" width="34" height="30" rx="4" className="fill-sheet stroke-ink" strokeWidth="3" />
+      <path d="M150 198 L172 212 M150 212 L172 198" className="stroke-ink" strokeWidth="2" />
+      {/* narrow tubes and plants */}
+      {plants.map((x) => (
+        <g key={x}>
+          <path d={`M${x} 325 V120`} className="stroke-petrol" strokeWidth="4" />
+          {[150, 215, 280].map((y) => (
+            <g key={y}>
+              <path
+                d={`M${x + 30} ${y + 18} V${y - 4} M${x + 30} ${y + 4} C${x + 18} ${y} ${x + 16} ${y - 12} ${x + 18} ${y - 14} C${x + 28} ${y - 12} ${x + 30} ${y - 4} ${x + 30} ${y + 2} C${x + 42} ${y - 2} ${x + 44} ${y - 12} ${x + 42} ${y - 16} C${x + 32} ${y - 12} ${x + 30} ${y - 4} ${x + 30} ${y + 2}`}
+                className="fill-petrol-wash stroke-ink"
+                strokeWidth="2"
+              />
+              <circle cx={x} cy={y + 10} r="4.5" className="fill-sheet stroke-ink" strokeWidth="2" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M362 234 c6 8 6 13 0 13 s-6 -5 0 -13" className="fill-petrol" />
+      {/* labels */}
+      <Spot x={95} y={45}>1</Spot>
+      <path d="M95 62 V78" className="stroke-ink" strokeWidth="2" />
+      <Spot x={225} y={185}>2</Spot>
+      <path d="M208 190 L180 200" className="stroke-ink" strokeWidth="2" />
+      <Spot x={300} y={358}>3</Spot>
+      <Spot x={400} y={258}>4</Spot>
+      <path d="M384 251 L355 229" className="stroke-ink" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function Figure({ id }: { id: FigureId }) {
+  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "drip-irrigation": Drip }[id];
+  return (
+    <figure className="max-w-2xl">
+      <Drawing />
+    </figure>
+  );
+}

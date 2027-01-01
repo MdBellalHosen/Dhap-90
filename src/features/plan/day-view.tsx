@@ -36,22 +36,22 @@ export function DayView({ lang, day, short }: { lang: Lang; day: PlanEntry; shor
       <p className={`mt-3 mb-3 ${day.done ? "font-semibold text-petrol" : ""}`} role="status">
         {pick(lang, progress)}
       </p>
-      <TaskList lang={lang} dayNo={day.dayNo} tasks={day.tasks} tasksDone={day.tasksDone} short={short} />
+      <TaskList lang={lang} dayNo={day.dayNo} tasks={day.tasks} tasksDone={day.tasksDone} short={short} isTest={isTest} />
       <p className="mt-3 max-w-prose text-[0.9375rem] text-soft">
         {isTest ? (
           <Bi
             lang={lang}
             text={{
-              en: "Tests inside the app are still being built. Until then, take one from your own book and time yourself.",
-              bn: "App-এর ভেতরের test এখনও তৈরি হচ্ছে। ততদিন নিজের বই থেকে সময় ধরে test দিন।",
+              en: "Full Test 1 has Listening and Reading. After you have taken it, use a test from your own book and add the result under Book scores. Writing and Speaking tests are still being built: for now, do those from your book as well.",
+              bn: "Full Test 1-এ Listening আর Reading আছে। সেটা দেওয়া হয়ে গেলে নিজের বই থেকে test দিন, আর ফল \"বইয়ের score\"-এ যোগ করুন। Writing আর Speaking test এখনও তৈরি হচ্ছে, আপাতত ওগুলোও বই থেকে করুন।",
             }}
           />
         ) : (
           <Bi
             lang={lang}
             text={{
-              en: "Lessons inside the app are still being built. Until then, study these topics from your own books and mark each one here.",
-              bn: "App-এর ভেতরের lesson এখনও তৈরি হচ্ছে। ততদিন নিজের বই থেকে এই topic-গুলো পড়ুন, আর শেষ হলে এখানে চিহ্ন দিন।",
+              en: "Lessons inside the app are still being built. Until then, study these topics from your own books, use the drills under Question types, and mark each task here.",
+              bn: "App-এর ভেতরের lesson এখনও তৈরি হচ্ছে। ততদিন নিজের বই থেকে topic-গুলো পড়ুন, \"প্রশ্নের ধরন\" থেকে drill করুন, আর শেষ হলে এখানে চিহ্ন দিন।",
             }}
           />
         )}
