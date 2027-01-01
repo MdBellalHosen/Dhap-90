@@ -7,9 +7,10 @@ const MIN_LENGTH = 10;
 
 /** Asks without showing what is typed. */
 function ask(question: string): Promise<string> {
-  process.stdout.write(question);
   const silent = new Writable({ write: (_chunk, _encoding, done) => done() });
   const reader = createInterface({ input: process.stdin, output: silent, terminal: process.stdin.isTTY });
+  // Only ask once the terminal has stopped echoing, or fast typing would show.
+  process.stdout.write(question);
   return new Promise((resolve) => {
     let answer = "";
     reader.once("line", (line) => {
