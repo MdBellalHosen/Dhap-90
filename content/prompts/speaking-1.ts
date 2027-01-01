@@ -93,7 +93,7 @@ Let's talk about time. Are you usually on time? | সময় নিয়ে �
 How do you feel when other people are late? | অন্যরা দেরি করলে কেমন লাগে?
 Do you wear a watch? | ঘড়ি পরেন?
 Is there something you never have enough time for? | এমন কিছু কি আছে যার জন্য কখনো সময় পান না?`),
-  // Added in Phase 5.
+  // Everyday topics that come up again and again.
   topic("birthdays", "people", ["Birthdays", "জন্মদিন"], `
 Let's talk about birthdays. How do people in your family celebrate a birthday? | জন্মদিন নিয়ে কথা বলি। আপনার পরিবারে জন্মদিন কীভাবে পালন হয়?
 Did you enjoy your birthdays when you were a child? | ছোটবেলায় জন্মদিন কি ভালো লাগত?
