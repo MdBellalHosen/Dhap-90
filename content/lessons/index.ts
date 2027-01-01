@@ -17,8 +17,9 @@ import { SKILLS_01 } from "./skills-01";
 import { SKILLS_02 } from "./skills-02";
 import { SKILLS_03 } from "./skills-03";
 import { SKILLS_04 } from "./skills-04";
+import { SKILLS_GT } from "./skills-gt";
 
 const GRAMMAR = [GRAMMAR_01, GRAMMAR_02, GRAMMAR_03, GRAMMAR_04, GRAMMAR_05, GRAMMAR_06, GRAMMAR_07, GRAMMAR_08, GRAMMAR_09, GRAMMAR_10, GRAMMAR_11, GRAMMAR_12].flat();
 
 /** Every lesson, in the order it is taken. */
-export const LESSONS: Lesson[] = [...MODULE_0, ...GRAMMAR, ...SKILLS_01, ...SKILLS_02, ...SKILLS_03, ...SKILLS_04];
+export const LESSONS: Lesson[] = [...MODULE_0, ...GRAMMAR, ...SKILLS_01, ...SKILLS_02, ...SKILLS_03, ...SKILLS_04, ...SKILLS_GT];

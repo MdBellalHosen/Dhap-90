@@ -9,29 +9,48 @@ import { StartWork } from "@/features/prompts/start";
 import { bandRange } from "@/features/scoring/feedback-view";
 import { discardAttempt } from "@/features/tests/actions";
 import { paperName, partsName, SKILL_NAMES, TRACK_NAMES } from "@/features/tests/labels";
-import { lastOf, mockBand, nextPaper, PAPERS } from "@/features/tests/mock";
+import { lastOf, mockBand, nextPaper, PAPERS, versionOf } from "@/features/tests/mock";
 import { type FinishedAttempt, getFinished, getTests, getUnfinished, type TestSummary } from "@/features/tests/queries";
 import { StartButton } from "@/features/tests/start-button";
 import { secondsAllowed } from "@/features/tests/timing";
-import type { ExamSkill } from "@/features/tests/types";
+import { examOf } from "@/features/settings/types";
+import type { Exam, ExamSkill } from "@/features/tests/types";
 import { requireUser } from "@/lib/auth/session";
 import { band, type Lang, num, pick, type Text } from "@/lib/i18n";
 import { getLang } from "@/lib/prefs";
 
 export const metadata: Metadata = { title: "Tests" };
 
-/** What is still missing in a weekly test, or what is special about it. */
-function weeklyNote(test: TestSummary): Text {
+const FULL_NOTE: Text = {
+  en: "The exam, 2 hours and 45 minutes. Take the papers one after the other, or on two days. Keep each test for its day in the plan: it is only new once.",
+  bn: "পুরো পরীক্ষা, ২ ঘণ্টা ৪৫ মিনিট। Paper-গুলো পরপর দিন, বা দুই দিনে। প্রতিটা test plan-এর নিজের দিনের জন্য রাখুন: নতুন থাকে একবারই।",
+};
+
+const ACADEMIC_ONLY: Text = {
+  en: "This test has no General Training version yet, so Reading and Writing Task 1 are Academic.",
+  bn: "এই test-এর General Training version এখনও নেই, তাই Reading আর Writing Task 1 এখানে Academic।",
+};
+
+function noteOf(test: TestSummary, exam: Exam): Text {
+  if (test.kind === "full") {
+    const academic = exam === "general" && versionOf(test, "reading", exam) === "academic";
+    return academic ? { en: `${FULL_NOTE.en} ${ACADEMIC_ONLY.en}`, bn: `${FULL_NOTE.bn} ${ACADEMIC_ONLY.bn}` } : FULL_NOTE;
+  }
+  if (test.kind === "short") {
+    return test.writing.length > 0
+      ? {
+          en: "All four skills in about 50 minutes, for a day without time for more.",
+          bn: "চারটা skill-ই প্রায় ৫০ মিনিটে, যেদিন এর বেশি সময় নেই।",
+        }
+      : {
+          en: "Listening and Reading in about 25 minutes.",
+          bn: "প্রায় ২৫ মিনিটে Listening আর Reading।",
+        };
+  }
   if (test.id === "weekly-1") {
     return {
       en: "Easier than the exam: it checks what the first week taught. Writing and Speaking for that day are lessons in the plan.",
       bn: "পরীক্ষার চেয়ে সহজ: প্রথম সপ্তাহে যা শিখলেন সেটাই দেখে। ওই দিনের Writing আর Speaking আছে plan-এর lesson হিসেবে।",
-    };
-  }
-  if (test.sections.length === 0) {
-    return {
-      en: "Listening and Reading for this week are not in the app yet. Take them from your own book, and add the result under Book scores.",
-      bn: "এই সপ্তাহের Listening আর Reading এখনও app-এ নেই। নিজের বই থেকে দিন, আর ফল \"বইয়ের score\"-এ যোগ করুন।",
     };
   }
   return {
@@ -51,9 +70,9 @@ export default async function TestsPage() {
   const placement = tests.find((test) => test.kind === "placement");
   const weekly = tests.filter((test) => test.kind === "weekly");
   const full = tests.filter((test) => test.kind === "full");
+  const short = tests.filter((test) => test.kind === "short");
   const own = tests.filter((test) => test.own);
-  // Open at the first week that is not done yet.
-  const openWeek = weekly.find((test) => papersOf(test).some((paper) => !lastOf(finished, test.id, paper)))?.id;
+  const exam = examOf(user.settings);
   const names = new Map(
     (
       await getPrompts(getDb(), unfinished.filter((one) => one.testId === "bank").flatMap((one) => one.prompts?.slice(-1) ?? []))
@@ -134,22 +153,21 @@ export default async function TestsPage() {
         </section>
       )}
 
-      {full.map((test) => (
-        <section key={test.id}>
-          <h2 className="text-2xl font-bold">{pick(lang, test.title)}</h2>
+      {full.length > 0 && (
+        <section>
+          <h2 className="text-2xl font-bold">{pick(lang, { en: "Full tests", bn: "পুরো test" })}</h2>
           <p className="mt-2 max-w-prose">
             <Bi
               lang={lang}
               text={{
-                en: "All four papers of the exam, 2 hours and 45 minutes. Take them one after the other, or on two days. Keep it for a day when you can sit down as in the exam.",
-                bn: "পরীক্ষার চারটা paper-ই, ২ ঘণ্টা ৪৫ মিনিট। পরপর দিন, বা দুই দিনে। পরীক্ষার মতো বসে দিতে পারবেন এমন দিনের জন্য রাখুন।",
+                en: "Four papers, then an overall band. In the plan they come on Days 28, 56, 84 and 90.",
+                bn: "চারটা paper, তারপর overall band। Plan-এ আসে দিন ২৮, ৫৬, ৮৪ আর ৯০-এ।",
               }}
             />
           </p>
-          <Papers lang={lang} test={test} finished={finished} />
-          <Overall lang={lang} test={test} finished={finished} />
+          <TestList lang={lang} tests={full} finished={finished} exam={exam} />
         </section>
-      ))}
+      )}
 
       {weekly.length > 0 && (
         <section>
@@ -163,28 +181,23 @@ export default async function TestsPage() {
               }}
             />
           </p>
-          <div className="mt-3 divide-y divide-line border-y border-line">
-            {weekly.map((test) => {
-              const papers = papersOf(test);
-              const done = papers.filter((paper) => lastOf(finished, test.id, paper)).length;
-              return (
-                <details key={test.id} open={test.id === openWeek}>
-                  <summary className="flex min-h-13 items-center justify-between gap-4 py-2">
-                    <span className="text-lg font-semibold">{pick(lang, test.title)}</span>
-                    <span className="text-soft tabular-nums">
-                      {num(lang, done)} / {num(lang, papers.length)}
-                    </span>
-                  </summary>
-                  <div className="pb-5">
-                    <Papers lang={lang} test={test} finished={finished} />
-                    <p className="mt-3 max-w-prose text-soft">
-                      <Bi lang={lang} text={weeklyNote(test)} />
-                    </p>
-                  </div>
-                </details>
-              );
-            })}
-          </div>
+          <TestList lang={lang} tests={weekly} finished={finished} exam={exam} />
+        </section>
+      )}
+
+      {short.length > 0 && (
+        <section>
+          <h2 className="text-2xl font-bold">{pick(lang, { en: "Short tests", bn: "ছোট test" })}</h2>
+          <p className="mt-2 max-w-prose">
+            <Bi
+              lang={lang}
+              text={{
+                en: "For a busy day. They are not part of the plan, so take them whenever you like.",
+                bn: "ব্যস্ত দিনের জন্য। এগুলো plan-এর অংশ নয়, তাই যখন খুশি দিন।",
+              }}
+            />
+          </p>
+          <TestList lang={lang} tests={short} finished={finished} exam={exam} />
         </section>
       )}
 
@@ -251,20 +264,49 @@ const papersOf = (test: TestSummary): ExamSkill[] =>
       : test.sections.some((section) => section.skill === paper),
   );
 
-function Papers({ lang, test, finished }: { lang: Lang; test: TestSummary; finished: FinishedAttempt[] }) {
+type Shown = { lang: Lang; finished: FinishedAttempt[]; exam: Exam };
+
+/** One line for each test. The first one that is not done is open. */
+function TestList({ tests, ...shown }: Shown & { tests: TestSummary[] }) {
+  const { lang, finished, exam } = shown;
+  const done = (test: TestSummary) => papersOf(test).filter((paper) => lastOf(finished, { test, exam }, paper)).length;
+  const next = tests.find((test) => done(test) < papersOf(test).length)?.id;
   return (
-    <div className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-sheet">
-      {papersOf(test).map((paper) => (
-        <Paper key={paper} lang={lang} test={test} paper={paper} last={lastOf(finished, test.id, paper)} />
-      ))}
+    <div className="mt-3 divide-y divide-line border-y border-line">
+      {tests.map((test) => {
+        const overall = test.kind === "full" ? mockBand(finished, { test, exam }) : null;
+        return (
+          <details key={test.id} open={test.id === next}>
+            <summary className="flex min-h-13 items-center justify-between gap-4 py-2">
+              <span className="text-lg font-semibold">{pick(lang, test.title)}</span>
+              <span className={overall === null ? "text-soft tabular-nums" : "font-semibold"}>
+                {overall === null
+                  ? `${num(lang, done(test))} / ${num(lang, papersOf(test).length)}`
+                  : pick(lang, { en: `Band ${band(lang, overall)}`, bn: `Band ${band(lang, overall)}` })}
+              </span>
+            </summary>
+            <div className="pb-6">
+              <div className="mt-1 divide-y divide-line overflow-hidden rounded-xl border border-line bg-sheet">
+                {papersOf(test).map((paper) => (
+                  <Paper key={paper} {...shown} test={test} paper={paper} last={lastOf(finished, { test, exam }, paper)} />
+                ))}
+              </div>
+              {test.kind === "full" && <Overall {...shown} test={test} />}
+              <p className="mt-3 max-w-prose text-soft">
+                <Bi lang={lang} text={noteOf(test, exam)} />
+              </p>
+            </div>
+          </details>
+        );
+      })}
     </div>
   );
 }
 
 /** The overall band, or what is still missing for it. */
-function Overall({ lang, test, finished }: { lang: Lang; test: TestSummary; finished: FinishedAttempt[] }) {
-  const overall = mockBand(finished, test.id);
-  const next = nextPaper(finished, test.id);
+function Overall({ lang, test, finished, exam }: Shown & { test: TestSummary }) {
+  const overall = mockBand(finished, { test, exam });
+  const next = nextPaper(finished, { test, exam });
   if (overall !== null) {
     return (
       <p className="mt-4 max-w-prose">
@@ -301,24 +343,29 @@ function Overall({ lang, test, finished }: { lang: Lang; test: TestSummary; fini
 function Paper({
   lang,
   test,
+  exam,
   paper,
   last,
 }: {
   lang: Lang;
   test: TestSummary;
+  exam: Exam;
   paper: ExamSkill;
   last?: FinishedAttempt;
 }) {
   const name = SKILL_NAMES[paper];
   const work = paper === "writing" || paper === "speaking";
-  const sections = test.sections.filter((section) => section.skill === paper);
+  const version = versionOf(test, paper, exam);
+  const general = version === "general";
+  const sections = test.sections.filter((section) => section.skill === paper && (section.exam === "general") === general);
+  const tasks = general ? test.writingGeneral : test.writing;
   const questions = sections.reduce((sum, section) => sum + section.questions, 0);
   const minutes = Math.round((secondsAllowed(paper, "test", sections) ?? 0) / 60);
   const about: Text =
     paper === "writing"
-      ? test.writing.length === 2
+      ? tasks.length === 2
         ? { en: "Task 1 and Task 2, 60 minutes", bn: "Task 1 ও Task 2, ৬০ মিনিট" }
-        : test.writing[0]!.startsWith("w1")
+        : !tasks[0]!.startsWith("w2")
           ? { en: "Task 1, 20 minutes", bn: "Task 1, ২০ মিনিট" }
           : { en: "Task 2, 40 minutes", bn: "Task 2, ৪০ মিনিট" }
       : paper === "speaking"
@@ -336,7 +383,10 @@ function Paper({
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div>
           <h3 className="text-xl font-bold">{name}</h3>
-          <p className="text-soft">{pick(lang, about)}</p>
+          <p className="text-soft">
+            {pick(lang, about)}
+            {general && ", General Training"}
+          </p>
           {last && (
             <p>
               <Link href={`/attempts/${last.id}/result`} className="link">

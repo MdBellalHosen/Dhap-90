@@ -6,6 +6,7 @@ import { Bi } from "@/components/bi";
 import { aiReady } from "@/features/ai/routes";
 import { LessonView } from "@/features/lessons/lesson-view";
 import { getLesson, getLessons } from "@/features/lessons/queries";
+import { examOf } from "@/features/settings/types";
 import { nextPlace, type Place } from "@/features/plan/places";
 import { getPlan } from "@/features/plan/queries";
 import { getPrompt } from "@/features/prompts/queries";
@@ -27,7 +28,7 @@ export default async function LessonPage({ params }: Props) {
   const [lang, lesson, all, plan, results, { work }] = await Promise.all([
     getLang(),
     getLesson(id),
-    getLessons(),
+    getLessons(examOf(user.settings)),
     getPlan(user.id),
     getResults(user.id, "lesson"),
     getLessonWork(user.id, id),

@@ -15,12 +15,13 @@ import {
   testSections,
 } from "@/db/schema";
 
-import type { Option, Paper, QuestionType, Skill } from "./types";
+import type { Exam, Option, Paper, QuestionType, Skill } from "./types";
 
 type Conn = Db | Parameters<Parameters<Db["transaction"]>[0]>[0];
 
 export type SectionSummary = {
   skill: Skill;
+  exam: Exam | null;
   partNo: number;
   title: string;
   audioSeconds: number | null;
@@ -41,6 +42,7 @@ export const getTests = cache(async () => {
         testId: testSections.testId,
         sectionId: testSections.id,
         skill: testSections.skill,
+        exam: testSections.exam,
         partNo: testSections.partNo,
         title: testSections.title,
         audioSeconds: testSections.audioSeconds,
@@ -60,6 +62,7 @@ export const getTests = cache(async () => {
       if (row.testId !== test.id) continue;
       const section = sections.get(row.sectionId) ?? {
         skill: row.skill,
+        exam: row.exam,
         partNo: row.partNo,
         title: row.title,
         audioSeconds: row.audioSeconds,
@@ -76,6 +79,7 @@ export const getTests = cache(async () => {
       title: { en: test.titleEn, bn: test.titleBn },
       own: test.userId !== null,
       writing: test.writing,
+      writingGeneral: test.writingGeneral,
       speaking: test.speaking,
       sections: [...sections.values()],
     };
@@ -85,7 +89,10 @@ export const getTests = cache(async () => {
 export type TestSummary = Awaited<ReturnType<typeof getTests>>[number];
 
 /** The sections one sitting covers, with answers and explanations. Never send this to a running test. */
-export async function getPaper(db: Conn, testId: string, paper: Paper, parts: number[] | null) {
+export async function getPaper(
+  db: Conn,
+  { testId, paper, exam, parts }: { testId: string; paper: Paper; exam: Exam; parts: number[] | null },
+) {
   const sections = await db
     .select()
     .from(testSections)
@@ -93,6 +100,7 @@ export async function getPaper(db: Conn, testId: string, paper: Paper, parts: nu
       and(
         eq(testSections.testId, testId),
         paper === "listening" || paper === "reading" ? eq(testSections.skill, paper) : undefined,
+        exam === "general" ? eq(testSections.exam, "general") : isNull(testSections.exam),
         parts ? inArray(testSections.partNo, parts) : undefined,
       ),
     )
@@ -192,6 +200,7 @@ const attemptList = {
   id: attempts.id,
   testId: attempts.testId,
   paper: attempts.paper,
+  exam: attempts.exam,
   mode: attempts.mode,
   parts: attempts.parts,
   prompts: attempts.prompts,

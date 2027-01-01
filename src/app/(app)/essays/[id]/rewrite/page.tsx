@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Bi } from "@/components/bi";
 import { getPrompt } from "@/features/prompts/queries";
-import { TASK_RULES, type WritingBody } from "@/features/prompts/types";
+import { questionOf, TASK_RULES, type WritingBody } from "@/features/prompts/types";
 import { Corrections, MarkedText } from "@/features/scoring/feedback-view";
 import { getEssay } from "@/features/scoring/queries";
 import { RewriteForm } from "@/features/scoring/rewrite-form";
@@ -33,7 +33,7 @@ export default async function RewritePage({ params }: Props) {
         </Link>
         <h1 className="mt-1 text-4xl font-bold">{pick(lang, { en: "Write it again", bn: "আবার লিখুন" })}</h1>
         <p lang="en" className="mt-3 max-w-prose text-lg whitespace-pre-line">
-          {body.question.en}
+          {questionOf(body)}
         </p>
         {essay.score && (
           <ul className="mt-4 grid max-w-prose list-disc gap-1 pl-5">

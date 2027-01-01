@@ -62,14 +62,21 @@ export async function seedPrompts(tx: Tx): Promise<string> {
   return `${rows.length} writing and speaking tasks`;
 }
 
+type Uses = { id: string; writing?: string[]; speaking?: string[]; general?: { writing?: string[] } };
+
+/** A Task 2 may be the same in both versions of one test. */
+const tasksOf = (test: Uses, skill: "writing" | "speaking") => [
+  ...new Set([...(test[skill] ?? []), ...(skill === "writing" ? (test.general?.writing ?? []) : [])]),
+];
+
 /** Tests may only name tasks that exist, and no task belongs to two tests. */
-export function checkTestPrompts(list: { id: string; writing?: string[]; speaking?: string[] }[]): string[] {
+export function checkTestPrompts(list: Uses[]): string[] {
   const known = new Map(PROMPTS.map((prompt) => [prompt.id, prompt]));
   const seen = new Map<string, string>();
   const problems: string[] = [];
   for (const test of list) {
     for (const skill of ["writing", "speaking"] as const) {
-      for (const id of test[skill] ?? []) {
+      for (const id of tasksOf(test, skill)) {
         if (known.get(id)?.skill !== skill) problems.push(`${test.id}: there is no ${skill} task "${id}"`);
         if (seen.has(id)) problems.push(`${id} is in ${seen.get(id)} and in ${test.id}`);
         seen.set(id, test.id);
@@ -81,10 +88,10 @@ export function checkTestPrompts(list: { id: string; writing?: string[]; speakin
 /** The exam task at the end of a lesson has to exist, and it must not give away a test. */
 export function checkLessonPrompts(
   lessons: Pick<Lesson, "id" | "prompt" | "task">[],
-  list: { id: string; writing?: string[]; speaking?: string[] }[],
+  list: Uses[],
 ): string[] {
   const known = new Map(PROMPTS.map((prompt) => [prompt.id, prompt]));
-  const taken = new Map(list.flatMap((test) => [...(test.writing ?? []), ...(test.speaking ?? [])].map((id) => [id, test.id])));
+  const taken = new Map(list.flatMap((test) => [...tasksOf(test, "writing"), ...tasksOf(test, "speaking")].map((id) => [id, test.id])));
   const seen = new Map<string, string>();
   return lessons.flatMap(({ id, prompt, task }) => {
     if (!prompt) return [];

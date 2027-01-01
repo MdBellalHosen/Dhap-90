@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { describeChart } from "@/features/prompts/describe";
-import { type Chart, TASK_RULES } from "@/features/prompts/types";
+import { type Chart, type Letter, questionOf, TASK_RULES } from "@/features/prompts/types";
 
 /*
  * What the AI is told when it scores. The levels below are our own short version of the public band
@@ -55,6 +55,15 @@ const TASK_1 = `Task Achievement (Academic Task 1)
 8: covers everything that matters, chosen and illustrated skilfully
 9: everything is covered fully, with nothing that needs to be changed
 An opinion or a guessed reason that the chart does not show lowers this criterion. Wrong numbers do too: check them against the data.`;
+
+const LETTER = `Task Achievement (General Training Task 1, a letter)
+4: not all three points are there; the purpose is not clear; the tone may be wrong
+5: all three points are there, but one or more is covered too thinly; the purpose is unclear at times; the tone changes or is sometimes wrong
+6: all three points are covered well enough; the purpose is generally clear; small slips in tone
+7: all three points are clear and stand out, though they could be extended; a clear purpose; the right tone from start to end
+8: all three points are presented clearly and extended in a fitting way
+9: everything is covered fully, with nothing that needs to be changed
+Look at who the letter is for. A friend needs a warm, informal letter; a company or an office needs a formal one.`;
 
 const TASK_2 = `Task Response (Task 2)
 4: answers only a small part of the question, or the position is hard to find; ideas are not developed
@@ -118,6 +127,11 @@ export const writingShape = z.object({
 });
 export type WritingAnswer = z.infer<typeof writingShape>;
 
+/** For a letter: the three points take the place of the overview. */
+export const letterShape = writingShape.omit({ overview: true }).extend({
+  points: z.array(z.enum(["covered", "thin", "missing"])).length(3),
+});
+
 const spokenShape = {
   fluency: criterion,
   lexical: criterion,
@@ -136,13 +150,13 @@ export const readShape = z.object(spokenShape);
 
 /* The questions */
 
-export function writingInstructions(part: 1 | 2): string {
+export function writingInstructions(part: 1 | 2, letter = false): string {
   const { words } = TASK_RULES[part];
   return `${JUDGE}
 
 Use these levels:
 
-${part === 1 ? TASK_1 : TASK_2}
+${letter ? LETTER : part === 1 ? TASK_1 : TASK_2}
 
 ${COHERENCE}
 
@@ -152,18 +166,22 @@ ${GRAMMAR(false)}
 
 The other fields:
 - "on_topic": "no" only if the text hardly has anything to do with the question.
-- "overview": ${part === 1 ? '"clear" if one or two sentences sum up the main trends, differences or stages without details; "unclear" if it is only tried; "none" if it is missing.' : 'always "not_needed".'}
+${
+    letter
+      ? '- "points": one word for each of the three points, in their order: "covered", "thin" if it is there but with hardly anything said about it, or "missing".'
+      : `- "overview": ${part === 1 ? '"clear" if one or two sentences sum up the main trends, differences or stages without details; "unclear" if it is only tried; "none" if it is missing.' : 'always "not_needed".'}`
+  }
 - "corrections": the 5 to 10 mistakes that cost the most, in the order of the text. "wrong" is copied exactly, only the few words around the mistake.
 - "better": the learner's own text with the same ideas and the same order, written one band higher. Not a perfect essay: something this learner could write next month. At least ${words} words.
 - "summary": two sentences. First what works, then what to do first.
 - The learner's text should have at least ${words} words. If it is shorter, the content is thinner, and ${part === 1 ? "Task Achievement" : "Task Response"} shows it.`;
 }
 
-export type WritingWork = { part: 1 | 2; question: string; figures: Chart[]; text: string; words: number };
+export type WritingWork = { part: 1 | 2; question: string; figures: Chart[]; letter?: Letter; text: string; words: number };
 
-export function writingQuestion({ part, question, figures, text, words }: WritingWork): string {
+export function writingQuestion({ part, question, figures, letter, text, words }: WritingWork): string {
   const data = figures.length > 0 ? `\n\nWhat the picture shows:\n${figures.map(describeChart).join("\n\n")}` : "";
-  return `Task ${part}:\n${question}\n${TASK_RULES[part].rule}${data}
+  return `Task ${part}:\n${letter ? questionOf({ question: { en: question, bn: "" }, letter }) : `${question}\n${TASK_RULES[part].rule}`}${data}
 
 Words that are the learner's own: ${words}.
 

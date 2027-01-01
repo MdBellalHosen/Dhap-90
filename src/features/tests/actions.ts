@@ -7,10 +7,12 @@ import { z } from "zod";
 
 import { getDb } from "@/db";
 import { attempts } from "@/db/schema";
+import { examOf } from "@/features/settings/types";
 import { requireUser } from "@/lib/auth/session";
 
 import { setAlsoRight } from "./finish";
-import { getPaper } from "./queries";
+import { versionOf } from "./mock";
+import { getPaper, getTests } from "./queries";
 import type { Mode, QuestionPaper } from "./types";
 
 const startInput = z.object({
@@ -34,15 +36,19 @@ export async function startAttempt(form: FormData): Promise<void> {
   const parts = input.parts.length > 0 ? [...new Set(input.parts)].sort((a, b) => a - b) : null;
 
   const db = getDb();
-  const sections = await getPaper(db, input.testId, paper, parts);
+  const test = (await getTests()).find((one) => one.id === input.testId);
+  if (!test) redirect("/tests");
+  const exam = versionOf(test, paper, examOf(user.settings));
+  const sections = await getPaper(db, { testId: test.id, paper, exam, parts });
   if (sections.length === 0) redirect("/tests");
 
   const [row] = await db
     .insert(attempts)
     .values({
       userId: user.id,
-      testId: input.testId,
+      testId: test.id,
       paper,
+      exam,
       mode,
       parts,
       startedAt: mode === "practice" ? new Date() : null,

@@ -15,7 +15,7 @@ import { CloseButton, DisplayMenu, ExitMenu, HandIn, keepSize, Menu, readSize, T
 import { Opening } from "./opening";
 import { useSitting } from "./use-sitting";
 
-export type WritingTask = Pick<WritingBody, "question" | "figures"> & { part: 1 | 2 };
+export type WritingTask = Pick<WritingBody, "question" | "figures" | "letter"> & { part: 1 | 2 };
 
 type Props = {
   id: number;
@@ -281,7 +281,15 @@ export function TaskText({ task, ui }: { task: WritingTask; ui: Lang }) {
         {task.question.en.split("\n").map((line) => (
           <p key={line}>{line}</p>
         ))}
-        <p className="font-normal">{rule}</p>
+        {task.letter ? (
+          <ul className="grid list-disc gap-1 pl-5">
+            {task.letter.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="font-normal">{rule}</p>
+        )}
       </div>
       {ui !== "en" && (
         <p lang="bn" className="text-soft">
@@ -289,6 +297,12 @@ export function TaskText({ task, ui }: { task: WritingTask; ui: Lang }) {
         </p>
       )}
       <p>Write at least {words} words.</p>
+      {task.letter && (
+        <div className="grid gap-3">
+          <p>You do not need to write any addresses. Begin your letter as follows:</p>
+          <p className="font-semibold">{task.letter.opening}</p>
+        </div>
+      )}
       {task.figures.map((figure, i) => (
         <ChartView key={i} chart={figure} />
       ))}

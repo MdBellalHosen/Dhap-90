@@ -11,8 +11,12 @@ export function testRows(tests: Test[], timings: Timings = {}) {
   const questionRows: (typeof questions.$inferInsert)[] = [];
 
   for (const test of tests) {
-    for (const [i, section] of test.sections.entries()) {
-      const sectionId = `${test.id}/${section.skill}-${section.partNo}`;
+    const general = test.general?.sections ?? [];
+    for (const [i, section] of [...test.sections, ...general].entries()) {
+      const exam = i >= test.sections.length ? ("general" as const) : null;
+      // "full-1/reading-7" and "full-1/general-7" are two different questions.
+      const name = exam ?? section.skill;
+      const sectionId = `${test.id}/${name}-${section.partNo}`;
       const listening = section.skill === "listening" ? section : null;
       const timing = listening ? timings[listening.audio] : undefined;
       if (listening && !timing) throw new Error(`${listening.audio} has no recording. Run npm run audio:make`);
@@ -21,6 +25,7 @@ export function testRows(tests: Test[], timings: Timings = {}) {
         testId: test.id,
         position: i,
         skill: section.skill,
+        exam,
         partNo: section.partNo,
         title: section.title,
         passage: section.skill === "reading" ? section.passage : null,
@@ -47,7 +52,7 @@ export function testRows(tests: Test[], timings: Timings = {}) {
         });
         for (const question of group.questions) {
           questionRows.push({
-            id: `${test.id}/${section.skill}-${question.number}`,
+            id: `${test.id}/${name}-${question.number}`,
             groupId,
             number: question.number,
             prompt: question.prompt ?? null,

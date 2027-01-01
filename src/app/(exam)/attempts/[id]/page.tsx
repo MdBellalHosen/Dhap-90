@@ -29,7 +29,7 @@ export default async function AttemptPage({ params }: Props) {
   const lang = await getLang();
   if (attempt.paper === "writing" || attempt.paper === "speaking") return <Work attempt={attempt} lang={lang} />;
 
-  const sections = await getPaper(getDb(), attempt.testId, attempt.paper, attempt.parts);
+  const sections = await getPaper(getDb(), attempt);
   if (sections.length === 0) notFound();
   return (
     <Player
@@ -52,7 +52,7 @@ async function Work({ attempt, lang }: { attempt: Attempt; lang: Lang }) {
   if (attempt.paper === "writing") {
     // The model answers and the overview stay on the server.
     const tasks = list.flatMap(({ part, body }) =>
-      body.kind === "writing" ? [{ part, question: body.question, figures: body.figures }] : [],
+      body.kind === "writing" ? [{ part, question: body.question, figures: body.figures, letter: body.letter }] : [],
     );
     return (
       <WritingPlayer

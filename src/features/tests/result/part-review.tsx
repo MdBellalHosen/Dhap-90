@@ -166,7 +166,9 @@ export function PartReview({
             {section.passage?.map((paragraph, i) => (
               <div key={i} className="mb-4">
                 <p lang="en" className="reading">
-                  {paragraph.label && <strong className="mr-2 font-sans">{paragraph.label}</strong>}
+                  {paragraph.label && (
+                    <strong className={`font-sans ${paragraph.label.length > 2 ? "mt-6 block" : "mr-2"}`}>{paragraph.label}</strong>
+                  )}
                   <Marked text={paragraph.en} evidence={shown?.evidence} />
                 </p>
                 {translated && (

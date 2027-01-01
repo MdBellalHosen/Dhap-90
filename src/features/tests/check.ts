@@ -19,6 +19,12 @@ const BLUEPRINT: Record<string, { questions: number; usual: QuestionGroup["type"
     questions: 13,
     usual: ["match_info", "headings", "summary", "mcq_multi", "features", "sentence", "endings"],
   },
+  "general reading 1": { questions: 14, usual: ["match_info", "tfng", "short_answer", "headings", "features"] },
+  "general reading 2": { questions: 13, usual: ["sentence", "notes", "table", "flow_chart", "summary", "tfng", "headings"] },
+  "general reading 3": {
+    questions: 13,
+    usual: ["match_info", "headings", "summary", "mcq_multi", "mcq", "features", "sentence", "endings", "summary_bank"],
+  },
   "reading 3": { questions: 14, usual: ["mcq", "ynng", "summary_bank", "endings", "match_info", "features", "headings"] },
 };
 
@@ -51,8 +57,10 @@ export function checkTest(test: Test): Problem[] {
   both("title", "The title", test.title);
 
   const numbersBySkill = new Map<string, number[]>();
-  for (const section of test.sections) {
-    const part = `${section.skill} ${section.partNo}`;
+  const general = test.general?.sections ?? [];
+  for (const [index, section] of [...test.sections, ...general].entries()) {
+    const version = index < test.sections.length ? section.skill : "general reading";
+    const part = `${version} ${section.partNo}`;
     const sources = sourceTexts(section);
     const spoken = sources.map(canonical);
 
@@ -73,7 +81,7 @@ export function checkTest(test: Test): Problem[] {
       const where = `${part}, ${group.type}`;
       both(where, "The instruction", group.instruction);
       const numbers = group.questions.map((question) => question.number);
-      const key = test.kind === "placement" ? "all" : section.skill;
+      const key = test.kind === "placement" ? "all" : version;
       numbersBySkill.set(key, [...(numbersBySkill.get(key) ?? []), ...numbers]);
 
       const gaps = gapNumbers(group.layout);
@@ -153,6 +161,10 @@ export function checkTest(test: Test): Problem[] {
   if (test.kind === "full") {
     const words = test.sections.reduce((sum, section) => sum + wordCount(section), 0);
     if (words < 2150 || words > 2750) report("error", "reading", `${words} words, expected 2,150 to 2,750`);
+    const shorter = general.reduce((sum, section) => sum + wordCount(section), 0);
+    if (general.length > 0 && (shorter < 1700 || shorter > 2500)) {
+      report("error", "general reading", `${shorter} words, expected 1,700 to 2,500`);
+    }
   }
   return problems;
 }

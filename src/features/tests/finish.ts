@@ -25,7 +25,7 @@ import { appToday } from "@/lib/dates";
 import { bandFor, type BandRow, trackFor } from "./bands";
 import { canonical, isWritten, markGroup, markWritten } from "./marking";
 import { getPaper } from "./queries";
-import type { Paper } from "./types";
+import type { Exam, Paper } from "./types";
 
 /** What the browser sends while a test is running and when it is handed in. */
 export const progressInput = z.object({
@@ -50,10 +50,10 @@ export function dayOfTest(testId: string): number | null {
 }
 
 /** Only a whole paper of 40 questions has a band. */
-function bandOf(rows: BandRow[], paper: Paper, raw: number, max: number): number | null {
+function bandOf(rows: BandRow[], paper: Paper, exam: Exam, raw: number, max: number): number | null {
   if (max !== 40) return null;
   if (paper === "listening") return bandFor(rows, "listening", raw);
-  if (paper === "reading") return bandFor(rows, "reading_academic", raw);
+  if (paper === "reading") return bandFor(rows, exam === "general" ? "reading_general" : "reading_academic", raw);
   return null;
 }
 
@@ -75,7 +75,7 @@ export async function finishAttempt(userId: number, id: number, sent: Progress):
     // An old tab may hand in less than another one has saved.
     const progress = sent.revision >= attempt.revision ? sent : attempt;
     const { responses, partSeconds } = progress;
-    const sections = await getPaper(tx, attempt.testId, attempt.paper, attempt.parts);
+    const sections = await getPaper(tx, attempt);
     const marked = sections.flatMap((section) =>
       section.groups.flatMap((group) => {
         const marks = markGroup(
@@ -117,7 +117,7 @@ export async function finishAttempt(userId: number, id: number, sent: Progress):
         submittedAt: new Date(),
         raw,
         max,
-        band: bandOf(rows, attempt.paper, raw, max),
+        band: bandOf(rows, attempt.paper, attempt.exam, raw, max),
       })
       .where(eq(attempts.id, id));
 
@@ -239,6 +239,7 @@ export async function setAlsoRight(userId: number, questionId: string, value: st
         .select({
           id: attempts.id,
           paper: attempts.paper,
+          exam: attempts.exam,
           raw: sql<number>`(count(*) filter (where ${answers.correct}))::int`,
           max: sql<number>`count(*)::int`,
         })
@@ -249,7 +250,7 @@ export async function setAlsoRight(userId: number, questionId: string, value: st
       for (const total of totals) {
         await tx
           .update(attempts)
-          .set({ raw: total.raw, band: bandOf(rows, total.paper, total.raw, total.max) })
+          .set({ raw: total.raw, band: bandOf(rows, total.paper, total.exam, total.raw, total.max) })
           .where(eq(attempts.id, total.id));
       }
     }

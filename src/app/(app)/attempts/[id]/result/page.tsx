@@ -44,7 +44,7 @@ export default async function ResultPage({ params }: Props) {
 
   const [lang, sections, answers, finished] = await Promise.all([
     getLang(),
-    getPaper(getDb(), attempt.testId, attempt.paper, attempt.parts),
+    getPaper(getDb(), attempt),
     getAnswers(attempt.id),
     getFinished(user.id),
   ]);

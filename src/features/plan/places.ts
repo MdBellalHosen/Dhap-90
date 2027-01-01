@@ -42,6 +42,7 @@ export function taskPlace(
   if (task.skill === "words") {
     return { href: `/words/day/${day.dayNo}`, text: { en: "Learn the words", bn: "শব্দগুলো শিখুন" } };
   }
+  if (task.key === "checklist") return { href: "/exam-day", text: { en: "Open the exam-day list", bn: "পরীক্ষার দিনের তালিকা খুলুন" } };
   if (task.skill === "review") return { href: "/review", text: { en: "Open your review", bn: "Review খুলুন" } };
   if (task.skill === "mistakes") {
     return { href: "/mistakes", text: { en: "Open your mistakes", bn: "ভুলগুলো খুলুন" } };

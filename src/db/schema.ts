@@ -24,6 +24,7 @@ import type { UserSettings } from "@/features/settings/types";
 import type { BandRow } from "@/features/tests/bands";
 import type { Reason, Responses } from "@/features/tests/marking";
 import type {
+  Exam,
   ExamSkill,
   Layout,
   LogSkill,
@@ -116,6 +117,8 @@ export const tests = pgTable("tests", {
   /** Ids in `prompts`, in the order of the exam. */
   writing: text().array().notNull().default(sql`'{}'::text[]`),
   speaking: text().array().notNull().default(sql`'{}'::text[]`),
+  /** The Writing tasks for General Training, where they differ. */
+  writingGeneral: text("writing_general").array().notNull().default(sql`'{}'::text[]`),
   /** Null for the tests that come with the app. */
   userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
   archivedAt: timestamp("archived_at", { withTimezone: true }),
@@ -148,6 +151,8 @@ export const testSections = pgTable(
       .references(() => tests.id),
     position: integer().notNull(),
     skill: text().$type<Skill>().notNull(),
+    /** Null when both versions of the exam share it, or only Academic has one. */
+    exam: text().$type<Exam>(),
     partNo: integer("part_no").notNull(),
     title: text().notNull(),
     passage: jsonb().$type<Paragraph[]>(),
@@ -214,6 +219,8 @@ export const attempts = pgTable(
       .notNull()
       .references(() => tests.id),
     paper: text().$type<Paper>().notNull(),
+    /** Which version of Reading or Writing it was. Always "academic" for the papers both share. */
+    exam: text().$type<Exam>().notNull().default("academic"),
     mode: text().$type<Mode>().notNull(),
     /** Part numbers, when only some parts of a paper are taken. */
     parts: integer().array(),
@@ -325,6 +332,8 @@ export const studyLessons = pgTable(
     position: integer().notNull(),
     dayNo: integer("day_no"),
     slot: text().$type<Slot>(),
+    /** Null when everybody learns it. */
+    exam: text().$type<Exam>(),
     titleEn: text("title_en").notNull(),
     titleBn: text("title_bn").notNull(),
     minutes: integer().notNull(),
@@ -399,7 +408,10 @@ export type PracticeKind =
   | "bangla"
   | "sounds"
   | "shadowing"
-  | "chart";
+  | "chart"
+  | "tone"
+  | "typing"
+  | "challenge";
 
 /** Every finished lesson and short practice, one row each time. */
 export const practiceResults = pgTable(
@@ -413,7 +425,7 @@ export const practiceResults = pgTable(
     key: text().notNull(),
     score: integer().notNull(),
     total: integer().notNull(),
-    /** Speed reading: words in a minute. */
+    /** Speed reading and typing: words in a minute. */
     speed: integer(),
     doneOn: date("done_on", { mode: "string" }).notNull(),
     doneAt: timestamp("done_at", { withTimezone: true }).notNull().defaultNow(),

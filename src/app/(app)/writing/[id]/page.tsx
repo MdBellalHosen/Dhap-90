@@ -31,7 +31,7 @@ export default async function WritingTaskPage({ params }: Props) {
         </Link>
         <h1 className="mt-1 text-4xl font-bold">{pick(lang, prompt.title)}</h1>
       </div>
-      <TaskText task={{ part, question: body.question, figures: body.figures }} ui={lang} />
+      <TaskText task={{ part, question: body.question, figures: body.figures, letter: body.letter }} ui={lang} />
       <div className="flex flex-wrap gap-3">
         <StartWork paper="writing" mode="test" prompts={[prompt.id]}>
           {pick(lang, { en: `Write it in ${minutes} minutes`, bn: `${num("bn", minutes)} মিনিটে লিখুন` })}

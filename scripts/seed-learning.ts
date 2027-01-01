@@ -30,7 +30,9 @@ export function learningRows() {
   }
   const ipa = readJson<Record<string, string>>("content/audio/ipa.json");
 
-  const lessonRows = LESSONS.map(({ id, kind, dayNo, slot, title, minutes, ...body }, position) => {
+  // Where General Training has its own lesson, the other one is only for Academic.
+  const letters = new Set(LESSONS.filter((lesson) => lesson.exam === "general").map((lesson) => `${lesson.dayNo} ${lesson.slot}`));
+  const lessonRows = LESSONS.map(({ id, kind, exam, dayNo, slot, title, minutes, ...body }, position) => {
     const spoken = body.exercises.filter((exercise) => exercise.say);
     const clips = body.audio ? clipsOf(body.audio, spoken.length) : [];
     return {
@@ -39,6 +41,7 @@ export function learningRows() {
       position,
       dayNo,
       slot,
+      exam: exam ?? (dayNo !== null && letters.has(`${dayNo} ${slot}`) ? ("academic" as const) : null),
       titleEn: title.en,
       titleBn: title.bn,
       minutes,
@@ -79,6 +82,7 @@ export async function seedLearning(tx: Tx): Promise<string> {
         position: sql`excluded.position`,
         dayNo: sql`excluded.day_no`,
         slot: sql`excluded.slot`,
+        exam: sql`excluded.exam`,
         // What was changed in the chat stays as it is.
         titleEn: unlessEdited(studyLessons.edited, studyLessons.titleEn, "title_en"),
         titleBn: unlessEdited(studyLessons.edited, studyLessons.titleBn, "title_bn"),

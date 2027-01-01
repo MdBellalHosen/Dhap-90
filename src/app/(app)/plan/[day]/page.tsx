@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getLessons } from "@/features/lessons/queries";
+import { examOf } from "@/features/settings/types";
 import { DayView } from "@/features/plan/day-view";
 import { getPlan } from "@/features/plan/queries";
 import { requireUser } from "@/lib/auth/session";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DayPage({ params }: Props) {
   const user = await requireUser();
-  const [{ day: param }, lang, plan, lessons] = await Promise.all([params, getLang(), getPlan(user.id), getLessons()]);
+  const [{ day: param }, lang, plan, lessons] = await Promise.all([params, getLang(), getPlan(user.id), getLessons(examOf(user.settings))]);
   const day = plan.find((entry) => String(entry.dayNo) === param);
   if (!day) notFound();
 

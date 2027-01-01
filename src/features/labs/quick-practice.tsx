@@ -21,7 +21,7 @@ export function QuickPractice({
   children,
 }: {
   lang: Lang;
-  kind: "collocations" | "slips" | "paraphrase" | "sounds";
+  kind: "collocations" | "slips" | "paraphrase" | "sounds" | "tone" | "challenge";
   practiceKey: string;
   exercises: Exercise[];
   /** The recording that the questions play from. */

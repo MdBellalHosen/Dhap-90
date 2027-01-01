@@ -13,6 +13,11 @@ export const metadata: Metadata = { title: "Practice" };
 
 const SHORT: { href: string; name: Text; about: Text }[] = [
   {
+    href: "/challenge",
+    name: { en: "Daily Challenge", bn: "Daily Challenge" },
+    about: { en: "Five new questions every day. 5 minutes.", bn: "প্রতিদিন পাঁচটা নতুন প্রশ্ন। ৫ মিনিট।" },
+  },
+  {
     href: "/dictation",
     name: { en: "Dictation", bn: "Dictation" },
     about: { en: "Listen and write: sentences, names and numbers. 5 minutes.", bn: "শুনুন আর লিখুন: sentence, নাম, সংখ্যা। ৫ মিনিট।" },
@@ -31,6 +36,11 @@ const SHORT: { href: string; name: Text; about: Text }[] = [
     href: "/common-mistakes",
     name: { en: "What Bangla speakers often get wrong", bn: "বাংলাভাষীরা যা প্রায়ই ভুল করেন" },
     about: { en: "Correct ten sentences. 5 minutes.", bn: "দশটা sentence ঠিক করুন। ৫ মিনিট।" },
+  },
+  {
+    href: "/typing",
+    name: { en: "Typing Trainer", bn: "Typing Trainer" },
+    about: { en: "Type faster, with fewer mistakes, for the computer test. 5 minutes.", bn: "Computer test-এর জন্য দ্রুত, কম ভুলে type করা। ৫ মিনিট।" },
   },
 ];
 

@@ -227,6 +227,20 @@ function task(
   return { key, skill, title, minutes, shortMinutes, required };
 }
 
+/** Academic describes pictures in Task 1, General Training writes letters. By day and place in the day. */
+const LETTER_DAYS: Record<string, Text> = {
+  "13-main": t("Task 1: what a letter looks like", "Task 1: চিঠি কেমন হয়"),
+  "17-main": t("Task 1: covering the three points", "Task 1: তিনটা কথাই বলা"),
+  "24-main": t("Task 1: a formal complaint", "Task 1: formal অভিযোগের চিঠি"),
+  "34-main": t("Task 1: asking an office for something", "Task 1: অফিসের কাছে কিছু চাওয়া"),
+  "38-main": t("Task 1: a semi-formal letter", "Task 1: semi-formal চিঠি"),
+  "46-second": t("Task 1: a letter to a friend", "Task 1: বন্ধুকে চিঠি"),
+  "52-main": t("Task 1: one message, three tones", "Task 1: এক কথা, তিন রকম সুর"),
+  "60-second": t("Task 1: first and last lines", "Task 1: শুরু আর শেষের লাইন"),
+  "66-main": t("Task 1: a letter in 20 minutes", "Task 1: ২০ মিনিটে চিঠি"),
+  "81-second": t("Task 1: each kind of letter once", "Task 1: প্রতিটা ধরনের চিঠি একবার"),
+};
+
 function lessonTasks([grammar, main, mainTopic, second, secondTopic]: Row, topic: Text, dayNo: number) {
   const tasks = [
     task("grammar", "grammar", grammar, 30, 15),
@@ -234,7 +248,10 @@ function lessonTasks([grammar, main, mainTopic, second, secondTopic]: Row, topic
     task("second", second, secondTopic, 40, 15, false),
     task("words", "words", t(`20 new words: ${topic.en}`, `নতুন ২০টা শব্দ: ${topic.bn}`), 20, 10),
     task("mistakes", "mistakes", t("Write down today's mistakes", "আজকের ভুলগুলো লিখে রাখা"), 10, 5, false),
-  ];
+  ].map((one) => {
+    const general = LETTER_DAYS[`${dayNo}-${one.key}`];
+    return general ? { ...one, general } : one;
+  });
   // There is nothing to look back at on the first day.
   return dayNo === 1
     ? tasks

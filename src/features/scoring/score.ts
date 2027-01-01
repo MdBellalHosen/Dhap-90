@@ -7,6 +7,7 @@ import type { Db } from "@/db/connect";
 import { aiScores, attempts, recordings, studyLessons, submissions, users } from "@/db/schema";
 import { AiError, askJson, type Result, transcribe } from "@/features/ai/ask";
 import { getPrompts } from "@/features/prompts/queries";
+import { questionOf } from "@/features/prompts/types";
 import { isWholeInterview, stepsFor } from "@/features/prompts/steps";
 import type { Prompt } from "@/features/prompts/types";
 import type { Text } from "@/lib/i18n";
@@ -16,6 +17,7 @@ import {
   heardShape,
   lessonInstructions,
   lessonShape,
+  letterShape,
   readShape,
   RULES,
   speakingInstructions,
@@ -66,14 +68,23 @@ const toCorrections = (list: WritingAnswer["corrections"], text: string): Correc
 
 /** Also used by the Calibrate page, for essays that are not the learner's. */
 export async function judgeWriting(purpose: string, work: Omit<WritingWork, "words">): Promise<NewScore> {
-  const words = ownWords(work.text, work.question);
-  const { value, provider, model } = await askJson(purpose, writingShape, {
-    system: writingInstructions(work.part),
-    turns: [{ role: "user", parts: [writingQuestion({ ...work, words })] }],
-  });
+  const words = ownWords(work.text, questionOf({ question: { en: work.question, bn: "" }, letter: work.letter }));
+  const ask = {
+    system: writingInstructions(work.part, Boolean(work.letter)),
+    turns: [{ role: "user" as const, parts: [writingQuestion({ ...work, words })] }],
+  };
+  const { value, provider, model } = await (work.letter
+    ? askJson(purpose, letterShape, ask)
+    : askJson(purpose, writingShape, ask));
   const { criteria, limits } = limitWriting(
     WRITING_KEYS.map((key) => toCriterion(key, value[key], work.text)),
-    { part: work.part, words, onTopic: value.on_topic, overview: value.overview },
+    {
+      part: work.part,
+      words,
+      onTopic: value.on_topic,
+      overview: "overview" in value ? value.overview : "not_needed",
+      ...("points" in value ? { points: value.points } : {}),
+    },
   );
   return {
     provider,
@@ -341,6 +352,7 @@ export async function scoreSubmission(userId: number, id: number): Promise<"done
         part: prompt.part,
         question: prompt.body.question.en,
         figures: prompt.body.figures,
+        letter: prompt.body.letter,
         text: row.text,
       });
       score.offset = await offsetFor(userId, score);

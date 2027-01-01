@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getLessons } from "@/features/lessons/queries";
+import { examOf } from "@/features/settings/types";
 import { nextPlace, type Place } from "@/features/plan/places";
 import { getPlan } from "@/features/plan/queries";
 import { Learn } from "@/features/words/learn";
@@ -26,7 +27,7 @@ export default async function DayWordsPage({ params }: Props) {
     getLang(),
     getDayWords(user.id, dayNo),
     getPlan(user.id),
-    getLessons(),
+    getLessons(examOf(user.settings)),
   ]);
   if (words.length === 0) notFound();
   const others = await getOtherMeanings(words.map((word) => word.id));

@@ -78,6 +78,7 @@ describe("an interview", () => {
 });
 
 describe("a full test", () => {
+  const full = { test: { id: "full-1", writingGeneral: [], sections: [] }, exam: "academic" as const };
   const sitting = (paper: "listening" | "reading" | "writing" | "speaking", band: number | null, more = {}) => ({
     testId: "full-1",
     paper,
@@ -88,14 +89,14 @@ describe("a full test", () => {
   });
   it("has an overall band only when all four papers have one", () => {
     const three = [sitting("writing", 7), sitting("reading", 8.5), sitting("listening", 8.5)];
-    expect(mockBand(three, "full-1")).toBeNull();
-    expect(nextPaper(three, "full-1")).toBe("speaking");
-    expect(mockBand([sitting("speaking", 7), ...three], "full-1")).toBe(8);
-    expect(mockBand([sitting("speaking", null), ...three], "full-1")).toBeNull();
+    expect(mockBand(three, full)).toBeNull();
+    expect(nextPaper(three, full)).toBe("speaking");
+    expect(mockBand([sitting("speaking", 7), ...three], full)).toBe(8);
+    expect(mockBand([sitting("speaking", null), ...three], full)).toBeNull();
   });
   it("takes the newest try, and no practice or single part", () => {
     const list = [sitting("speaking", 9, { mode: "practice" }), sitting("speaking", 5, { parts: [2] }), sitting("speaking", 7), sitting("speaking", 6)];
-    expect(lastOf(list, "full-1", "speaking")?.band).toBe(7);
+    expect(lastOf(list, full, "speaking")?.band).toBe(7);
   });
 });
 

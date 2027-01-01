@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bi } from "@/components/bi";
 import { isPassed } from "@/features/lessons/marking";
 import { getLessons } from "@/features/lessons/queries";
+import { examOf } from "@/features/settings/types";
 import { countDue, nextDue } from "@/features/mistakes/queries";
 import { getResults } from "@/features/results/queries";
 import { countWordsDue } from "@/features/words/queries";
@@ -21,7 +22,7 @@ export default async function ReviewPage() {
     countWordsDue(user.id),
     countDue(user.id),
     nextDue(user.id, 0),
-    getLessons(),
+    getLessons(examOf(user.settings)),
     getResults(user.id, "lesson"),
   ]);
   const weak = lessons.filter((lesson) => {

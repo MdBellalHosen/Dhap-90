@@ -38,8 +38,8 @@ export const getPrompt = cache(async (id: string): Promise<Prompt | null> => {
 export const getBank = cache(async (skill: "writing" | "speaking"): Promise<Prompt[]> => {
   const [rows, used] = await Promise.all([
     getDb().select().from(prompts).where(eq(prompts.skill, skill)).orderBy(asc(prompts.part), asc(prompts.position)),
-    getDb().select({ writing: tests.writing, speaking: tests.speaking }).from(tests),
+    getDb().select({ writing: tests.writing, general: tests.writingGeneral, speaking: tests.speaking }).from(tests),
   ]);
-  const taken = new Set(used.flatMap((test) => [...test.writing, ...test.speaking]));
+  const taken = new Set(used.flatMap((test) => [...test.writing, ...test.general, ...test.speaking]));
   return rows.filter((row) => !taken.has(row.id)).map(toPrompt);
 });

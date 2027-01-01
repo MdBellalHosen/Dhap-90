@@ -30,8 +30,8 @@ export const CRITERION_NAMES: Record<CriterionKey, { name: string; about: Text }
 };
 
 const TASK_1_ABOUT: Text = {
-  en: "Did you report the main features, with a clear overview and the right numbers?",
-  bn: "মূল বিষয়গুলো বলেছেন কি, পরিষ্কার overview আর ঠিক সংখ্যা সহ?",
+  en: "Did you cover the task: the main features and a clear overview, or all three points of the letter?",
+  bn: "যা চাওয়া হয়েছে সব বলেছেন কি: মূল বিষয় আর পরিষ্কার overview, বা চিঠির তিনটা কথাই?",
 };
 
 export const criterionAbout = (key: CriterionKey, part: number) =>
