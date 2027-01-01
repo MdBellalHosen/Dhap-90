@@ -7,16 +7,26 @@ import { type Lang, num, pick } from "@/lib/i18n";
 
 import { MORE, MORE_TAB, type MenuItem, TABS } from "./menu";
 
+/** Pages that belong to another place in the menu. */
+const HOME: [string, string][] = [
+  ["/attempts/", "/tests"],
+  ["/review", "/"],
+  ["/dictation", "/practice"],
+  ["/speed-reading", "/practice"],
+  ["/collocations", "/practice"],
+  ["/common-mistakes", "/practice"],
+];
+
 function isInside(path: string, href: string): boolean {
   return href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 }
 
 /** A column on wide screens, five tabs at the bottom on a phone. */
-export function Nav({ lang, mistakesDue }: { lang: Lang; mistakesDue: number }) {
+export function Nav({ lang, due }: { lang: Lang; due: { words: number; mistakes: number } }) {
   const path = usePathname();
-  const inMore = path === "/more" || MORE.some((item) => isInside(path, item.href));
-  // A result belongs to the tests.
-  const here = path.startsWith("/attempts/") ? "/tests" : path;
+  const here = HOME.find(([start]) => path.startsWith(start))?.[1] ?? path;
+  const inMore = here === "/more" || MORE.some((item) => isInside(here, item.href));
+  const counts: Record<string, number> = { "/words": due.words, "/mistakes": due.mistakes };
 
   const link = (item: MenuItem, current: boolean, className = "") => (
     <li key={item.href} className={className}>
@@ -36,10 +46,10 @@ export function Nav({ lang, mistakesDue }: { lang: Lang; mistakesDue: number }) 
         </svg>
         <span>
           {pick(lang, item.text)}
-          {item.href === "/mistakes" && mistakesDue > 0 && (
+          {(counts[item.href] ?? 0) > 0 && (
             <span className="ml-1.5 rounded-full bg-petrol px-1.5 text-sm font-semibold text-on-petrol">
-              {num(lang, mistakesDue)}
-              <span className="sr-only">{pick(lang, { en: " to redo today", bn: "টা আজ আবার করার" })}</span>
+              {num(lang, counts[item.href]!)}
+              <span className="sr-only">{pick(lang, { en: " to do today", bn: "টা আজ করার" })}</span>
             </span>
           )}
         </span>

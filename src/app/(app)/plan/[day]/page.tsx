@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { getLessons } from "@/features/lessons/queries";
 import { DayView } from "@/features/plan/day-view";
 import { getPlan } from "@/features/plan/queries";
 import { requireUser } from "@/lib/auth/session";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DayPage({ params }: Props) {
   const user = await requireUser();
-  const [{ day: param }, lang, plan] = await Promise.all([params, getLang(), getPlan(user.id)]);
+  const [{ day: param }, lang, plan, lessons] = await Promise.all([params, getLang(), getPlan(user.id), getLessons()]);
   const day = plan.find((entry) => String(entry.dayNo) === param);
   if (!day) notFound();
 
@@ -28,7 +29,7 @@ export default async function DayPage({ params }: Props) {
 
   return (
     <div className="max-w-3xl">
-      <DayView lang={lang} day={day} short={user.settings.dayLength === "short"} />
+      <DayView lang={lang} day={day} short={user.settings.dayLength === "short"} lessons={lessons} />
       <nav
         aria-label={pick(lang, { en: "Other days", bn: "অন্য দিন" })}
         className="mt-8 flex flex-wrap justify-between gap-3"

@@ -4,8 +4,8 @@ import { useActionState } from "react";
 
 import { FormMessage } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
-import { SKILL_NAMES } from "@/features/tests/labels";
-import type { ExamSkill } from "@/features/tests/types";
+import { LOG_NAMES } from "@/features/tests/labels";
+import type { LogSkill } from "@/features/tests/types";
 import { type Lang, pick } from "@/lib/i18n";
 
 import { addMistake } from "./actions";
@@ -18,9 +18,9 @@ export function AddMistakeForm({ lang }: { lang: Lang }) {
       <label className="grid gap-1">
         <span className="font-semibold">Skill</span>
         <select name="skill" defaultValue="writing" className="field">
-          {(Object.keys(SKILL_NAMES) as ExamSkill[]).map((skill) => (
+          {(Object.keys(LOG_NAMES) as LogSkill[]).map((skill) => (
             <option key={skill} value={skill}>
-              {SKILL_NAMES[skill]}
+              {LOG_NAMES[skill]}
             </option>
           ))}
         </select>

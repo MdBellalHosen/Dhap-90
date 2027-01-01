@@ -156,6 +156,7 @@ export default async function ResultPage({ params }: Props) {
                       starts: section.starts,
                     }}
                     items={partItems}
+                    title={attempt.paper === "drill" ? section.title : `${attempt.title.en}, ${heading}`}
                   />
                 </div>
               </details>
@@ -251,8 +252,15 @@ function Score({
           <Bi
             lang={lang}
             text={{
-              en: "A band needs all 40 questions of a paper.",
-              bn: "Band পেতে এক paper-এর ৪০টা প্রশ্নই লাগে।",
+              ...(attempt.kind === "weekly"
+                ? {
+                    en: "No band here: a weekly test is shorter and easier than the exam. At 70% or more you are ready for the next week.",
+                    bn: "এখানে band নেই: weekly test আসল পরীক্ষার চেয়ে ছোট আর সহজ। ৭০% বা বেশি পেলে পরের সপ্তাহের জন্য তৈরি।",
+                  }
+                : {
+                    en: "A band needs all 40 questions of a paper.",
+                    bn: "Band পেতে এক paper-এর ৪০টা প্রশ্নই লাগে।",
+                  }),
             }}
           />
         )}

@@ -7,7 +7,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { removeMistake } from "@/features/mistakes/actions";
 import { AddMistakeForm } from "@/features/mistakes/add-form";
 import { getMistakes, type OpenMistake } from "@/features/mistakes/queries";
-import { REASONS, SKILL_NAMES, TYPE_NAMES } from "@/features/tests/labels";
+import { LOG_NAMES, REASONS, TYPE_NAMES } from "@/features/tests/labels";
 import type { Reason } from "@/features/tests/marking";
 import { requireUser } from "@/lib/auth/session";
 import { appToday, formatDate } from "@/lib/dates";
@@ -52,8 +52,8 @@ export default async function MistakesPage() {
           <p className="mt-5 font-semibold">
             {open.length === 0
               ? pick(lang, {
-                  en: "Nothing here yet. Wrong answers from tests and drills arrive by themselves.",
-                  bn: "এখনও কিছু নেই। Test আর drill-এর ভুল নিজে থেকেই এখানে আসবে।",
+                  en: "Nothing here yet. Wrong answers from lessons, drills and tests arrive by themselves.",
+                  bn: "এখনও কিছু নেই। Lesson, drill আর test-এর ভুল নিজে থেকেই এখানে আসবে।",
                 })
               : pick(lang, { en: "Nothing to redo today.", bn: "আজ আবার করার কিছু নেই।" })}
           </p>
@@ -113,7 +113,7 @@ function List({ lang, title, items, dates = false }: { lang: Lang; title: string
               </Link>
               <p className="text-soft">
                 {[
-                  mistake.type ? pick(lang, TYPE_NAMES[mistake.type]) : SKILL_NAMES[mistake.skill],
+                  mistake.type ? pick(lang, TYPE_NAMES[mistake.type]) : LOG_NAMES[mistake.skill],
                   mistake.test && pick(lang, mistake.test),
                   mistake.reason && mistake.reason !== "wrong" && pick(lang, REASONS[mistake.reason]).toLowerCase(),
                   mistake.timesWrong > 1 &&

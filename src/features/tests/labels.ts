@@ -2,7 +2,7 @@ import type { Text } from "@/lib/i18n";
 
 import type { Track } from "./bands";
 import type { Reason } from "./marking";
-import type { ExamSkill, Mode, Paper, QuestionType } from "./types";
+import type { ExamSkill, LogSkill, Mode, Paper, QuestionType } from "./types";
 
 /* Names used on more than one page. */
 
@@ -12,6 +12,9 @@ export const SKILL_NAMES: Record<ExamSkill, string> = {
   writing: "Writing",
   speaking: "Speaking",
 };
+
+/** The Error Log also takes grammar. */
+export const LOG_NAMES: Record<LogSkill, string> = { ...SKILL_NAMES, grammar: "Grammar" };
 
 export const TYPE_NAMES: Record<QuestionType, Text> = {
   notes: { en: "Notes", bn: "Notes" },

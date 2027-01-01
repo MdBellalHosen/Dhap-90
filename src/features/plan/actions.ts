@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -14,7 +14,8 @@ import type { Text } from "@/lib/i18n";
 
 import { LAST_DAY } from "./curriculum";
 import { getPlan } from "./queries";
-import { canCatchUp, isDayDone, moveRemaining, situationOn } from "./schedule";
+import { canCatchUp, moveRemaining, situationOn } from "./schedule";
+import { tickTask } from "./tick";
 
 export type FormState = { error?: Text; saved?: boolean };
 
@@ -79,27 +80,7 @@ const toggleInput = z.object({
 export async function setTaskDone(dayNo: number, key: string, done: boolean): Promise<void> {
   const user = await requireUser();
   const input = toggleInput.parse({ dayNo, key, done });
-  const thisDay = and(eq(planDays.userId, user.id), eq(planDays.dayNo, input.dayNo));
-
-  await getDb().transaction(async (tx) => {
-    const [row] = await tx
-      .select({ tasksDone: planDays.tasksDone, tasks: lessons.tasks })
-      .from(planDays)
-      .innerJoin(lessons, eq(lessons.id, planDays.lessonId))
-      .where(thisDay)
-      .for("update", { of: planDays });
-    if (!row || !row.tasks.some((task) => task.key === input.key)) return;
-
-    const others = row.tasksDone.filter((k) => k !== input.key);
-    const tasksDone = input.done ? [...others, input.key] : others;
-    await tx
-      .update(planDays)
-      .set({
-        tasksDone,
-        completedAt: isDayDone(row.tasks, tasksDone) ? sql`coalesce(${planDays.completedAt}, now())` : null,
-      })
-      .where(thisDay);
-  });
+  await getDb().transaction((tx) => tickTask(tx, user.id, input.dayNo, input.key, input.done));
   refresh();
 }
 

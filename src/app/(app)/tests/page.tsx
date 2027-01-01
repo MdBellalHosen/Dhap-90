@@ -14,6 +14,11 @@ import { getLang } from "@/lib/prefs";
 
 export const metadata: Metadata = { title: "Tests" };
 
+const WEEKLY = {
+  en: "For Day 7. Half the length of the exam, and easier: it checks what the first week taught. Writing and Speaking for that day are lessons in the plan.",
+  bn: "দিন ৭-এর জন্য। পরীক্ষার অর্ধেক, আর সহজ: প্রথম সপ্তাহে যা শিখলেন সেটাই দেখে। ওই দিনের Writing আর Speaking আছে plan-এর lesson হিসেবে।",
+};
+
 export default async function TestsPage() {
   const user = await requireUser();
   const [lang, tests, finished, unfinished] = await Promise.all([
@@ -23,7 +28,8 @@ export default async function TestsPage() {
     getUnfinished(user.id),
   ]);
   const placement = tests.find((test) => test.kind === "placement");
-  const full = tests.filter((test) => test.kind === "full");
+  // The shorter ones first.
+  const whole = [...tests.filter((test) => test.kind === "weekly"), ...tests.filter((test) => test.kind === "full")];
   const { track } = user.settings;
 
   return (
@@ -99,7 +105,7 @@ export default async function TestsPage() {
         </section>
       )}
 
-      {full.map((test) => (
+      {whole.map((test) => (
         <section key={test.id}>
           <h2 className="text-2xl font-bold">{pick(lang, test.title)}</h2>
           <div className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-sheet">
@@ -116,9 +122,9 @@ export default async function TestsPage() {
           <p className="mt-3 max-w-prose text-soft">
             <Bi
               lang={lang}
-              text={{
-                en: "Keep the whole test for a day when you can sit it under exam conditions. Practising its parts first would show you the answers. For daily practice, use the drills under Question types.",
-                bn: "পুরো test-টা রাখুন এমন দিনের জন্য, যেদিন পরীক্ষার মতো বসে দিতে পারবেন। আগে অংশগুলো practice করলে উত্তর জানা হয়ে যাবে। রোজকার practice-এর জন্য Question types-এর drill করুন।",
+              text={test.kind === "weekly" ? WEEKLY : {
+                en: "Keep the whole test for a day when you can sit it under exam conditions. Practising its parts first would show you the answers. For daily practice, use the drills under Practice.",
+                bn: "পুরো test-টা রাখুন এমন দিনের জন্য, যেদিন পরীক্ষার মতো বসে দিতে পারবেন। আগে অংশগুলো practice করলে উত্তর জানা হয়ে যাবে। রোজকার practice-এর জন্য Practice পাতার drill করুন।",
               }}
             />
           </p>
@@ -137,7 +143,7 @@ export default async function TestsPage() {
           />
         </p>
         <Link href="/practice" className="button button-plain mt-4">
-          {pick(lang, { en: "See the question types", bn: "প্রশ্নের ধরনগুলো দেখুন" })}
+          {pick(lang, { en: "Open practice", bn: "Practice খুলুন" })}
         </Link>
       </section>
 

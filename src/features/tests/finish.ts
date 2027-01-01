@@ -6,6 +6,7 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { answers, attempts, bandTables, mistakes, questionGroups, questions, testSections, users } from "@/db/schema";
 import { firstDue } from "@/features/mistakes/schedule";
+import { tickTask } from "@/features/plan/tick";
 import { appToday } from "@/lib/dates";
 
 import { bandFor, type BandRow, trackFor } from "./bands";
@@ -96,6 +97,12 @@ export async function finishAttempt(userId: number, id: number, sent: Progress):
         .set({ settings: sql`${users.settings} || ${placement}::jsonb` })
         .where(eq(users.id, userId));
       return true;
+    }
+
+    // A whole paper of Weekly Test 3 is a task of Day 21.
+    const week = /^weekly-(\d+)$/.exec(attempt.testId)?.[1];
+    if (week && attempt.mode === "test" && !attempt.parts) {
+      await tickTask(tx, userId, Number(week) * 7, attempt.paper, true);
     }
 
     // A blank is not a mistake to learn from: the result page shows those.

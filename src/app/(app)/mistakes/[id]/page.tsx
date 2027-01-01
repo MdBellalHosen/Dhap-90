@@ -6,8 +6,9 @@ import { SubmitButton } from "@/components/submit-button";
 import { judgeMistake } from "@/features/mistakes/actions";
 import { getMistake, type MistakeSource } from "@/features/mistakes/queries";
 import { Redo, type RedoQuestion } from "@/features/mistakes/redo";
+import { RedoExercise } from "@/features/mistakes/redo-exercise";
 import { questionText } from "@/features/tests/gaps";
-import { SKILL_NAMES } from "@/features/tests/labels";
+import { LOG_NAMES } from "@/features/tests/labels";
 import { isWritten } from "@/features/tests/marking";
 import type { Option } from "@/features/tests/types";
 import { requireUser } from "@/lib/auth/session";
@@ -22,7 +23,7 @@ export default async function MistakePage({ params }: Props) {
   const user = await requireUser();
   const [lang, found] = await Promise.all([getLang(), getMistake(user.id, Number((await params).id))]);
   if (!found) notFound();
-  const { mistake, source } = found;
+  const { mistake, source, lesson } = found;
 
   return (
     <div>
@@ -30,9 +31,18 @@ export default async function MistakePage({ params }: Props) {
         {pick(lang, { en: "All mistakes", bn: "সব ভুল" })}
       </Link>
       <h1 className="mt-2 mb-4 text-3xl font-bold">
-        {source ? `${pick(lang, source.test)}, ${SKILL_NAMES[mistake.skill]}` : SKILL_NAMES[mistake.skill]}
+        {lesson ? pick(lang, lesson.title) : source ? `${pick(lang, source.test)}, ${LOG_NAMES[mistake.skill]}` : LOG_NAMES[mistake.skill]}
       </h1>
-      {source ? (
+      {lesson ? (
+        <RedoExercise
+          key={mistake.id}
+          lang={lang}
+          id={mistake.id}
+          exercise={lesson.exercise}
+          audio={lesson.audio}
+          lessonId={lesson.lessonId}
+        />
+      ) : source ? (
         <Redo key={mistake.id} lang={lang} question={toQuestion(mistake.id, source)} />
       ) : (
         <div className="grid max-w-2xl gap-5">

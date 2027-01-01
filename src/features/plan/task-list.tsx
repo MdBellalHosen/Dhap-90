@@ -7,6 +7,7 @@ import { Bi } from "@/components/bi";
 import { type Lang, num, pick, type Text } from "@/lib/i18n";
 
 import { setTaskDone } from "./actions";
+import type { Place } from "./places";
 import type { PlanTask, Skill } from "./types";
 
 const SKILLS: Record<Skill, Text> = {
@@ -20,15 +21,6 @@ const SKILLS: Record<Skill, Text> = {
   mistakes: { en: "Mistakes", bn: "ভুল" },
 };
 
-/** Where the work for a task already is in the app. */
-function placeFor(skill: Skill, isTest: boolean): { href: string; text: Text } | null {
-  if (skill === "mistakes") return { href: "/mistakes", text: { en: "Open your mistakes", bn: "ভুলগুলো খুলুন" } };
-  if (isTest && (skill === "listening" || skill === "reading")) {
-    return { href: "/tests", text: { en: "Open the tests", bn: "Test খুলুন" } };
-  }
-  return null;
-}
-
 /** The day as a timetable: a longer task takes more room on the page. */
 export function TaskList({
   lang,
@@ -36,14 +28,15 @@ export function TaskList({
   tasks,
   tasksDone,
   short,
-  isTest,
+  places,
 }: {
   lang: Lang;
   dayNo: number;
   tasks: PlanTask[];
   tasksDone: string[];
   short: boolean;
-  isTest: boolean;
+  /** For each task, where its work is in the app. */
+  places: Record<string, Place | null>;
 }) {
   const [, startTransition] = useTransition();
   const [done, setDone] = useOptimistic(tasksDone, (current, change: { key: string; done: boolean }) =>
@@ -63,7 +56,7 @@ export function TaskList({
         const isDone = done.includes(task.key);
         const minutes = short ? task.shortMinutes : task.minutes;
         const title = pick(lang, task.title);
-        const place = placeFor(task.skill, isTest);
+        const place = places[task.key];
         return (
           <li
             key={task.key}

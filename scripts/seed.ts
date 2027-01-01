@@ -5,9 +5,10 @@ import { sql } from "drizzle-orm";
 import { connect } from "../src/db/connect";
 import { lessons, modules } from "../src/db/schema";
 import { CURRICULUM, MODULES } from "../src/features/plan/curriculum";
+import { seedLearning } from "./seed-learning";
 import { seedTests } from "./seed-tests";
 
-/* Safe to run again: it refreshes the plan and the tests, and never touches progress. */
+/* Safe to run again: it refreshes the plan, the tests, the lessons and the words, and never touches progress. */
 
 const { db, pool } = connect();
 try {
@@ -59,7 +60,7 @@ try {
           tasks: sql`excluded.tasks`,
         },
       });
-    return seedTests(tx);
+    return [await seedTests(tx), await seedLearning(tx)].join(", ");
   });
   console.log(`Added ${MODULES.length} modules and ${CURRICULUM.length} days, and ${added}.`);
 } finally {
