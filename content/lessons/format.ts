@@ -73,6 +73,7 @@ type Written = Pick<LessonBody, "why"> & {
   practice?: string;
   task?: Task;
   use?: Text;
+  prompt?: string;
 };
 
 function build(id: string, written: Written): LessonBody {
@@ -93,8 +94,32 @@ function build(id: string, written: Written): LessonBody {
     task: written.task ?? null,
     use: written.use ?? null,
     audio: list.some((exercise) => exercise.say) ? `lessons/${id}` : null,
+    ...(written.prompt ? { prompt: written.prompt } : {}),
   };
 }
+
+type Spoken = [promptEn: string, promptBn: string];
+
+/** A piece of writing at the end of a lesson. */
+export const write = (words: number, [en, bn]: Spoken, checklist: Pair[], model: string, modelBn: string): Task => ({
+  mode: "write",
+  prompt: t(en, bn),
+  words,
+  checklist: checklist.map(([one, two]) => t(one, two)),
+  model,
+  modelBn,
+});
+
+/** Something to say at the end of a lesson: seconds to think, and seconds to speak. */
+export const speak = ([prepare, most]: [number, number], [en, bn]: Spoken, checklist: Pair[], model: string, modelBn: string): Task => ({
+  mode: "speak",
+  prompt: t(en, bn),
+  prepare,
+  speak: most,
+  checklist: checklist.map(([one, two]) => t(one, two)),
+  model,
+  modelBn,
+});
 
 /** Module 0: lessons before Day 1. */
 export function intro(no: number, title: Text, minutes: number, written: Written): Lesson {

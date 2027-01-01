@@ -3,6 +3,7 @@ import { and, notInArray, sql } from "drizzle-orm";
 import { PROMPTS } from "../content/prompts/index";
 import type { Db } from "../src/db/connect";
 import { prompts, tests } from "../src/db/schema";
+import type { Lesson } from "../src/features/lessons/types";
 import { checkPrompt } from "../src/features/prompts/check";
 import { clipsOf } from "./recordings";
 
@@ -76,4 +77,23 @@ export function checkTestPrompts(list: { id: string; writing?: string[]; speakin
     }
   }
   return problems;
+}
+/** The exam task at the end of a lesson has to exist, and it must not give away a test. */
+export function checkLessonPrompts(
+  lessons: Pick<Lesson, "id" | "prompt" | "task">[],
+  list: { id: string; writing?: string[]; speaking?: string[] }[],
+): string[] {
+  const known = new Map(PROMPTS.map((prompt) => [prompt.id, prompt]));
+  const taken = new Map(list.flatMap((test) => [...(test.writing ?? []), ...(test.speaking ?? [])].map((id) => [id, test.id])));
+  const seen = new Map<string, string>();
+  return lessons.flatMap(({ id, prompt, task }) => {
+    if (!prompt) return [];
+    const problems: string[] = [];
+    const skill = task?.mode === "speak" ? "speaking" : "writing";
+    if (known.get(prompt)?.skill !== skill) problems.push(`${id}: there is no ${skill} task "${prompt}"`);
+    if (taken.has(prompt)) problems.push(`${id}: ${prompt} belongs to ${taken.get(prompt)}`);
+    if (seen.has(prompt)) problems.push(`${id}: ${prompt} is already in ${seen.get(prompt)}`);
+    seen.set(prompt, id);
+    return problems;
+  });
 }

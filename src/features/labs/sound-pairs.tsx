@@ -32,10 +32,10 @@ export function SoundPairs({ lang, audio, pairs, clips }: { lang: Lang; audio: s
         ))}
       </ul>
       <section>
-        <h3 className="mb-3 text-xl font-bold">
+        <h2 className="mb-3 text-xl font-bold">
           {pick(lang, { en: "Say: ", bn: "বলুন: " })}
           <span lang="en">“Say {word} again.”</span>
-        </h3>
+        </h2>
         {clips[chosen] && <Echo key={chosen} lang={lang} audio={audio} clip={clips[chosen]} />}
       </section>
     </div>

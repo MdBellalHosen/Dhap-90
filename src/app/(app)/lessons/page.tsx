@@ -28,11 +28,11 @@ export default async function LessonsPage() {
   const intro = lessons.filter((lesson) => lesson.kind === "intro");
   const grammar = lessons.filter((lesson) => lesson.kind === "grammar");
   const skills = lessons.filter((lesson) => lesson.kind === "skill");
+  const own = lessons.filter((lesson) => lesson.kind === "own");
   const introLeft = intro.find((lesson) => !results.has(lesson.id));
   const situation = situationOn(plan, appToday());
   const day = situation.kind === "today" || situation.kind === "missed" ? situation.today[0]! : 1;
   const openWeek = Math.ceil(day / 7);
-  const weeks = [...Map.groupBy(grammar, weekOf)];
 
   return (
     <div className="grid max-w-3xl gap-12">
@@ -71,7 +71,7 @@ export default async function LessonsPage() {
         </section>
       )}
 
-      {weeks.length > 0 && (
+      {grammar.length > 0 && (
         <section>
           <h2 className="text-2xl font-bold">
             {pick(lang, { en: "Grammar, from zero to advanced", bn: "Grammar, শূন্য থেকে advanced" })}
@@ -85,48 +85,32 @@ export default async function LessonsPage() {
               }}
             />
           </p>
-          <div className="mt-4 border-t border-line">
-            {weeks.map(([week, list]) => {
-              const passed = list.filter((lesson) => state(results.get(lesson.id)) === "passed").length;
-              return (
-                <details key={week} open={week === openWeek} className="border-b border-line">
-                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 py-2 font-semibold">
-                    <span>
-                      {pick(lang, { en: `Week ${week}`, bn: `সপ্তাহ ${num("bn", week)}` })}
-                      <span className="ml-3 font-normal text-soft">
-                        {pick(lang, {
-                          en: `Days ${list[0]!.dayNo} to ${list.at(-1)!.dayNo}`,
-                          bn: `দিন ${num("bn", list[0]!.dayNo!)} থেকে ${num("bn", list.at(-1)!.dayNo!)}`,
-                        })}
-                      </span>
-                    </span>
-                    <span className="shrink-0 font-normal text-soft tabular-nums">
-                      {num(lang, passed)} / {num(lang, list.length)}
-                    </span>
-                  </summary>
-                  <List lang={lang} lessons={list} results={results} />
-                </details>
-              );
-            })}
-          </div>
+          <Weeks lang={lang} lessons={grammar} results={results} openWeek={openWeek} />
         </section>
       )}
 
       {skills.length > 0 && (
         <section>
           <h2 className="text-2xl font-bold">
-            {pick(lang, { en: "First steps in the four skills", bn: "চার skill-এর প্রথম ধাপ" })}
+            {pick(lang, { en: "The four skills, step by step", bn: "চার skill, ধাপে ধাপে" })}
           </h2>
           <p className="mt-2 max-w-prose">
             <Bi
               lang={lang}
               text={{
-                en: "For the first week. After that, the plan leads you to the question types and drills.",
-                bn: "প্রথম সপ্তাহের জন্য। এরপর plan আপনাকে প্রশ্নের ধরন আর drill-এ নিয়ে যাবে।",
+                en: "Listening and Reading begin here in week 1, and then go on in the question types and drills. Writing and Speaking have their own lessons up to week 10, each with something to write or say.",
+                bn: "Listening আর Reading সপ্তাহ ১-এ এখানে শুরু, তারপর প্রশ্নের ধরন আর drill-এ চলে। Writing আর Speaking-এর নিজের lesson আছে সপ্তাহ ১০ পর্যন্ত, প্রতিটায় কিছু লিখতে বা বলতে হয়।",
               }}
             />
           </p>
-          <List lang={lang} lessons={skills} results={results} />
+          <Weeks lang={lang} lessons={skills} results={results} openWeek={openWeek} />
+        </section>
+      )}
+
+      {own.length > 0 && (
+        <section>
+          <h2 className="text-2xl font-bold">{pick(lang, { en: "Made for you in the chat", bn: "Chat-এ আপনার জন্য বানানো" })}</h2>
+          <List lang={lang} lessons={own} results={results} />
         </section>
       )}
 
@@ -157,6 +141,45 @@ const STATES: Record<State, Text> = {
   weak: { en: "do again", bn: "আবার করুন" },
   new: { en: "", bn: "" },
 };
+
+function Weeks({
+  lang,
+  lessons,
+  results,
+  openWeek,
+}: {
+  lang: Lang;
+  lessons: LessonSummary[];
+  results: Map<string, PracticeSummary>;
+  openWeek: number;
+}) {
+  return (
+    <div className="mt-4 border-t border-line">
+      {[...Map.groupBy(lessons, weekOf)].map(([week, list]) => {
+        const passed = list.filter((lesson) => state(results.get(lesson.id)) === "passed").length;
+        return (
+          <details key={week} open={week === openWeek} className="border-b border-line">
+            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 py-2 font-semibold">
+              <span>
+                {pick(lang, { en: `Week ${week}`, bn: `সপ্তাহ ${num("bn", week)}` })}
+                <span className="ml-3 font-normal text-soft">
+                  {pick(lang, {
+                    en: `Days ${list[0]!.dayNo} to ${list.at(-1)!.dayNo}`,
+                    bn: `দিন ${num("bn", list[0]!.dayNo!)} থেকে ${num("bn", list.at(-1)!.dayNo!)}`,
+                  })}
+                </span>
+              </span>
+              <span className="shrink-0 font-normal text-soft tabular-nums">
+                {num(lang, passed)} / {num(lang, list.length)}
+              </span>
+            </summary>
+            <List lang={lang} lessons={list} results={results} />
+          </details>
+        );
+      })}
+    </div>
+  );
+}
 
 function List({ lang, lessons, results }: { lang: Lang; lessons: LessonSummary[]; results: Map<string, PracticeSummary> }) {
   return (

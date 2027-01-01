@@ -41,7 +41,10 @@ export default async function EssayPage({ params }: Props) {
         {versions.length > 1 && <Versions lang={lang} versions={versions} current={essay.id} />}
       </div>
 
-      <EssayFeedback lang={lang} work={essay} part={prompt!.part} />
+      <section>
+        <h2 className="sr-only">{pick(lang, { en: "Feedback", bn: "Feedback" })}</h2>
+        <EssayFeedback lang={lang} work={essay} part={prompt!.part} />
+      </section>
 
       <div className="flex flex-wrap gap-3">
         <Link href={`/essays/${essay.id}/rewrite`} className="button button-main">

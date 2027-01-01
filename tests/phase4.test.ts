@@ -5,6 +5,8 @@ import { BANGLA } from "@content/labs/bangla";
 import { IDEAS } from "@content/labs/ideas";
 import { SHADOWING } from "@content/labs/shadowing";
 import { SOUNDS, STRESS } from "@content/labs/sounds";
+import { TESTS } from "@content/index";
+import { LESSONS } from "@content/lessons/index";
 import { PROMPTS } from "@content/prompts/index";
 
 import { pausesIn } from "@/components/use-recorder";
@@ -12,6 +14,8 @@ import { lessonShape, testShape, toLesson, toTest } from "@/features/chat/author
 import { checkOverview } from "@/features/labs/overview";
 import { checkLesson } from "@/features/lessons/check";
 import { markExercise } from "@/features/lessons/marking";
+import { CURRICULUM } from "@/features/plan/curriculum";
+import { taskPlace, WITH_ALL_PAPERS } from "@/features/plan/places";
 import { checkPrompt } from "@/features/prompts/check";
 import { ticksFor } from "@/features/prompts/charts";
 import { describeChart } from "@/features/prompts/describe";
@@ -23,6 +27,34 @@ import { lastOf, mockBand, nextPaper } from "@/features/tests/mock";
 import { writingSeconds } from "@/features/tests/timing";
 
 const prompt = (id: string) => PROMPTS.find((one) => one.id === id)!;
+
+describe("the plan and what is in the app", () => {
+  it("knows which test days have all four papers", () => {
+    const full = { "full-1": 28, "full-2": 56, "full-3": 84, "full-4": 90 } as Record<string, number>;
+    const complete = TESTS.filter((test) => {
+      const count = (skill: string) =>
+        test.sections.filter((one) => one.skill === skill).flatMap((one) => one.groups.flatMap((group) => group.questions)).length;
+      const [listening, reading] = test.kind === "full" ? [40, 40] : [20, 13];
+      return count("listening") === listening && count("reading") === reading && test.writing?.length && test.speaking?.length;
+    }).map((test) => full[test.id] ?? Number(test.id.replace("weekly-", "")) * 7);
+    expect(complete.sort((a, b) => a - b)).toEqual(WITH_ALL_PAPERS);
+  });
+
+  it("leads every task of every study day to a page", () => {
+    for (const day of CURRICULUM) {
+      for (const task of day.tasks) {
+        expect(taskPlace(day, task, LESSONS), `Day ${day.dayNo}, ${task.key}`).not.toBeNull();
+      }
+    }
+  });
+
+  it("has a lesson for Writing and Speaking up to week 10", () => {
+    const without = CURRICULUM.filter((day) => day.kind === "lesson" && day.dayNo > 7 && day.dayNo <= 70)
+      .flatMap((day) => day.tasks.filter((task) => task.skill === "writing" || task.skill === "speaking").map((task) => ({ day, task })))
+      .filter(({ day, task }) => !LESSONS.some((one) => one.dayNo === day.dayNo && one.slot === task.key));
+    expect(without.map(({ day, task }) => `${day.dayNo} ${task.key}`)).toEqual([]);
+  });
+});
 
 describe("an interview", () => {
   const list = [prompt("s1-home"), prompt("s1-meals"), prompt("s2-teacher")];

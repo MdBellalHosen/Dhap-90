@@ -39,12 +39,12 @@ export function CriteriaList({ lang, score, part }: { lang: Lang; score: Score; 
         <li key={one.key} className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[4rem_1fr]">
           <p className="text-3xl font-bold tabular-nums">{one.band === null ? "–" : num(lang, one.band)}</p>
           <div className="grid gap-2">
-            <h4 className="text-lg font-bold">
+            <h3 className="text-lg font-bold">
               {criterionName(one.key, part)}
               <span className="block text-base font-normal text-soft">
                 <Bi lang={lang} text={criterionAbout(one.key, part)} />
               </span>
-            </h4>
+            </h3>
             <p>
               <Bi lang={lang} text={one.why} />
             </p>

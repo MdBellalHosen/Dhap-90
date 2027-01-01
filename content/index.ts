@@ -8,6 +8,11 @@ import { listening } from "./tests/full-1-listening";
 import { reading } from "./tests/full-1-reading";
 import { placement } from "./tests/placement";
 import { weekly1 } from "./tests/weekly-1";
+import { weekly2 } from "./tests/weekly-2";
+import { weekly3 } from "./tests/weekly-3";
+import { weekly5 } from "./tests/weekly-5";
+import { weekly6 } from "./tests/weekly-6";
+import { weekly7 } from "./tests/weekly-7";
 
 /** Weeks 4, 8 and 12 have a full test. The others have one Writing task and one card. */
 function weekly(no: number, writing: string, speaking: string, sections: Test["sections"] = []): Test {
@@ -33,12 +38,12 @@ export const TESTS: Test[] = [
     speaking: ["s1-neighbours", "s1-photos", "s1-time", "s2-city-change"],
   },
   weekly1,
-  weekly(2, "w1-courses", "s2-first-day"),
-  weekly(3, "w1-water-use", "s2-market"),
-  weekly(5, "w2-young-crime", "s2-tree-animal"),
-  weekly(6, "w2-home-language", "s2-website"),
-  weekly(7, "w2-three-generations", "s2-argument"),
-  weekly(9, "w2-tall-city", "s2-experiment"),
+  weekly(2, "w1-courses", "s2-first-day", weekly2),
+  weekly(3, "w1-water-use", "s2-market", weekly3),
+  weekly(5, "w2-young-crime", "s2-tree-animal", weekly5),
+  weekly(6, "w2-home-language", "s2-website", weekly6),
+  weekly(7, "w2-three-generations", "s2-argument", weekly7),
+  weekly(9, "w2-punish-theft", "s2-experiment"),
   weekly(10, "w1-park", "s2-art-work"),
   weekly(11, "w2-museum-price", "s2-other-country"),
   ...listeningDrills,

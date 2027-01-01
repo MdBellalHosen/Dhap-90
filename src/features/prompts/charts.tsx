@@ -184,11 +184,16 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
       <table className="mx-auto text-left text-base">
         <thead>
           <tr className="border-b-2 border-ink">
-            {head.map((cell, i) => (
-              <th key={i} scope="col" className={`px-3 py-1.5 align-bottom font-semibold ${i > 0 ? "text-right" : ""}`}>
-                {cell}
-              </th>
-            ))}
+            {head.map((cell, i) =>
+              // An empty corner is not a heading.
+              cell ? (
+                <th key={i} scope="col" className={`px-3 py-1.5 align-bottom font-semibold ${i > 0 ? "text-right" : ""}`}>
+                  {cell}
+                </th>
+              ) : (
+                <td key={i} />
+              ),
+            )}
           </tr>
         </thead>
         <tbody className="divide-y divide-line">

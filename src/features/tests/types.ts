@@ -53,7 +53,7 @@ export type Layout =
   | { kind: "text"; paragraphs: string[] }
   | { kind: "list"; figure?: FigureId };
 
-export type FigureId = "ashmere-park" | "harbour-museum" | "drip-irrigation";
+export type FigureId = "ashmere-park" | "harbour-museum" | "drip-irrigation" | "westbrook-college";
 
 export type Question = {
   number: number;

@@ -41,6 +41,7 @@ export default async function ModelPage({ params }: Props) {
             <ChartView chart={figure} />
           </div>
         ))}
+      <h2 className="sr-only">{pick(lang, { en: "Model answers", bn: "নমুনা উত্তর" })}</h2>
       <ModelAnswers lang={lang} models={body.models} />
       <p>
         <Link href={`/${prompt.skill}/${prompt.id}`} className="button button-main">

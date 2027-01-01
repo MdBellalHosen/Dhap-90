@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/dates";
 import { type Lang, num, pick, singleLang, type Text } from "@/lib/i18n";
 
 import type { PlanEntry } from "./queries";
-import { type Place, taskPlace } from "./places";
+import { type Place, taskPlace, WITH_ALL_PAPERS } from "./places";
 import { TaskList } from "./task-list";
 
 function duration(lang: Lang, minutes: number): string {
@@ -58,9 +58,6 @@ export function DayView({
     </section>
   );
 }
-
-/** Test days whose four papers are all in the app. */
-const WITH_ALL_PAPERS = [28];
 
 /** What is still missing in the app on this day, and what to do instead. */
 function noteFor(day: PlanEntry, places: Record<string, Place | null>): Text | null {

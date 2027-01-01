@@ -120,7 +120,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
         type="button"
         onClick={show}
         aria-expanded={open}
-        aria-label={pick(lang, { en: "Open the chat", bn: "Chat খুলুন" })}
+        aria-label={pick(lang, { en: "Ask: open the chat", bn: "জিজ্ঞেস করুন: chat খুলুন" })}
         className={`button button-main fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 rounded-full shadow-md md:right-6 md:bottom-6 ${open ? "invisible" : ""}`}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
@@ -136,7 +136,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
           onKeyDown={(event) => event.key === "Escape" && hide()}
           className="fixed inset-0 z-30 flex flex-col bg-sheet md:left-auto md:w-[26rem] md:border-l md:border-line md:shadow-xl"
         >
-          <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
             <h2 className="text-xl font-bold">{pick(lang, { en: "Ask", bn: "জিজ্ঞেস করুন" })}</h2>
             <div className="flex items-center gap-4">
               {state && state.messages.length > 0 && !asking && (
@@ -155,7 +155,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
                 {pick(lang, { en: "Close", bn: "বন্ধ করুন" })}
               </button>
             </div>
-          </header>
+          </div>
 
           <div ref={list} className="min-h-0 grow overflow-y-auto px-4 py-4" tabIndex={0} role="log" aria-live="polite" aria-label={pick(lang, { en: "Messages", bn: "কথাবার্তা" })}>
             {state === null && !problem && <p className="text-soft">{pick(lang, { en: "Opening", bn: "খোলা হচ্ছে" })}</p>}

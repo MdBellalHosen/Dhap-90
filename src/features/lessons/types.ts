@@ -67,6 +67,8 @@ export type LessonBody = {
   use: Text | null;
   /** File in public/audio with every spoken line, without .mp3 */
   audio: string | null;
+  /** A whole exam task to do with what was learnt: an id in content/prompts. */
+  prompt?: string;
 };
 
 export type Lesson = LessonBody & {

@@ -26,6 +26,7 @@ export function LessonView({
   saved,
   work = null,
   ready = false,
+  exam = null,
   next,
   start = "learn",
 }: {
@@ -37,6 +38,8 @@ export function LessonView({
   work?: Work | null;
   /** An AI service is set up. */
   ready?: boolean;
+  /** A whole exam task to use the lesson in. */
+  exam?: Next | null;
   next: Next;
   start?: Step;
 }) {
@@ -156,9 +159,16 @@ export function LessonView({
         <div className="max-w-2xl">
           <p className="text-2xl font-bold">{pick(lang, { en: "Lesson finished", bn: "Lesson শেষ" })}</p>
           <Use lang={lang} use={lesson.use} />
-          <Link href={next.href} className="button button-main mt-6">
-            {pick(lang, next.text)}
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {exam && (
+              <Link href={exam.href} className="button button-main">
+                {pick(lang, exam.text)}
+              </Link>
+            )}
+            <Link href={next.href} className={`button ${exam ? "button-plain" : "button-main"}`}>
+              {pick(lang, next.text)}
+            </Link>
+          </div>
         </div>
       )}
 

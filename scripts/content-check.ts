@@ -9,7 +9,7 @@ import { checkPrompt } from "../src/features/prompts/check";
 import { checkTest, type Problem, wordCount } from "../src/features/tests/check";
 import { checkWords } from "../src/features/words/check";
 import { allRecordings } from "./recordings";
-import { checkTestPrompts } from "./seed-prompts";
+import { checkLessonPrompts, checkTestPrompts } from "./seed-prompts";
 
 /* npm run content:check */
 
@@ -19,6 +19,7 @@ const problems: Problem[] = [
   ...checkWords(WORDS, 20),
   ...PROMPTS.flatMap(checkPrompt),
   ...checkTestPrompts(TESTS).map((text) => ({ level: "error" as const, where: "tests", text })),
+  ...checkLessonPrompts(LESSONS, TESTS).map((text) => ({ level: "error" as const, where: "lessons", text })),
 ];
 
 const ids = [...TESTS, ...LESSONS, ...PROMPTS].map((one) => one.id);

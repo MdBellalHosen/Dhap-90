@@ -177,7 +177,7 @@ const WEEKS: Week[] = [
       [t("Fronting and emphasis", "সামনে এনে জোর দেওয়া"), W, t("Task 1 in 20 minutes", "Task 1, ২০ মিনিটে"), L, t("Hard Parts 3 and 4", "কঠিন Part 3 ও 4")],
       [t("Ellipsis: leaving words out", "Ellipsis: শব্দ বাদ দিয়ে বলা"), S, t("A cue card you have never seen", "অচেনা cue card"), W, t("Task 2 in 40 minutes", "Task 2, ৪০ মিনিটে")],
       [t("The subjunctive and formal structures", "Subjunctive ও formal গঠন"), L, t("Your weakest question type", "যে ধরনে সবচেয়ে দুর্বল"), R, t("Recognising paraphrase", "অন্যভাবে বলা কথা চেনা")],
-      [t("The impersonal passive", "It is believed that ধরনের passive"), W, t("A formal essay", "Formal essay"), S, t("Part 3: abstract topics", "Part 3: বিমূর্ত বিষয়")],
+      [t("The impersonal passive", "It is believed that ধরনের passive"), W, t("A formal essay", "Formal ভাষায় essay"), S, t("Part 3: abstract topics", "Part 3: বিমূর্ত বিষয়")],
     ],
   },
   {

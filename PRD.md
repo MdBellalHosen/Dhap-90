@@ -4,9 +4,9 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.2 |
-| তারিখ | 1 January 2027 |
-| অবস্থা | Phase 1, 2 ও 3-এর code তৈরি (login, plan, test engine, placement, Error Log, lesson, grammar, vocabulary, ছোট practice)। Phase 4 ও 5 পরিকল্পনায় |
+| Version | 2.3 |
+| তারিখ | 2 January 2027 |
+| অবস্থা | Phase 1 থেকে 4-এর code তৈরি (login, plan, test engine, lesson, grammar, vocabulary, Writing ও Speaking-এর AI score, chat box, ছোট practice)। AI-এর অংশ এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা, আসল key দিয়ে নয়। Phase 5 পরিকল্পনায় |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
 | মাসিক খরচ | $0, যতক্ষণ free limit-এর ভেতরে এবং ব্যক্তিগত ব্যবহারে থাকে |
@@ -473,7 +473,8 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 - P1: 4-5 মিনিট। P2: ১ মিনিট প্রস্তুতি, ২ মিনিট পর্যন্ত কথা। P3: 4-5 মিনিট। মোট 11-14 মিনিট [9]।
 - Examiner প্রশ্ন audio-তে শোনাবে, উত্তর record হবে, প্রতিটা উত্তর আলাদা upload হবে।
 - Transcript, চার criterion-এর feedback, pause ও filler-এর হিসাব, আর নিজের উত্তরের উন্নত version।
-- Browser-এর speech recognition শুধু live caption-এর জন্য, কারণ support আংশিক [10]। Score আসবে server-এ পাঠানো recording থেকে।
+- Browser-এর speech recognition ব্যবহার হয় না, কারণ support আংশিক [10]। Transcript আর score দুটোই আসে server-এ পাঠানো recording থেকে।
+- মাঝপথে page বন্ধ হলে বা internet গেলে interview একই জায়গা থেকে চলে; যে উত্তর upload হয়নি সেটা device-এ থাকে, পরে আবার পাঠায়।
 
 ### 7.5 Vocabulary (English-বাংলা)
 - প্রতিটা শব্দে: অর্থ (বাংলা ও English), part of speech, British IPA, audio, উদাহরণ ও তার অনুবাদ, আর একসাথে বসা শব্দ।
@@ -493,8 +494,8 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 - **Full Mock:** Listening → Reading → Writing → Speaking, প্রায় ২ ঘণ্টা ৪৫ মিনিট।
 - **আলাদা part:** চারটার যেকোনো একটা আলাদা করে দেওয়া যাবে। চারটা শেষ হলে overall band আসবে।
 - **Express (২৫ মিনিট) ও Mini (৫০ মিনিট):** ব্যস্ত দিনের জন্য। British Council-ও এই দুই মাপের mock দেয় [38]।
-- **Full Test:** এখন Listening ও Reading, প্রতিটা আলাদা করে বা এক এক part practice হিসেবে। Writing ও Speaking Phase 4-এ যোগ হলে চারটা মিলে Full Mock।
-- **Weekly Test (প্রায় ৭৫ মিনিট):** Listening 20 প্রশ্ন, Reading এক passage 13 প্রশ্ন, Writing এক task, Speaking P2। সপ্তাহ 4, 8, 12-এ এর জায়গায় Full Mock।
+- **Full Test 1:** চারটা part-ই আছে। এক বসায় পরপর বা আলাদা আলাদা দিনে দেওয়া যায়। প্রতিটা part-এর শেষ band নিয়ে overall band হয়, কোনটা বাকি সেটাও দেখায়।
+- **Weekly Test (প্রায় ৭৫ মিনিট):** Listening 20 প্রশ্ন, Reading এক passage 13 প্রশ্ন, Writing এক task, Speaking P2। সপ্তাহ 4, 8, 12-এ এর জায়গায় Full Mock। সপ্তাহ ১-এর Writing ও Speaking ছোট, lesson-এর মতো। কোন test-এর কী এখনও বাকি তা অংশ 15-এ।
 - **One Skill:** আগের mock-এর একটা skill আবার দেওয়া, কারণ আসল পরীক্ষাতেও computer test-এর ৬০ দিনের মধ্যে একটা skill আবার দেওয়া যায় [13]।
 
 ### 8.2 পরীক্ষার পর্দা
@@ -585,7 +586,7 @@ ielts.org শুধু কয়েকটা গড় মান প্রকা
 | 3 | 6-7 | 6-7 | 9-11 |
 | 2.5 | 4-5 | 4-5 | 6-8 |
 
-এর নিচে হলে "2.5-এর নিচে" দেখাবে। ৪০টার কম প্রশ্নে (এক part, drill, Weekly Test) band দেখানো হয় না, শুধু কতটা ঠিক আর শতকরা। Weekly Test-এর চওড়া band range Phase 3-এ।
+এর নিচে হলে "2.5-এর নিচে" দেখাবে। ৪০টার কম প্রশ্নে (এক part, drill, Weekly Test) band দেখানো হয় না, শুধু কতটা ঠিক আর শতকরা। Weekly Test-এর Writing ও Speaking-এ band range আসে, যেমন অংশ 9.3-এ।
 
 **Readiness Meter:** Cambridge বইগুলো band দেয় না, বলে তিন স্তর [41]। ৪০-এ প্রায় 11-18 পর্যন্ত "এখনও তৈরি নন", মাঝেরটা "হতে পারে, আরও practice দরকার", আর test ভেদে 24-31 থেকে "সম্ভবত তৈরি"। App শেষ ৩টা test-এর গড়ে এই তিন স্তর দেখায়: 19-এর নিচে, 19 থেকে 28-এর নিচে, আর 28 বা বেশি (24-31-এর মাঝামাঝি ধরা)। 8+ লক্ষ্যে "তৈরি" মানে L ও R দুটোতেই 35+।
 
@@ -613,15 +614,17 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 - Speaking: Fluency and Coherence; Lexical Resource; Grammatical Range and Accuracy; Pronunciation
 
 **কীভাবে হবে:**
-1. AI প্রতিটা criterion-এ আলাদা band দেবে, সাথে লেখা থেকে প্রমাণ বাক্য। Output হবে নির্দিষ্ট JSON।
-2. মোট band হিসাব করবে code, AI নয়।
-3. শব্দসংখ্যা code গুনবে। কম হলে AI-কে জানানো হবে।
-4. ফল range হিসেবে দেখাবে, "AI estimate" লেখা সহ।
-5. Pronunciation শুধু তখনই score পাবে যখন AI audio শুনেছে। শুধু transcript থাকলে "score করা যায়নি"।
+1. AI প্রতিটা criterion-এ আলাদা band দেয়, সাথে লেখা থেকে প্রমাণ বাক্য। Output নির্দিষ্ট JSON; না মিললে একবার ঠিক করতে বলা হয়।
+2. মোট band হিসাব করে code, AI নয়।
+3. শব্দসংখ্যা code গোনে। কম হলে AI-কে জানানো হয়।
+4. প্রমাণ হিসেবে দেওয়া বাক্য লেখায় সত্যিই আছে কিনা code মিলিয়ে দেখে; না থাকলে বাদ দেয়।
+5. ফল range হিসেবে দেখায় (হিসাবের band থেকে আধা band নিচে ও ওপরে), "AI estimate" লেখা সহ।
+6. Pronunciation শুধু তখনই score পায় যখন AI audio শুনেছে। শুধু transcript থাকলে "score করা যায়নি", আর band হয় বাকি তিনটা থেকে।
+7. Lesson-এর ছোট লেখা আর বলায় band নেই, শুধু কী ভালো, কী ঠিক করবেন।
 
 **সীমাবদ্ধতা:** ৬৫টা গবেষণায় AI আর মানুষের নম্বরের মিল (QWK) ছিল 0.00 থেকে 0.97, অনেকগুলোই 0.70-এর নিচে [20]। আরেক পরীক্ষায় AI-এর নম্বর মানুষের চেয়ে কম ছড়ানো ছিল [21]। তাই 7 আর 8.5-এর পার্থক্য AI ভালোভাবে না-ও ধরতে পারে।
 
-**Calibration:** examiner-এর নম্বর জানা এমন 5-10টা essay দিয়ে **Calibrate** page-এ model পরীক্ষা হবে। গড় পার্থক্য দেখে offset বসানো যাবে। Model বা prompt বদলালে আবার করতে হবে।
+**Calibration:** examiner-এর নম্বর জানা এমন 5-10টা essay দিয়ে **Calibrate** page-এ model পরীক্ষা হবে। ৫টা বা বেশি essay হলে গড় পার্থক্যটা (সিকি band-এর ধাপে) Writing-এর score-এ যোগ করার বোতাম আসে। Model বা prompt বদলালে page-ই জানায় যে আবার করতে হবে।
 
 **অফিসিয়াল মাপকাঠি:** Writing-এর public band descriptors (May 2023 version) [32] আর Speaking-এরটা [33] scoring prompt-এর ভিত্তি। নিচেরটা নিজের ভাষায় সংক্ষেপ; prompt লেখার সময় মূল document পাশে রাখতে হবে।
 
@@ -637,26 +640,30 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 - কোনো band পেতে হলে তার সব ভালো বৈশিষ্ট্য থাকতে হবে।
 - ২০ শব্দ বা কম হলে Band 1।
 - প্রশ্নের সাথে প্রায় সম্পর্ক না থাকলে Band 2 বা কম।
-- প্রশ্ন থেকে হুবহু কপি করা অংশ শব্দ গোনায় ধরা হবে না।
-- Academic T1-এ পরিষ্কার overview না থাকলে 7 দেওয়া হবে না।
+- প্রশ্ন থেকে হুবহু কপি করা অংশ (পরপর ৬ শব্দ বা বেশি) শব্দ গোনায় ধরা হয় না।
+- Academic T1-এ পরিষ্কার overview না থাকলে Task Achievement 7 বা বেশি দেওয়া হয় না।
 
 ---
 
 ## 10. Chat Box
 
-সব page-এ ডান পাশে খোলা যায় এমন panel (phone-এ পুরো পর্দা)। বাংলা, English ও Banglish তিনটাই বুঝবে।
+সব page-এ ডান পাশে খোলা যায় এমন panel (phone-এ পুরো পর্দা), শুধু পরীক্ষা চলার সময় বন্ধ। বাংলা, English ও Banglish তিনটাই বোঝার নির্দেশ দেওয়া আছে।
 
 ### যা যা করতে পারবে
 
 | দল | Action | অনুমতি |
 |---|---|---|
-| পড়া | `search_content`, `get_progress`, `explain_mistake`, `get_today` | সরাসরি |
+| পড়া | `search_content`, `get_progress`, `explain_mistake`, `get_today`, `get_feedback` (শেষ লেখা বা বলার ফল) | সরাসরি |
 | শব্দ | `add_words`, `edit_word` | সরাসরি, Undo সহ |
 | Plan | `move_day`, `swap_lesson`, `set_daily_time`, `set_exam_date` | সরাসরি, Undo সহ |
 | Lesson | `create_lesson`, `edit_lesson`, `create_exercise` | Preview দেখে Save |
 | Test | `create_test_draft`, `edit_question`, `edit_band_table` | Preview দেখে Save |
-| Setting | `set_target`, `switch_mode`, `set_theme`, `toggle_section` | সরাসরি, Undo সহ |
-| মুছে ফেলা | `archive_item` | নিশ্চিত করতে হবে, ৩০ দিন ফেরানো যাবে |
+| Setting | `set_target`, `set_theme`, `set_language`, `toggle_section` | সরাসরি, Undo সহ |
+| মুছে ফেলা | `archive_item` (নিজের শব্দ, lesson বা test) | নিশ্চিত করতে হয়। আসলে মোছে না, লুকায়, তাই পরেও ফেরানো যায় |
+
+`switch_mode` (Academic থেকে General Training) Phase 5-এ, GT-এর সাথে।
+
+প্রতিটা বদল **AI ও পরিবর্তন** পাতায় তালিকা হয়ে থাকে, সেখান থেকেও Undo করা যায়। যা পরে আরেকবার বদলেছে তা Undo করা যায় না; app সেটা বলে দেয়।
 
 ### উদাহরণ
 - "আজ environment নিয়ে ১০টা নতুন শব্দ যোগ করো"
@@ -684,30 +691,30 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 6 | Question Type Drills | ১৬ ধরনের কৌশল, প্রতিটার drill। এখন ১৮টা drill, পরে আরও | 2, তৈরি |
 | 7 | Dictation Lab | শুনে লেখা, শব্দে শব্দে মেলানো। ৮টা set, A1 থেকে C1 | 3, তৈরি |
 | 8 | Spelling and Numbers | নাম, নম্বর, তারিখ, বানান। ৬টা set, Dictation পাতায় | 3, তৈরি |
-| 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা | 4 |
-| 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress | 4 |
-| 11 | Speaking Examiner | AI examiner-এর সাথে পূর্ণ interview | 4 |
-| 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ | 4 |
+| 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা। এখন ৬টা talk, বাক্য ধরে বা একটানা | 4, তৈরি |
+| 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress। এখন ৬টা ধ্বনির জোড়া শুনে চেনা, ১৬টা শব্দের stress, নিজের উচ্চারণ record করে তুলনা | 4, তৈরি |
+| 11 | Speaking Examiner | AI examiner-এর সাথে পূর্ণ interview | 4, তৈরি |
+| 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ। এখন ৩৬টা card, প্রতিটার P3 সহ, আর ১৮টা Part 1 topic | 4, তৈরি |
 | 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল। ৬টা লেখা, A2 থেকে C1 | 3, তৈরি |
-| 14 | Paraphrase Trainer | একই কথা অন্যভাবে | 4 |
+| 14 | Paraphrase Trainer | একই কথা অন্যভাবে। এখন ৪টা set, ৩০টা প্রশ্ন | 4, তৈরি |
 | 15 | Collocation Bank | একসাথে বসা শব্দ, ১২টা topic-এ ১৪৪টা | 3, তৈরি |
-| 16 | Chart Lab | T1-এর chart, map, process দেখে overview লেখা | 4 |
+| 16 | Chart Lab | T1-এর chart, map, process দেখে overview লেখা। এখন ২২টা chart, table, process ও map | 4, তৈরি |
 | 17 | Letter Lab | GT চিঠির tone ও format | 5 |
-| 18 | Idea Bank | T2 topic-এ যুক্তি, উদাহরণ, বাংলা ব্যাখ্যা | 4 |
-| 19 | Model Answers | একই প্রশ্নে 6, 7, 8 মানের উত্তর পাশাপাশি | 4 |
-| 20 | Rewrite Studio | নিজের essay-র version তুলনা | 4 |
+| 18 | Idea Bank | T2 topic-এ যুক্তি, উদাহরণ, বাংলা ব্যাখ্যা। এখন ১২টা topic | 4, তৈরি |
+| 19 | Model Answers | একই প্রশ্নে 6, 7, 8 মানের উত্তর পাশাপাশি। এখন কিছু প্রশ্নে তিন মানের, বাকিগুলোতে একটা করে | 4, তৈরি |
+| 20 | Rewrite Studio | নিজের essay-র version তুলনা | 4, তৈরি |
 | 21 | Bangla Speaker Mistakes | সব grammar lesson থেকে বাংলাভাষীদের সাধারণ ভুল, সাথে ১০টা করে ঠিক করার practice | 3, তৈরি |
 | 22 | Typing Trainer | Computer test-এর জন্য typing গতি | 5 |
 | 23 | Book Score Log | নিজের Cambridge বইয়ের test-এর score | 2, তৈরি |
 | 24 | Exam Day Guide | Bangladesh-এ booking, কাগজপত্র, দিনের checklist | 5 |
 | 25 | Free Resources | অফিসিয়াল practice page-এর link | 5 |
-| 26 | Bangla to English Writer | আগে বাংলায় ভাবনা লেখা, তারপর ধাপে ধাপে English sentence | 4 |
+| 26 | Bangla to English Writer | আগে বাংলায় ভাবনা লেখা, তারপর ধাপে ধাপে English sentence। এখন ৩টা set, ২৪টা sentence, আর নিজের ভাবনা থেকে | 4, তৈরি |
 | 27 | Mock Vocabulary | Result-এর passage বা transcript থেকে বাছা শব্দ নিজের তালিকায়, কোন test থেকে এসেছে তা সহ | 3, তৈরি |
 | 28 | Daily Challenge | দিনে একটা ৫ মিনিটের প্রশ্ন, ধারাবাহিকতা রাখতে | 5 |
 | 29 | Readiness Meter | পরীক্ষা দেওয়ার মতো তৈরি কিনা, শেষ ৩ test থেকে | 2, তৈরি |
-| 30 | AI Tutor | যেকোনো প্রশ্নের পাশে "এটা বোঝাও" বোতাম | 4 |
+| 30 | AI Tutor | যেকোনো প্রশ্নের পাশে "এটা বোঝাও" বোতাম | 4, তৈরি |
 
-**Admin tools (আলাদা):** Content Manager, AI Calibrate, AI Usage, Change Log, Backup, Settings।
+**Admin tools (আলাদা):** AI Calibrate, AI Usage ও Change Log (Phase 4, তৈরি), Settings (তৈরি), Content Manager ও Backup (Phase 5)।
 
 Section 10-এর শব্দগুলো সাধারণ ধারণা থেকে নেওয়া, গবেষণায় যাচাই করা নয়। ব্যবহারের সময় নিজের recording দেখে তালিকা ঠিক করতে হবে।
 
@@ -792,10 +799,10 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | Style | Tailwind CSS | |
 | Database | Neon Postgres + Drizzle ORM | Supabase |
 | Listening-এর audio file | Repo-র `public/audio/`, login ছাড়া খোলে না | Vercel Blob, file অনেক হলে |
-| Speaking-এর recording | Vercel Blob (Phase 4) | Neon object storage |
+| Speaking-এর recording | Neon-এর `recordings` table, যাতে আর কোনো service না লাগে | Vercel Blob, জায়গা ফুরালে |
 | Login | নিজস্ব: scrypt hash + signed cookie | Better Auth (2FA চাইলে) |
-| AI score ও chat | `gemini-3.8-flash` | Groq `openai/gpt-oss-120b`, তারপর `openrouter/free` |
-| Speech-to-text | Gemini audio input | Groq `whisper-large-v3-turbo` |
+| AI score ও chat | `gemini-4-hydrogen`, ব্যস্ত হলে `gemini-3.8-flash` | Groq `openai/gpt-oss-120b`, তারপর `openrouter/free` |
+| Speech-to-text | Gemini audio input | Groq `whisper-large-v3` |
 | Listening audio | Kokoro, নিজের PC-তে একবার তৈরি | `gemini-3.8-flash-tts` |
 | Test | Vitest, Playwright | |
 
@@ -806,25 +813,26 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | Service | Limit | App-এর জন্য |
 |---|---|---|
 | Vercel Hobby [24] | 100 GB transfer, 1M function call, 4 CPU-hour / মাস, function সর্বোচ্চ 300 s | একজনের জন্য যথেষ্ট |
-| Vercel Blob [25] | 1 GB, মাসে 10 GB transfer | Phase 4-এর recording-এর জন্য। Listening audio এখানে নয় |
-| Neon Free [23] | Project প্রতি 1 GB, মাসে 100 CU-hour | যথেষ্ট, background polling করা যাবে না |
-| Gemini [26] | Free, কিন্তু request limit প্রকাশিত নয় | নিজের AI Studio account-এ দেখতে হবে |
-| Groq [27] | দিনে 100 request, মিনিটে 8K token; Whisper দিনে ২ ঘণ্টা audio | Fallback |
-| OpenRouter [28] | দিনে 50 request | শেষ ভরসা |
+| Vercel function [24] | Request সর্বোচ্চ 4.5 MB, সময় সর্বোচ্চ 300 s | প্রতিটা উত্তরের recording আলাদা পাঠানো হয়, score-এর কাজ 300 s-এর ভেতরে থামে |
+| Neon Free [23] | Project প্রতি 1 GB, মাসে 100 CU-hour | যথেষ্ট, background polling করা যাবে না। একটা পূর্ণ Speaking-এ প্রায় 3 MB লাগার হিসাব (32 kbps); Speaking পাতা থেকে পুরোনো sound মোছা যায়, লেখা ও score থাকে |
+| Gemini [26] | দুটো model-ই free plan-এ আছে। Request limit প্রকাশিত নয় | নিজের AI Studio account-এ দেখতে হবে। বাংলাদেশ Gemini API-র দেশের তালিকায় আছে, বয়স ১৮+ হতে হয় [43] |
+| Groq [27] | `gpt-oss-120b` ও `whisper-large-v3`: মিনিটে 10, দিনে 100 request; লেখায় মিনিটে 8K token | Fallback |
+| OpenRouter [28] | মিনিটে 20, দিনে 50 request | শেষ ভরসা |
 
 **শর্ত:**
 - Vercel Hobby শুধু ব্যক্তিগত বা অ-বাণিজ্যিক কাজে [29]। App বিক্রি করলে বা ব্যবসায় লাগালে paid plan লাগবে।
 - Vercel-এ limit পার হলে bill আসে না, তবে feature সাধারণত ৩০ দিন আটকে থাকে [24]।
 - Gemini free-তে পাঠানো লেখা Google তাদের product উন্নত করতে ব্যবহার করে [26]। তাই essay বা speaking-এ ব্যক্তিগত গোপন তথ্য দেওয়া যাবে না।
 - Vercel Hobby-র content AI training-এ ব্যবহার হতে পারে [29]। Team settings থেকে এটা বন্ধ করে নিতে হবে।
-- Groq বাংলাদেশ থেকে চলে কিনা যাচাই করা হয়নি। Phase 4-এর আগে account খুলে দেখতে হবে।
-- Gemini-র কিছু দাম 1 January 2027 থেকে বদলাচ্ছে, তাই build শুরুর দিন model-টা free আছে কিনা আবার দেখতে হবে।
+- Groq বাংলাদেশ থেকে চলে কিনা যাচাই করা যায়নি। App শুধু Gemini দিয়েই পুরোটা চলে।
+- Model-এর নাম code-এ নয়, `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL`-এ বদলানো যায়। কোনো model বন্ধ হলে **AI ও পরিবর্তন** পাতায় সেটা দেখায়।
 
 ### 14.3 AI কাজ না করলে
 1. Gemini 429 বা error দিলে একবার retry।
 2. তারপর Groq, তারপর OpenRouter। Audio-র ক্ষেত্রে Whisper transcript, তখন Pronunciation score বাদ।
-3. সব ব্যর্থ হলে উত্তর `pending_score` অবস্থায় save থাকবে, সাথে **Score again** বোতাম।
-4. কোন model score দিয়েছে তা result-এ লেখা থাকবে।
+3. সব ব্যর্থ হলে উত্তর save থাকে, কারণটা দেখায়, সাথে আবার score চাওয়ার বোতাম।
+4. কোন model score দিয়েছে তা result-এ লেখা থাকে।
+5. Key না বসালেও app চলে: লেখা, বলা, নমুনা উত্তর আর নিজে মেলানোর তালিকা থাকে, শুধু AI-এর score আর chat বন্ধ থাকে।
 
 ### 14.4 Database
 
@@ -833,24 +841,28 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | `users` | id, email, settings |
 | `modules` | no, title_en, title_bn, exit_en, exit_bn |
 | `lessons` | id, day_no, kind, week, module_no, level, title_en, title_bn, tasks (plan-এর ৯০ দিন) |
-| `study_lessons` | id (`g-01`, `d01-main`, `m0-01`), kind (`intro`, `grammar`, `skill`), position, day_no, slot, title_en, title_bn, minutes, body (নিয়ম, উদাহরণ, প্রশ্ন, উত্তর, নমুনা) |
-| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`), key, score, total, speed, done_on |
+| `study_lessons` | id (`g-01`, `d01-main`, `m0-01`), kind (`intro`, `grammar`, `skill`, chat-এ বানানো `own`), position, day_no, slot, title_en, title_bn, minutes, body (নিয়ম, উদাহরণ, প্রশ্ন, উত্তর, নমুনা), edited, user_id, archived_at |
+| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`, `paraphrase`, `bangla`, `sounds`, `shadowing`, `chart`), key, score, total, speed, done_on |
 | `plan_days` | id, user_id, lesson_id, day_no, date, tasks_done, completed_at |
-| `tests` | id, kind (`full`, `weekly`, `placement`, `drill`), position, title_en, title_bn |
+| `tests` | id, kind (`full`, `weekly`, `placement`, `drill`, একক task-এর `bank`), position, title_en, title_bn, writing, speaking (prompt-এর id), user_id, archived_at |
+| `prompts` | id, skill, part, position, form, topic, title_en, title_bn, body (প্রশ্ন, chart, নমুনা উত্তর), audio |
 | `test_sections` | id, test_id, position, skill, part_no, title, passage (দুই ভাষা), audio, audio_seconds, speakers, script, starts |
 | `question_groups` | id, section_id, position, type, instruction, word_limit, title, layout, options |
 | `questions` | id, group_id, number, prompt, options, accepted, extra_accepted, evidence, explain (দুই ভাষা) |
-| `attempts` | id, user_id, test_id, paper, mode, parts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band |
+| `attempts` | id, user_id, test_id, paper, mode, parts, prompts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band |
 | `answers` | id, attempt_id, question_id, value, correct, reason (`blank`, `spelling`, `plural`, `too_long`, `wrong`) |
-| `submissions` | id, user_id, lesson_id, text, word_count। Phase 4-এ যোগ হবে: attempt_id, audio_url, transcript |
-| `ai_scores` | id, submission_id, model, criteria, band_low, band_high, feedback_en, feedback_bn |
+| `submissions` | id, user_id, skill, lesson_id, attempt_id, prompt_id, version_of, text, word_count, state, problem, state_at |
+| `recordings` | id, user_id, attempt_id, lesson_id, no, part, question, mime, seconds, pauses, size, data (sound), transcript |
+| `ai_scores` | id, submission_id, provider, model, rules, criteria, average, offset, feedback (দুই ভাষা), fluency |
+| `calibration_essays` | id, user_id, part, question, text, known, given, model, rules |
+| `ai_calls` | id, at, purpose, provider, model, status, ms, tokens_in, tokens_out (কোনো লেখা থাকে না) |
 | `band_tables` | id, paper, raw_min, raw_max, band |
 | `words` | id, user_id (নিজের শব্দ হলে), en, pos, bn, meaning, example, example_bn, goes_with, ipa, day_no, audio, clip, source |
 | `word_reviews` | id, user_id, word_id, step, due_on, right, wrong, sentence |
 | `mistakes` | id, user_id, question_id, exercise_key (lesson-এর প্রশ্ন হলে), skill, last_value, reason, note, right_answer, step, due_on, times_wrong, fixed_at |
 | `book_scores` | id, user_id, book, test_no, skill, raw, band, taken_on |
 | `chat_messages` | id, user_id, role, content, actions |
-| `change_log` | id, actor, action, entity, before, after, undone_at |
+| `change_log` | id, user_id, action, label, before, after, undone_at |
 | `login_attempts` | id, ip_hash, at, ok |
 
 ### 14.5 Content-এর format
@@ -913,7 +925,7 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 | Module 0 lesson | 10 | 10 |
 | প্রশ্নের ধরনের কৌশল lesson | 16 | 16 |
 | Grammar lesson | 72 | 72 |
-| Skill lesson | 14 (সপ্তাহ ১) | 144 |
+| Skill lesson | 68 | 144 |
 | শব্দ | 1,440 | 3,769 |
 | Placement test | 1 | 2 |
 | Full Mock, Academic | 4 | 12 |
@@ -924,7 +936,17 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 | Writing prompt | 48 | 120 |
 | Cue card (P3 সহ) | 36 | 100 |
 
-**এখন আছে (Phase 3 পর্যন্ত):** Module 0 (১০টা lesson আর একটা quiz), ৭২টা grammar lesson, ১৪টা skill lesson, ১,৪৪০টা শব্দ, Dictation ও Numbers-এর ১৪টা set, ৬টা Speed Reading, ১৪৪টা collocation, ১টা Placement Test, ১টা Weekly Test, ১টা Full Test (Listening ও Reading, Academic), ১৮টা drill। বাকি ৩টা Full Mock, ৮টা Weekly Test আর সপ্তাহ ২ থেকে skill lesson এখনও লেখা হয়নি।
+**এখন আছে (Phase 4 পর্যন্ত):**
+
+| Content | আছে | বাকি |
+|---|---|---|
+| Module 0, Grammar, শব্দ | ১০টা lesson আর quiz, ৭২টা, ১,৪৪০টা | শুরুর লক্ষ্য পূরণ |
+| Skill lesson | ৬৮টা: সপ্তাহ ১-এর চার skill, সপ্তাহ ২ থেকে ১০-এর প্রতিটা Writing ও Speaking | সপ্তাহ ১১-১২ মূলত ঘড়ি ধরে লেখা আর বলা, app-এর প্রশ্ন দিয়েই হয় |
+| Writing prompt | ৪৯টা (T1 ২২, T2 ২৭) | শুরুর লক্ষ্য পূরণ |
+| Speaking | ৩৬টা cue card (P3 সহ), ১৮টা P1 topic | শুরুর লক্ষ্য পূরণ |
+| Weekly Test | ৯টা। সপ্তাহ ১, ২, ৩, ৫, ৬, ৭-এর Listening ও Reading; সব কটার Writing ও Speaking | সপ্তাহ ৯, ১০, ১১-এর Listening ও Reading |
+| Full Mock | Full Test 1, চার part | Full Test 2, 3, 4 |
+| Practice set | ১৮টা drill, Dictation ও Numbers ১৪টা, Speed Reading ৬টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ৬টা, Shadowing ৬টা, Idea Bank ১২টা topic | Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৩০টা |
 
 Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার চেয়ে সহজ আর ছোট (Listening ২০, Reading ১৩ প্রশ্ন), কারণ সেটা প্রথম সপ্তাহের পড়া দেখে।
 
@@ -946,8 +968,8 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | 1. ভিত্তি (তৈরি) | Project, login, database, design system, Today page, Vercel deploy | Live link-এ login হয়, ভুল password আটকায় |
 | 2. Test engine (তৈরি) | সব প্রশ্নের ধরন, mock-এর পর্দা, Listening/Reading score, Placement, Error Log | একটা পূর্ণ Listening ও Reading test দিয়ে সাথে সাথে সঠিক band পাওয়া যায় |
 | 3. শেখার অংশ (তৈরি) | Module 0, 72 grammar lesson, ১,৪৪০ শব্দ ও review, সপ্তাহ ১-এর skill lesson, Weekly Test 1, ছোট practice | Module 0 থেকে Day 7 একটানা করা যায় |
-| 4. AI | Writing ও Speaking score, calibration, chat box, সপ্তাহ ২ থেকে Writing ও Speaking lesson, আরও Weekly Test ও Full Mock | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
-| 5. পূর্ণতা | বাকি section, GT mode, home screen install, backup | সব ৩০টা section চালু, backup থেকে data ফেরে |
+| 4. AI (তৈরি) | Writing ও Speaking score, calibration, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, Weekly Test 2, 3, 5, 6, 7, Full Mock 1-এর চার part, ১১টা নতুন section | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
+| 5. পূর্ণতা | বাকি ৫টা section, Content Manager, GT mode, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
 
 প্রতিটা phase-এ deploy হবে, তাই শুরু থেকেই ব্যবহার করা যাবে।
 
@@ -957,7 +979,7 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 
 | ঝুঁকি | ব্যবস্থা |
 |---|---|
-| Gemini-র free limit কমে বা বন্ধ হয় | Model-এর নাম env-এ, দুটো fallback, `pending_score` |
+| Gemini-র free limit কমে বা বন্ধ হয় | Model-এর নাম env-এ, দুটো fallback, লেখা save থাকে, পরে আবার score চাওয়া যায় |
 | AI ভুল band দেয় | Range, calibration, AI estimate label |
 | AI-এর লেখা প্রশ্নে ভুল উত্তর | `content:check`, app-এ পরিষ্কার লেখা যে শিক্ষক এখনও দেখেননি, "আমার উত্তরও ঠিক" বোতাম, তারপর মানুষের review |
 | Content বানাতে বেশি কাজ | Phase ধরে, আগে 4 mock |
@@ -1021,5 +1043,6 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 40. LingoLeap, TestGlider-এর সাথে তুলনা (প্রতিদ্বন্দ্বীর লেখা): https://lingoleap.ai/vs/testglider-ielts
 41. Cambridge IELTS Academic 11-19, শুধু কাঠামোর বিশ্লেষণ (নিয়মের অংশ: Book 11, পৃষ্ঠা 8)
 42. IDP, new to IELTS: https://ielts.idp.com/bangladesh/prepare/new-to-ielts
+43. Gemini API, available regions: https://ai.google.dev/available_regions
 
 এই app IELTS, British Council, IDP বা Cambridge-এর সাথে যুক্ত নয় এবং তাদের অনুমোদিত নয়।
