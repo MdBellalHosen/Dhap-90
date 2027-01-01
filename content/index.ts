@@ -10,6 +10,8 @@ import { listening2 } from "./tests/full-2-listening";
 import { general2, reading2 } from "./tests/full-2-reading";
 import { listening3 } from "./tests/full-3-listening";
 import { general3, reading3 } from "./tests/full-3-reading";
+import { listening4 } from "./tests/full-4-listening";
+import { general4, reading4 } from "./tests/full-4-reading";
 import { placement } from "./tests/placement";
 import { weekly1 } from "./tests/weekly-1";
 import { weekly2 } from "./tests/weekly-2";
@@ -64,6 +66,15 @@ export const TESTS: Test[] = [
     writing: ["w1-land", "w2-pocket-money"],
     speaking: ["s1-phones", "s1-friends", "s1-shopping", "s2-crowd-event"],
     general: { sections: general3, writing: ["gt1-gym-friend", "w2-pocket-money"] },
+  },
+  {
+    id: "full-4",
+    kind: "full",
+    title: { en: "Full Test 4", bn: "Full Test 4" },
+    sections: [...listening4, ...reading4],
+    writing: ["w1-solar-water", "w2-phone-translators"],
+    speaking: ["s1-buses", "s1-reading", "s1-sleep", "s2-old-building"],
+    general: { sections: general4, writing: ["gt1-airline-delay", "w2-phone-translators"] },
   },
   weekly1,
   weekly(2, "w1-courses", "s2-first-day", weekly2, "gt1-library-hours"),
