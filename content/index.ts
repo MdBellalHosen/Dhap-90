@@ -4,6 +4,7 @@ import { listeningDrills } from "./drills/listening";
 import { listeningDrills2 } from "./drills/listening-2";
 import { readingDrills } from "./drills/reading";
 import { readingDrills2 } from "./drills/reading-2";
+import { general1 } from "./tests/full-1-general";
 import { listening } from "./tests/full-1-listening";
 import { reading } from "./tests/full-1-reading";
 import { listening2 } from "./tests/full-2-listening";
@@ -13,6 +14,7 @@ import { general3, reading3 } from "./tests/full-3-reading";
 import { listening4 } from "./tests/full-4-listening";
 import { general4, reading4 } from "./tests/full-4-reading";
 import { placement } from "./tests/placement";
+import { express, mini } from "./tests/short";
 import { weekly1 } from "./tests/weekly-1";
 import { weekly2 } from "./tests/weekly-2";
 import { weekly3 } from "./tests/weekly-3";
@@ -47,7 +49,7 @@ export const TESTS: Test[] = [
     sections: [...listening, ...reading],
     writing: ["w1-new-jobs", "w2-repair"],
     speaking: ["s1-neighbours", "s1-photos", "s1-time", "s2-city-change"],
-    general: { writing: ["gt1-lost-bag-train", "w2-repair"] },
+    general: { sections: general1, writing: ["gt1-lost-bag-train", "w2-repair"] },
   },
   {
     id: "full-2",
@@ -85,6 +87,8 @@ export const TESTS: Test[] = [
   weekly(9, "w2-punish-theft", "s2-experiment", weekly9),
   weekly(10, "w1-park", "s2-art-work", weekly10, "gt1-work-experience"),
   weekly(11, "w2-museum-price", "s2-other-country", weekly11),
+  express,
+  mini,
   ...listeningDrills,
   ...listeningDrills2,
   ...readingDrills,
