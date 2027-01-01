@@ -1,37 +1,39 @@
 import { existsSync, readFileSync } from "node:fs";
 
 import { TESTS } from "../content/index";
+import { LESSONS } from "../content/lessons/index";
+import { WORDS } from "../content/words/index";
+import { checkLesson } from "../src/features/lessons/check";
 import { checkTest, type Problem, wordCount } from "../src/features/tests/check";
-import { scriptHash } from "./script-hash";
+import { checkWords } from "../src/features/words/check";
+import { allRecordings } from "./recordings";
 
 /* npm run content:check */
 
-const problems: Problem[] = TESTS.flatMap(checkTest);
+const problems: Problem[] = [...TESTS.flatMap(checkTest), ...LESSONS.flatMap(checkLesson), ...checkWords(WORDS, 20)];
 
-const ids = TESTS.map((test) => test.id);
+const ids = [...TESTS.map((test) => test.id), ...LESSONS.map((lesson) => lesson.id)];
 for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) {
-  problems.push({ level: "error", where: id, text: "Two tests share this id" });
+  problems.push({ level: "error", where: id, text: "Two tests or lessons share this id" });
 }
 
 const TIMINGS = "content/audio/timings.json";
-const timings: Record<string, { hash: string; starts: number[] }> = existsSync(TIMINGS)
+const timings: Record<string, { hash: string; starts?: unknown[]; clips?: unknown[] }> = existsSync(TIMINGS)
   ? JSON.parse(readFileSync(TIMINGS, "utf8"))
   : {};
-for (const test of TESTS) {
-  for (const section of test.sections) {
-    if (section.skill !== "listening") continue;
-    const where = `${test.id}, ${section.audio}`;
-    const timing = timings[section.audio];
-    if (!timing || !existsSync(`public/audio/${section.audio}.mp3`)) {
-      problems.push({ level: "error", where, text: "No recording yet. Run npm run audio:make" });
-    } else if (timing.hash !== scriptHash(section) || timing.starts.length !== section.script.length) {
-      problems.push({ level: "error", where, text: "The words changed after the recording was made. Run npm run audio:make" });
-    }
+for (const recording of allRecordings()) {
+  const timing = timings[recording.audio];
+  if (!timing || !existsSync(`public/audio/${recording.audio}.mp3`)) {
+    problems.push({ level: "error", where: recording.audio, text: "No recording yet. Run npm run audio:make" });
+  } else if (timing.hash !== recording.hash) {
+    problems.push({ level: "error", where: recording.audio, text: "The words changed after the recording was made. Run npm run audio:make" });
   }
 }
 
-if (!existsSync("public/audio/sound-check.mp3")) {
-  problems.push({ level: "error", where: "sound-check", text: "No recording yet. Run npm run audio:make" });
+const ipa: Record<string, string> = JSON.parse(readFileSync("content/audio/ipa.json", "utf8"));
+const unsaid = WORDS.filter((word) => !ipa[word.id]);
+if (unsaid.length > 0) {
+  problems.push({ level: "error", where: "words", text: `${unsaid.length} words have no pronunciation. Run npm run ipa:make` });
 }
 
 for (const { level, where, text } of problems) console.log(`${level === "error" ? "ERROR  " : "warning"} ${where}: ${text}`);
@@ -39,5 +41,7 @@ for (const { level, where, text } of problems) console.log(`${level === "error" 
 const questions = TESTS.flatMap((test) => test.sections.flatMap((s) => s.groups.flatMap((g) => g.questions)));
 const words = TESTS.flatMap((test) => test.sections.map(wordCount)).reduce((a, b) => a + b, 0);
 const errors = problems.filter((problem) => problem.level === "error").length;
+const exercises = LESSONS.reduce((sum, lesson) => sum + lesson.exercises.length, 0);
+console.log(`${LESSONS.length} lessons with ${exercises} exercises, and ${WORDS.length} words to learn.`);
 console.log(`${TESTS.length} tests, ${questions.length} questions, ${words} words to read. ${errors} errors, ${problems.length - errors} warnings.`);
 process.exitCode = errors > 0 ? 1 : 0;

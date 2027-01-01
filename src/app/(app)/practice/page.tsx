@@ -6,10 +6,33 @@ import { STRATEGIES } from "@/features/practice/strategies";
 import { percent } from "@/features/tests/labels";
 import { getAccuracy } from "@/features/tests/queries";
 import { requireUser } from "@/lib/auth/session";
-import { num, pick } from "@/lib/i18n";
+import { num, pick, type Text } from "@/lib/i18n";
 import { getLang } from "@/lib/prefs";
 
-export const metadata: Metadata = { title: "Question types" };
+export const metadata: Metadata = { title: "Practice" };
+
+const SHORT: { href: string; name: Text; about: Text }[] = [
+  {
+    href: "/dictation",
+    name: { en: "Dictation", bn: "Dictation" },
+    about: { en: "Listen and write: sentences, names and numbers. 5 minutes.", bn: "শুনুন আর লিখুন: sentence, নাম, সংখ্যা। ৫ মিনিট।" },
+  },
+  {
+    href: "/speed-reading",
+    name: { en: "Speed reading", bn: "দ্রুত পড়া" },
+    about: { en: "Read against the clock and still understand. 5 minutes.", bn: "ঘড়ি ধরে পড়ুন, বুঝেও নিন। ৫ মিনিট।" },
+  },
+  {
+    href: "/collocations",
+    name: { en: "Collocations", bn: "Collocation" },
+    about: { en: "Words that belong together, by topic. 5 minutes.", bn: "যে শব্দগুলো একসাথে বসে, বিষয় ধরে। ৫ মিনিট।" },
+  },
+  {
+    href: "/common-mistakes",
+    name: { en: "What Bangla speakers often get wrong", bn: "বাংলাভাষীরা যা প্রায়ই ভুল করেন" },
+    about: { en: "Correct ten sentences. 5 minutes.", bn: "দশটা sentence ঠিক করুন। ৫ মিনিট।" },
+  },
+];
 
 export default async function PracticePage() {
   const user = await requireUser();
@@ -17,7 +40,19 @@ export default async function PracticePage() {
 
   return (
     <div className="max-w-3xl">
-      <h1 className="text-4xl font-bold">{pick(lang, { en: "Question types", bn: "প্রশ্নের ধরন" })}</h1>
+      <h1 className="text-4xl font-bold">{pick(lang, { en: "Practice", bn: "Practice" })}</h1>
+      <h2 className="mt-6 text-2xl font-bold">{pick(lang, { en: "Short practice", bn: "ছোট practice" })}</h2>
+      <ul className="mt-2 divide-y divide-line border-y border-line">
+        {SHORT.map((item) => (
+          <li key={item.href} className="py-2.5">
+            <Link href={item.href} className="link">
+              {pick(lang, item.name)}
+            </Link>
+            <span className="block text-soft">{pick(lang, item.about)}</span>
+          </li>
+        ))}
+      </ul>
+      <h2 className="mt-12 text-2xl font-bold">{pick(lang, { en: "Question types", bn: "প্রশ্নের ধরন" })}</h2>
       <p className="mt-3 max-w-prose">
         <Bi
           lang={lang}

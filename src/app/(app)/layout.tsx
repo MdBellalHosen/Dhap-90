@@ -1,12 +1,13 @@
 import { LanguageSwitch } from "@/components/language-switch";
 import { Nav } from "@/components/nav";
 import { countDue } from "@/features/mistakes/queries";
+import { countWordsDue } from "@/features/words/queries";
 import { requireUser } from "@/lib/auth/session";
 import { getLang } from "@/lib/prefs";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const [lang, mistakesDue] = await Promise.all([getLang(), countDue(user.id)]);
+  const [lang, words, mistakes] = await Promise.all([getLang(), countWordsDue(user.id), countDue(user.id)]);
 
   return (
     <div className="mx-auto max-w-6xl md:grid md:grid-cols-[11rem_1fr] md:gap-8 md:px-6">
@@ -16,7 +17,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       >
         {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
       </a>
-      <Nav lang={lang} mistakesDue={mistakesDue} />
+      <Nav lang={lang} due={{ words, mistakes }} />
       <div className="px-4 pb-28 md:px-0 md:pb-16">
         <header className="flex items-center justify-between gap-4 py-4 md:justify-end">
           <span className="text-xl font-bold md:hidden">{lang === "bn" ? "ধাপ ৯০" : "Dhap 90"}</span>

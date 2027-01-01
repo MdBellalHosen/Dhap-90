@@ -5,6 +5,7 @@ import { cache } from "react";
 
 import { getDb } from "@/db";
 import { mistakes, questionGroups, questions, tests, testSections } from "@/db/schema";
+import { findExercises } from "@/features/lessons/find";
 import { questionText } from "@/features/tests/gaps";
 import { rightAnswer } from "@/features/tests/result/items";
 import { appToday } from "@/lib/dates";
@@ -36,14 +37,22 @@ export async function getMistakes(userId: number) {
     .from(mistakes)
     .where(and(eq(mistakes.userId, userId), isNotNull(mistakes.fixedAt)));
 
+  const exercises = await findExercises(rows.flatMap(({ mistake }) => mistake.exerciseKey ?? []));
   return {
     fixed: fixed?.total ?? 0,
-    open: rows.map(({ mistake, question, group, test }) => ({
-      ...mistake,
-      type: group?.type ?? null,
-      text: question && group ? questionText({ ...group, questions: [question] }, question.number) : mistake.note,
-      test: test ? { en: test.titleEn, bn: test.titleBn } : null,
-    })),
+    open: rows.map(({ mistake, question, group, test }) => {
+      const found = mistake.exerciseKey ? exercises.get(mistake.exerciseKey) : undefined;
+      return {
+        ...mistake,
+        type: group?.type ?? null,
+        text:
+          question && group
+            ? questionText({ ...group, questions: [question] }, question.number)
+            : (found?.exercise.prompt.replace(/___/g, "______") ?? mistake.note),
+        /** The test or the lesson it comes from. */
+        test: test ? { en: test.titleEn, bn: test.titleBn } : (found?.title ?? null),
+      };
+    }),
   };
 }
 
@@ -54,11 +63,16 @@ export async function getMistake(userId: number, id: number) {
   const [row] = await joined().where(and(eq(mistakes.userId, userId), eq(mistakes.id, id)));
   if (!row) return null;
   const { mistake, question, group, section, test } = row;
-  if (!question || !group || !section || !test) return { mistake, source: null };
+  if (mistake.exerciseKey) {
+    const exercises = await findExercises([mistake.exerciseKey]);
+    return { mistake, source: null, lesson: exercises.get(mistake.exerciseKey) ?? null };
+  }
+  if (!question || !group || !section || !test) return { mistake, source: null, lesson: null };
   // "Choose TWO" needs the other right letter as well.
   const all = await getDb().select().from(questions).where(eq(questions.groupId, group.id)).orderBy(asc(questions.number));
   return {
     mistake,
+    lesson: null,
     source: { question, group: { ...group, questions: all }, section, test: { en: test.titleEn, bn: test.titleBn } },
   };
 }

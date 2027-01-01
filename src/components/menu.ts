@@ -6,17 +6,29 @@ export type MenuItem = { href: string; text: Text; icon: string };
 
 export const TABS: MenuItem[] = [
   { href: "/", text: { en: "Today", bn: "আজ" }, icon: "M5 4h14M5 9h14M5 14h9M5 19h6" },
-  { href: "/plan", text: { en: "Plan", bn: "Plan" }, icon: "M4 5h16v15H4zM4 10h16M9 10v10M15 10v10" },
+  { href: "/lessons", text: { en: "Lessons", bn: "Lesson" }, icon: "M4 6c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1zM12 7v12" },
+  { href: "/words", text: { en: "Words", bn: "শব্দ" }, icon: "M4 18l4.5-12L13 18M5.5 14h6M15.5 12.5a3 3 0 0 1 5 1.5v4M20.5 15h-3a1.75 1.75 0 0 0 0 3.5c1.7 0 3-1 3-2.5" },
   { href: "/tests", text: { en: "Tests", bn: "Test" }, icon: "M7 3h10v18H7zM10 8h4M10 12h4M10 16h2" },
-  { href: "/mistakes", text: { en: "Mistakes", bn: "ভুল" }, icon: "M5 12a7 7 0 1 1 2.5 5.4M5 19v-4h4" },
 ];
 
 export const MORE: (MenuItem & { about: Text })[] = [
   {
+    href: "/plan",
+    text: { en: "Plan", bn: "Plan" },
+    icon: "M4 5h16v15H4zM4 10h16M9 10v10M15 10v10",
+    about: { en: "All 90 days.", bn: "৯০ দিনের সব কাজ।" },
+  },
+  {
+    href: "/mistakes",
+    text: { en: "Mistakes", bn: "ভুল" },
+    icon: "M5 12a7 7 0 1 1 2.5 5.4M5 19v-4h4",
+    about: { en: "Every wrong answer, until you have it right.", bn: "প্রতিটা ভুল, ঠিক না হওয়া পর্যন্ত।" },
+  },
+  {
     href: "/practice",
-    text: { en: "Question types", bn: "প্রশ্নের ধরন" },
+    text: { en: "Practice", bn: "Practice" },
     icon: "M4 6h3M10 6h10M4 12h3M10 12h10M4 18h3M10 18h10",
-    about: { en: "How each one works, with drills.", bn: "কোনটা কীভাবে করবেন, সাথে drill।" },
+    about: { en: "Question types, dictation, speed reading, collocations.", bn: "প্রশ্নের ধরন, dictation, দ্রুত পড়া, collocation।" },
   },
   {
     href: "/progress",

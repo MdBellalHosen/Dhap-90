@@ -21,3 +21,6 @@ npm-debug.log*
 
 # working files of npm run audio:make
 .audio/
+
+# python
+__pycache__/

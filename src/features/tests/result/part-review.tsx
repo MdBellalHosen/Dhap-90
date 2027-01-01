@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
+import { WordLookup } from "@/features/words/lookup";
 import { type Lang, pick } from "@/lib/i18n";
 
 import { changeAccepted } from "../actions";
@@ -25,7 +26,18 @@ export type ReviewSection = {
 };
 
 /** One part of a marked test: the answers, beside the text or the transcript that proves them. */
-export function PartReview({ lang, section, items }: { lang: Lang; section: ReviewSection; items: ReviewItem[] }) {
+export function PartReview({
+  lang,
+  section,
+  items,
+  title,
+}: {
+  lang: Lang;
+  section: ReviewSection;
+  items: ReviewItem[];
+  /** Kept with words the learner picks from the text. */
+  title: string;
+}) {
   const wrong = items.filter((item) => !item.correct).length;
   const [onlyWrong, setOnlyWrong] = useState(wrong > 0);
   const [shown, setShown] = useState<ReviewItem | null>(null);
@@ -148,6 +160,7 @@ export function PartReview({ lang, section, items }: { lang: Lang; section: Revi
                   : pick(lang, { en: "Show Bangla", bn: "বাংলা দেখান" })}
               </button>
             </div>
+            <WordLookup lang={lang} source={title}>
             {section.passage?.map((paragraph, i) => (
               <div key={i} className="mb-4">
                 <p lang="en" className="reading">
@@ -180,6 +193,7 @@ export function PartReview({ lang, section, items }: { lang: Lang; section: Revi
                 </p>
               ) : null,
             )}
+            </WordLookup>
           </div>
         </div>
       )}

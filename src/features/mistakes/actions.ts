@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { getDb } from "@/db";
 import { mistakes } from "@/db/schema";
+import { markExercise } from "@/features/lessons/marking";
 import type { FormState } from "@/features/plan/actions";
 import { isWritten, markChoice, markWritten, type Reason } from "@/features/tests/marking";
 import { requireUser } from "@/lib/auth/session";
@@ -14,7 +15,7 @@ import { appToday } from "@/lib/dates";
 import type { Text } from "@/lib/i18n";
 
 import { getMistake, nextDue, sourceAnswer } from "./queries";
-import { afterReview, firstDue } from "./schedule";
+import { afterReview, firstDue, WAITS } from "./schedule";
 
 export type Checked = {
   correct: boolean;
@@ -27,7 +28,7 @@ export type Checked = {
   next: number | null;
 };
 
-const checkInput = z.object({ id: z.number().int().positive(), value: z.string().trim().min(1).max(120) });
+const checkInput = z.object({ id: z.number().int().positive(), value: z.string().trim().min(1).max(300) });
 
 async function move(userId: number, id: number, step: number, right: boolean, value?: { text: string; reason: Reason | null }) {
   const after = afterReview(step, right, appToday());
@@ -67,6 +68,36 @@ export async function checkMistake(id: number, value: string): Promise<Checked |
   };
 }
 
+const alsoInput = z.object({ step: z.number().int().min(0).max(WAITS.length - 1) }).nullable();
+
+/**
+ * The same for a question from a lesson, which the page has marked already.
+ * `also` means "my answer is right too": it takes the wrong mark back, from the step the mistake had before.
+ */
+export async function checkExercise(id: number, value: string, also: { step: number } | null = null): Promise<Pick<Checked, "dueOn" | "next"> | null> {
+  const user = await requireUser();
+  const input = checkInput.parse({ id, value });
+  const found = await getMistake(user.id, input.id);
+  if (!found?.lesson) return null;
+  const { exercise } = found.lesson;
+  const mark = markExercise(exercise, input.value);
+  const before = exercise.kind === "choose" ? null : alsoInput.parse(also);
+  const right = mark.correct || before !== null;
+  const dueOn = await move(user.id, input.id, before?.step ?? found.mistake.step, right, {
+    text: input.value,
+    reason: mark.reason,
+  });
+  if (before) {
+    await getDb()
+      .update(mistakes)
+      .set({ timesWrong: sql`greatest(${mistakes.timesWrong} - 1, 1)` })
+      .where(and(eq(mistakes.id, input.id), eq(mistakes.userId, user.id)));
+  }
+  const next = await nextDue(user.id, input.id);
+  refresh();
+  return { dueOn, next };
+}
+
 /** For typed entries, where the learner judges the answer. */
 export async function judgeMistake(form: FormData): Promise<void> {
   const user = await requireUser();
@@ -88,7 +119,7 @@ export async function removeMistake(form: FormData): Promise<void> {
 }
 
 const addInput = z.object({
-  skill: z.enum(["listening", "reading", "writing", "speaking"]),
+  skill: z.enum(["listening", "reading", "writing", "speaking", "grammar"]),
   note: z.string().trim().min(1).max(500),
   rightAnswer: z.string().trim().min(1).max(500),
 });

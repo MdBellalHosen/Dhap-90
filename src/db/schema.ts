@@ -13,6 +13,7 @@ import {
   unique,
 } from "drizzle-orm/pg-core";
 
+import type { Clip, LessonBody, LessonKind, Slot } from "@/features/lessons/types";
 import type { DayKind, PlanTask } from "@/features/plan/types";
 import type { UserSettings } from "@/features/settings/types";
 import type { BandRow } from "@/features/tests/bands";
@@ -20,6 +21,7 @@ import type { Reason, Responses } from "@/features/tests/marking";
 import type {
   ExamSkill,
   Layout,
+  LogSkill,
   Mode,
   Option,
   Paper,
@@ -30,6 +32,7 @@ import type {
   Skill,
   TestKind,
 } from "@/features/tests/types";
+import type { PartOfSpeech } from "@/features/words/types";
 import type { Text } from "@/lib/i18n";
 
 export const users = pgTable("users", {
@@ -237,7 +240,9 @@ export const mistakes = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     questionId: text("question_id").references(() => questions.id),
-    skill: text().$type<ExamSkill>().notNull(),
+    /** From a lesson: "g-01/3" is the third exercise of lesson g-01. */
+    exerciseKey: text("exercise_key"),
+    skill: text().$type<LogSkill>().notNull(),
     lastValue: text("last_value").notNull().default(""),
     reason: text().$type<Reason>(),
     note: text().notNull().default(""),
@@ -250,7 +255,11 @@ export const mistakes = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     fixedAt: timestamp("fixed_at", { withTimezone: true }),
   },
-  (t) => [unique().on(t.userId, t.questionId), index().on(t.userId, t.dueOn)],
+  (t) => [
+    unique().on(t.userId, t.questionId),
+    unique().on(t.userId, t.exerciseKey),
+    index().on(t.userId, t.dueOn),
+  ],
 );
 
 /** Scores from tests in the learner's own books. */
@@ -269,4 +278,111 @@ export const bookScores = pgTable(
     takenOn: date("taken_on", { mode: "string" }).notNull(),
   },
   (t) => [index().on(t.userId, t.takenOn)],
+);
+
+/* Learning. Lessons and words come from content/ through npm run db:seed. */
+
+export const studyLessons = pgTable(
+  "study_lessons",
+  {
+    id: text().primaryKey(),
+    kind: text().$type<LessonKind>().notNull(),
+    position: integer().notNull(),
+    dayNo: integer("day_no"),
+    slot: text().$type<Slot>(),
+    titleEn: text("title_en").notNull(),
+    titleBn: text("title_bn").notNull(),
+    minutes: integer().notNull(),
+    body: jsonb().$type<LessonBody>().notNull(),
+  },
+  (t) => [index().on(t.dayNo)],
+);
+
+export const words = pgTable(
+  "words",
+  {
+    id: text().primaryKey(),
+    /** Null for the words that come with the app. */
+    userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+    position: integer().notNull().default(0),
+    en: text().notNull(),
+    pos: text().$type<PartOfSpeech>().notNull(),
+    bn: text().notNull(),
+    meaning: text().notNull().default(""),
+    example: text().notNull().default(""),
+    exampleBn: text("example_bn").notNull().default(""),
+    goesWith: text("goes_with").notNull().default(""),
+    ipa: text().notNull().default(""),
+    dayNo: integer("day_no"),
+    audio: text(),
+    clip: jsonb().$type<Clip>(),
+    /** For own words: the test or page where the word was met. */
+    source: text().notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.dayNo), index().on(t.userId)],
+);
+
+/** One learner's memory of one word. */
+export const wordReviews = pgTable(
+  "word_reviews",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    wordId: text("word_id")
+      .notNull()
+      .references(() => words.id, { onDelete: "cascade" }),
+    /** 0 to 5: the wait is 1, 3, 7, 14, 30, then 60 days. */
+    step: integer().notNull().default(0),
+    /** Null when the word is known for good. */
+    dueOn: date("due_on", { mode: "string" }),
+    right: integer().notNull().default(0),
+    wrong: integer().notNull().default(0),
+    /** The learner's own sentence with the word. */
+    sentence: text().notNull().default(""),
+    lastAt: timestamp("last_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.userId, t.wordId), index().on(t.userId, t.dueOn)],
+);
+
+export type PracticeKind = "lesson" | "dictation" | "numbers" | "speed" | "collocations" | "slips";
+
+/** Every finished lesson and short practice, one row each time. */
+export const practiceResults = pgTable(
+  "practice_results",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: text().$type<PracticeKind>().notNull(),
+    key: text().notNull(),
+    score: integer().notNull(),
+    total: integer().notNull(),
+    /** Speed reading: words in a minute. */
+    speed: integer(),
+    doneOn: date("done_on", { mode: "string" }).notNull(),
+    doneAt: timestamp("done_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId, t.kind, t.key)],
+);
+
+/** What the learner wrote for a lesson. Speaking stays on the device for now. */
+export const submissions = pgTable(
+  "submissions",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id")
+      .notNull()
+      .references(() => studyLessons.id),
+    text: text().notNull(),
+    wordCount: integer("word_count").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.userId, t.lessonId)],
 );

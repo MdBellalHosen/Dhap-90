@@ -16,6 +16,7 @@
     "admin:hash": "tsx scripts/admin-hash.ts",
     "content:check": "tsx scripts/content-check.ts",
     "audio:make": "tsx scripts/audio-export.ts && python3 scripts/make_audio.py",
+    "ipa:make": "tsx scripts/words-export.ts && python3 scripts/make_ipa.py",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts"

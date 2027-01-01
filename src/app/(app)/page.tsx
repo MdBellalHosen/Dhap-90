@@ -4,14 +4,17 @@ import Link from "next/link";
 import { BandRail } from "@/components/band-rail";
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
+import { getLessons, type LessonSummary } from "@/features/lessons/queries";
 import { countDue } from "@/features/mistakes/queries";
 import { doBothToday, movePlanToToday } from "@/features/plan/actions";
 import { DayView } from "@/features/plan/day-view";
 import { getPlan, type PlanEntry } from "@/features/plan/queries";
 import { canCatchUp, type Situation, situationOn } from "@/features/plan/schedule";
 import { StartForm } from "@/features/plan/start-form";
+import { getResults } from "@/features/results/queries";
 import { getScores, latestBand } from "@/features/scores/queries";
 import type { UserSettings } from "@/features/settings/types";
+import { countWordsDue } from "@/features/words/queries";
 import { requireUser } from "@/lib/auth/session";
 import { appToday, daysBetween, formatDate } from "@/lib/dates";
 import { type Lang, num, pick, singleLang } from "@/lib/i18n";
@@ -21,7 +24,20 @@ export const metadata: Metadata = { title: "Today" };
 
 export default async function TodayPage() {
   const user = await requireUser();
-  const [lang, plan] = await Promise.all([getLang(), getPlan(user.id)]);
+  const [lang, plan, lessons, results] = await Promise.all([
+    getLang(),
+    getPlan(user.id),
+    getLessons(),
+    getResults(user.id, "lesson"),
+  ]);
+  const intro = lessons.filter((lesson) => lesson.kind === "intro");
+  const introDone = intro.filter((lesson) => results.has(lesson.id)).length;
+  // Until the level is known: first what the exam is, then the Placement Test.
+  const first = user.settings.track ? null : introDone < intro.length ? (
+    <StartHere lang={lang} next={intro.find((lesson) => !results.has(lesson.id))!} done={introDone} all={intro.length} />
+  ) : (
+    <FindLevel lang={lang} />
+  );
   const today = appToday();
 
   if (plan.length === 0) {
@@ -39,13 +55,17 @@ export default async function TodayPage() {
             }}
           />
         </p>
-        {!user.settings.track && <FindLevel lang={lang} />}
+        {first}
         <StartForm lang={lang} today={today} settings={user.settings} />
       </>
     );
   }
 
-  const [scores, mistakesDue] = await Promise.all([getScores(user.id), countDue(user.id)]);
+  const [scores, mistakesDue, wordsDue] = await Promise.all([
+    getScores(user.id),
+    countDue(user.id),
+    countWordsDue(user.id),
+  ]);
   const bands = {
     listening: latestBand(scores, "listening"),
     reading: latestBand(scores, "reading"),
@@ -57,7 +77,7 @@ export default async function TodayPage() {
     <div className="grid gap-10 lg:grid-cols-[1fr_17rem]">
       <div className="grid gap-10">
         {situation.kind === "missed" && <Missed lang={lang} situation={situation} />}
-        {!user.settings.track && scores.length === 0 && <FindLevel lang={lang} />}
+        {scores.length === 0 && first}
 
         {(situation.kind === "missed" || situation.kind === "today") &&
           situation.today.map((no) => (
@@ -65,6 +85,7 @@ export default async function TodayPage() {
               key={no}
               lang={lang}
               day={byNo(no)}
+              lessons={lessons}
               short={user.settings.dayLength === "short" || situation.today.length > 1}
             />
           ))}
@@ -111,6 +132,7 @@ export default async function TodayPage() {
         today={today}
         bands={bands}
         mistakesDue={mistakesDue}
+        wordsDue={wordsDue}
       />
     </div>
   );
@@ -156,6 +178,33 @@ function Missed({ lang, situation }: { lang: Lang; situation: Extract<Situation,
   );
 }
 
+function StartHere({ lang, next, done, all }: { lang: Lang; next: LessonSummary; done: number; all: number }) {
+  return (
+    <section className="my-6 max-w-2xl border-l-4 border-petrol pl-4">
+      <h2 className="text-xl font-bold">
+        {pick(lang, { en: "New to IELTS? Start here", bn: "IELTS নিয়ে কিছু জানেন না? এখান থেকে শুরু" })}
+      </h2>
+      <p className="mt-1 max-w-prose">
+        <Bi
+          lang={lang}
+          text={{
+            en: `${all} short lessons explain the exam, its four papers and the bands. ${done} done.`,
+            bn: `${num("bn", all)}টা ছোট lesson-এ পরীক্ষাটা কী, চারটা অংশ আর band বোঝানো আছে। ${num("bn", done)}টা হয়েছে।`,
+          }}
+        />
+      </p>
+      <p className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Link href={`/lessons/${next.id}`} className="button button-main">
+          {done === 0 ? pick(lang, { en: "Start the first lesson", bn: "প্রথম lesson শুরু করুন" }) : pick(lang, next.title)}
+        </Link>
+        <Link href="/tests" className="link py-1">
+          {pick(lang, { en: "I know the exam: take the Placement Test", bn: "পরীক্ষাটা চিনি: Placement Test দেব" })}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
 function FindLevel({ lang }: { lang: Lang }) {
   return (
     <section className="my-6 max-w-2xl border-l-4 border-petrol pl-4">
@@ -185,6 +234,7 @@ function Aside({
   today,
   bands,
   mistakesDue,
+  wordsDue,
 }: {
   lang: Lang;
   plan: PlanEntry[];
@@ -192,6 +242,7 @@ function Aside({
   today: string;
   bands: { listening: number | null; reading: number | null };
   mistakesDue: number;
+  wordsDue: number;
 }) {
   const hasBand = bands.listening !== null || bands.reading !== null;
   const mock = plan.find((day) => (day.kind === "full_mock" || day.kind === "final_mock") && !day.done);
@@ -237,11 +288,11 @@ function Aside({
           name={pick(lang, { en: "Days finished", bn: "শেষ হয়েছে" })}
           value={pick(lang, { en: `${finished} of 90`, bn: `৯০ দিনের ${num("bn", finished)}` })}
         />
+        {wordsDue > 0 && (
+          <Fact name={pick(lang, { en: "Words to review", bn: "ঝালাই করার শব্দ" })} value={num(lang, wordsDue)} />
+        )}
         {mistakesDue > 0 && (
-          <Fact
-            name={pick(lang, { en: "Mistakes to redo", bn: "আবার করার ভুল" })}
-            value={num(lang, mistakesDue)}
-          />
+          <Fact name={pick(lang, { en: "Mistakes to redo", bn: "আবার করার ভুল" })} value={num(lang, mistakesDue)} />
         )}
         {mock && mock.date >= today && <Fact name={pick(lang, mock.title)} value={daysLeft(mock.date)} />}
         {settings.examDate && settings.examDate >= today && (

@@ -7,6 +7,9 @@ export type Skill = "listening" | "reading" | "language";
 /** The four parts of the exam. */
 export type ExamSkill = "listening" | "reading" | "writing" | "speaking";
 
+/** What a mistake in the Error Log is about. */
+export type LogSkill = ExamSkill | "grammar";
+
 /** Which questions one sitting covers. */
 export type Paper = "listening" | "reading" | "placement" | "drill";
 
@@ -92,7 +95,7 @@ export type ListeningSection = SectionBase & {
 export type LanguageSection = SectionBase & { skill: "language" };
 export type TestSection = ReadingSection | ListeningSection | LanguageSection;
 
-export type TestKind = "full" | "placement" | "drill";
+export type TestKind = "full" | "weekly" | "placement" | "drill";
 
 export type Test = {
   id: string;
