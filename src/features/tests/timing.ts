@@ -1,3 +1,5 @@
+import { TASK_RULES } from "@/features/prompts/types";
+
 import type { Mode, Paper } from "./types";
 
 /* Time limits, and where the recording should be at any moment. */
@@ -23,9 +25,17 @@ export function secondsAllowed(
       );
     case "placement":
       return PLACEMENT;
+    // Writing has its own time, and an interview goes from question to question.
+    case "writing":
+    case "speaking":
     case "drill":
       return null;
   }
+}
+
+/** 20 minutes for Task 1 and 40 for Task 2: together the hour of the exam. */
+export function writingSeconds(mode: Mode, parts: (1 | 2)[]): number | null {
+  return mode === "practice" ? null : parts.reduce((sum, part) => sum + TASK_RULES[part].minutes * 60, 0);
 }
 
 /** In a listening test the recording follows the clock, so it cannot be paused or heard twice. */

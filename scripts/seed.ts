@@ -6,6 +6,7 @@ import { connect } from "../src/db/connect";
 import { lessons, modules } from "../src/db/schema";
 import { CURRICULUM, MODULES } from "../src/features/plan/curriculum";
 import { seedLearning } from "./seed-learning";
+import { seedPrompts } from "./seed-prompts";
 import { seedTests } from "./seed-tests";
 
 /* Safe to run again: it refreshes the plan, the tests, the lessons and the words, and never touches progress. */
@@ -60,7 +61,7 @@ try {
           tasks: sql`excluded.tasks`,
         },
       });
-    return [await seedTests(tx), await seedLearning(tx)].join(", ");
+    return [await seedTests(tx), await seedPrompts(tx), await seedLearning(tx)].join(", ");
   });
   console.log(`Added ${MODULES.length} modules and ${CURRICULUM.length} days, and ${added}.`);
 } finally {

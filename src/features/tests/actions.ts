@@ -11,7 +11,7 @@ import { requireUser } from "@/lib/auth/session";
 
 import { setAlsoRight } from "./finish";
 import { getPaper } from "./queries";
-import type { Mode, Paper } from "./types";
+import type { Mode, QuestionPaper } from "./types";
 
 const startInput = z.object({
   testId: z.string().min(1).max(60),
@@ -29,7 +29,7 @@ export async function startAttempt(form: FormData): Promise<void> {
     mode: form.get("mode"),
     parts: form.getAll("part"),
   });
-  const paper: Paper = input.paper;
+  const paper: QuestionPaper = input.paper;
   const mode: Mode = paper === "drill" ? "practice" : paper === "placement" ? "test" : input.mode;
   const parts = input.parts.length > 0 ? [...new Set(input.parts)].sort((a, b) => a - b) : null;
 

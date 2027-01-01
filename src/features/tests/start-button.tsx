@@ -1,7 +1,7 @@
 import { SubmitButton } from "@/components/submit-button";
 
 import { startAttempt } from "./actions";
-import type { Mode, Paper } from "./types";
+import type { Mode, QuestionPaper } from "./types";
 
 export function StartButton({
   testId,
@@ -12,7 +12,7 @@ export function StartButton({
   children,
 }: {
   testId: string;
-  paper: Paper;
+  paper: QuestionPaper;
   mode: Mode;
   /** Leave out for the whole paper. */
   part?: number;

@@ -11,6 +11,10 @@ from phonemizer.backend.espeak.wrapper import EspeakWrapper
 
 # One spelling, two words: "record|v" is for the verb alone. The rest are sounds that eSpeak gets wrong.
 FIXED = {
+    "photographic": "fˌəʊtəɡɹˈafɪk",
+    "she": "ʃˈiː",
+    "they": "ðˈeɪ",
+    "though": "ðˈəʊ",
     "graduate|v": "ɡɹˈædʒueɪt",
     "separate|v": "sˈɛpəɹeɪt",
     "record|v": "ɹɪkˈɔːd",

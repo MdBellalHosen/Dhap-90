@@ -31,7 +31,11 @@ export type SectionSummary = {
 /** Every test with what is in it, but not the text of it. */
 export const getTests = cache(async () => {
   const [testRows, groupRows] = await Promise.all([
-    getDb().select().from(tests).orderBy(asc(tests.position)),
+    getDb()
+      .select()
+      .from(tests)
+      .where(and(isNull(tests.archivedAt), ne(tests.kind, "bank")))
+      .orderBy(asc(tests.position)),
     getDb()
       .select({
         testId: testSections.testId,
@@ -70,6 +74,9 @@ export const getTests = cache(async () => {
       id: test.id,
       kind: test.kind,
       title: { en: test.titleEn, bn: test.titleBn },
+      own: test.userId !== null,
+      writing: test.writing,
+      speaking: test.speaking,
       sections: [...sections.values()],
     };
   });
@@ -187,6 +194,9 @@ const attemptList = {
   paper: attempts.paper,
   mode: attempts.mode,
   parts: attempts.parts,
+  prompts: attempts.prompts,
+  startedAt: attempts.startedAt,
+  deadlineAt: attempts.deadlineAt,
   createdAt: attempts.createdAt,
   submittedAt: attempts.submittedAt,
   raw: attempts.raw,

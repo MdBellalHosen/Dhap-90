@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
+import { AskButton } from "@/features/chat/ask-button";
 import { WordLookup } from "@/features/words/lookup";
 import { type Lang, pick } from "@/lib/i18n";
 
@@ -127,6 +128,7 @@ export function PartReview({
                       </SubmitButton>
                     </form>
                   )}
+                  <AskButton lang={lang} about={{ kind: "question", id: item.id, answer: item.given }} />
                 </div>
               </div>
             </li>

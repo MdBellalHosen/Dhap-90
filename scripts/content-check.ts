@@ -2,19 +2,28 @@ import { existsSync, readFileSync } from "node:fs";
 
 import { TESTS } from "../content/index";
 import { LESSONS } from "../content/lessons/index";
+import { PROMPTS } from "../content/prompts/index";
 import { WORDS } from "../content/words/index";
 import { checkLesson } from "../src/features/lessons/check";
+import { checkPrompt } from "../src/features/prompts/check";
 import { checkTest, type Problem, wordCount } from "../src/features/tests/check";
 import { checkWords } from "../src/features/words/check";
 import { allRecordings } from "./recordings";
+import { checkTestPrompts } from "./seed-prompts";
 
 /* npm run content:check */
 
-const problems: Problem[] = [...TESTS.flatMap(checkTest), ...LESSONS.flatMap(checkLesson), ...checkWords(WORDS, 20)];
+const problems: Problem[] = [
+  ...TESTS.flatMap(checkTest),
+  ...LESSONS.flatMap(checkLesson),
+  ...checkWords(WORDS, 20),
+  ...PROMPTS.flatMap(checkPrompt),
+  ...checkTestPrompts(TESTS).map((text) => ({ level: "error" as const, where: "tests", text })),
+];
 
-const ids = [...TESTS.map((test) => test.id), ...LESSONS.map((lesson) => lesson.id)];
+const ids = [...TESTS, ...LESSONS, ...PROMPTS].map((one) => one.id);
 for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) {
-  problems.push({ level: "error", where: id, text: "Two tests or lessons share this id" });
+  problems.push({ level: "error", where: id, text: "Two tests, lessons or tasks share this id" });
 }
 
 const TIMINGS = "content/audio/timings.json";
@@ -43,5 +52,7 @@ const words = TESTS.flatMap((test) => test.sections.map(wordCount)).reduce((a, b
 const errors = problems.filter((problem) => problem.level === "error").length;
 const exercises = LESSONS.reduce((sum, lesson) => sum + lesson.exercises.length, 0);
 console.log(`${LESSONS.length} lessons with ${exercises} exercises, and ${WORDS.length} words to learn.`);
+const essays = PROMPTS.filter((prompt) => prompt.skill === "writing").length;
+console.log(`${essays} writing tasks, and ${PROMPTS.length - essays} topics and cards for speaking.`);
 console.log(`${TESTS.length} tests, ${questions.length} questions, ${words} words to read. ${errors} errors, ${problems.length - errors} warnings.`);
 process.exitCode = errors > 0 ? 1 : 0;

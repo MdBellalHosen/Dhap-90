@@ -7,12 +7,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bi } from "@/components/bi";
 import { type Lang, pick } from "@/lib/i18n";
 
-import type { AttemptState, ReceivedState } from "../api";
+import type { ReceivedState } from "../api";
 import type { PlayerSection } from "../queries";
-import { clock as show, recordingAt } from "../timing";
+import { recordingAt } from "../timing";
 import type { Mode, Paper } from "../types";
+import { CloseButton, DisplayMenu, ExitMenu, HandIn, keepSize, Menu, readSize, TimeLeft } from "./chrome";
+import { Opening } from "./opening";
 import { Passage } from "./passage";
-import { clearLocal } from "./progress";
 import { rangeOf, QuestionGroupView } from "./question-group";
 import {
   OnceRecording,
@@ -43,73 +44,11 @@ const NAMES: Record<PlayerSection["skill"], string> = {
 
 /** Asks the server for the time and the saved answers first, then shows the test. */
 export function Player(props: Props) {
-  const { id, lang } = props;
-  const router = useRouter();
-  const [state, setState] = useState<ReceivedState | "failed" | null>(null);
-  const [round, setRound] = useState(0);
-
-  useEffect(() => {
-    let stopped = false;
-    (async () => {
-      try {
-        const asked = Date.now();
-        const response = await fetch(`/api/attempts/${id}`, { cache: "no-store" });
-        if (response.status === 401) return router.replace("/login");
-        if (!response.ok) throw new Error(String(response.status));
-        const next = (await response.json()) as AttemptState;
-        if (stopped) return;
-        if (next.submitted) {
-          clearLocal(id);
-          return router.replace(`/attempts/${id}/result`);
-        }
-        setState({ ...next, received: (asked + Date.now()) / 2 });
-      } catch {
-        if (!stopped) setState("failed");
-      }
-    })();
-    return () => {
-      stopped = true;
-    };
-  }, [id, round, router]);
-
-  if (state === null) {
-    return <p className="p-6">{pick(lang, { en: "Opening the test", bn: "Test খোলা হচ্ছে" })}</p>;
-  }
-  if (state === "failed") {
-    return (
-      <div className="p-6">
-        <p role="alert" className="mb-4">
-          {pick(lang, {
-            en: "The test did not open. Your saved answers are safe. Check your connection and try again.",
-            bn: "Test খোলেনি। Save করা উত্তর ঠিক আছে। Internet দেখে আবার চেষ্টা করুন।",
-          })}
-        </p>
-        <button
-          type="button"
-          className="button button-main"
-          onClick={() => {
-            setState(null);
-            setRound((n) => n + 1);
-          }}
-        >
-          {pick(lang, { en: "Try again", bn: "আবার চেষ্টা করুন" })}
-        </button>
-      </div>
-    );
-  }
-  return <Sitting {...props} first={state} />;
-}
-
-const SIZES = [1, 1.15, 1.3];
-const SIZE_KEY = "dhap-text-size";
-
-function readSize(): number {
-  try {
-    const size = Number(localStorage.getItem(SIZE_KEY));
-    return SIZES.includes(size) ? size : 1;
-  } catch {
-    return 1;
-  }
+  return (
+    <Opening id={props.id} lang={props.lang}>
+      {(first) => <Sitting {...props} first={first} />}
+    </Opening>
+  );
 }
 
 function Sitting({
@@ -334,9 +273,7 @@ function Sitting({
           size={size}
           onSize={(next) => {
             setSize(next);
-            try {
-              localStorage.setItem(SIZE_KEY, String(next));
-            } catch {}
+            keepSize(next);
           }}
         />
         <HelpMenu
@@ -544,13 +481,40 @@ function Sitting({
         </button>
         <HandIn
           ui={ui}
-          open={open}
-          mode={mode}
+          name={
+            mode === "test"
+              ? pick(ui, { en: "Submit test", bn: "Test জমা দিন" })
+              : pick(ui, { en: "Check answers", bn: "উত্তর দেখুন" })
+          }
+          question={
+            open.length === 0
+              ? pick(ui, { en: "Every question is answered", bn: "সব প্রশ্নের উত্তর দেওয়া হয়েছে" })
+              : pick(ui, {
+                  en: open.length === 1 ? `Question ${open[0]} has no answer` : `${open.length} questions have no answer`,
+                  bn: `${open.length}টা প্রশ্নের উত্তর দেওয়া হয়নি`,
+                })
+          }
+          working={pick(ui, { en: "Marking your answers.", bn: "উত্তর দেখা হচ্ছে।" })}
           handing={handing}
           ended={ended}
           onHandIn={handIn}
-          onShow={goTo}
-        />
+        >
+          {open.length > 0 && (
+            <p className="mt-3 flex flex-wrap gap-1">
+              {open.map((number) => (
+                <button
+                  key={number}
+                  type="submit"
+                  className="question-button"
+                  aria-label={`Go to question ${number}`}
+                  onClick={() => goTo(number)}
+                >
+                  {number}
+                </button>
+              ))}
+            </p>
+          )}
+        </HandIn>
       </footer>
     </div>
   );
@@ -622,106 +586,6 @@ function Ready({
   );
 }
 
-const SPOKEN = [600, 300, 60];
-
-function TimeLeft({ seconds, ui }: { seconds: number; ui: Lang }) {
-  const late = seconds <= 300;
-  // Read out only at 10, 5 and 1 minutes.
-  const mark = SPOKEN.find((limit) => seconds <= limit && seconds > limit - 5);
-  return (
-    <p className={`shrink-0 tabular-nums ${late ? "font-bold text-brick" : ""}`}>
-      <span className="text-[1.3em] font-semibold">{show(seconds)}</span>{" "}
-      <span>{pick(ui, { en: "left", bn: "বাকি" })}</span>
-      <span role="status" className="sr-only">
-        {mark ? `${mark / 60} minutes left` : ""}
-      </span>
-    </p>
-  );
-}
-
-function Menu({ label, text, children }: { label: string; text: string; children: React.ReactNode }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  return (
-    <>
-      <button
-        type="button"
-        // "Aa" says nothing when it is read out.
-        aria-label={text === "Aa" ? `Aa, ${label}` : undefined}
-        className="min-h-10 shrink-0 rounded px-2 font-semibold text-petrol"
-        onClick={() => dialog.current?.showModal()}
-      >
-        {text}
-      </button>
-      <dialog
-        ref={dialog}
-        className="dialog"
-        aria-label={label}
-        onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
-      >
-        <h2 className="text-xl font-bold">{label}</h2>
-        {children}
-      </dialog>
-    </>
-  );
-}
-
-/** Closes the dialog it is in. */
-function CloseButton({ children }: { children: React.ReactNode }) {
-  return (
-    <form method="dialog">
-      <button type="submit" className="button button-main">
-        {children}
-      </button>
-    </form>
-  );
-}
-
-function DisplayMenu({ ui, size, onSize }: { ui: Lang; size: number; onSize: (size: number) => void }) {
-  const names = [
-    { en: "Normal", bn: "সাধারণ" },
-    { en: "Large", bn: "বড়" },
-    { en: "Largest", bn: "সবচেয়ে বড়" },
-  ];
-  function colours(theme: "light" | "dark") {
-    document.documentElement.dataset.theme = theme;
-    document.cookie = `dhap_theme=${theme}; path=/; max-age=31536000; samesite=lax`;
-  }
-  return (
-    <Menu label={pick(ui, { en: "Display", bn: "দেখার ধরন" })} text="Aa">
-      <div className="mt-4 grid gap-5">
-        <fieldset>
-          <legend className="font-semibold">{pick(ui, { en: "Text size", bn: "লেখার মাপ" })}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {SIZES.map((value, i) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={size === value}
-                className="button button-plain aria-pressed:bg-petrol aria-pressed:text-on-petrol"
-                onClick={() => onSize(value)}
-              >
-                {pick(ui, names[i]!)}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="font-semibold">{pick(ui, { en: "Colours", bn: "রং" })}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" className="button button-plain" onClick={() => colours("light")}>
-              {pick(ui, { en: "Dark text on light", bn: "হালকা পেছনে গাঢ় লেখা" })}
-            </button>
-            <button type="button" className="button button-plain" onClick={() => colours("dark")}>
-              {pick(ui, { en: "Light text on dark", bn: "গাঢ় পেছনে হালকা লেখা" })}
-            </button>
-          </div>
-        </fieldset>
-        <CloseButton>{pick(ui, { en: "Done", bn: "হয়েছে" })}</CloseButton>
-      </div>
-    </Menu>
-  );
-}
-
 function HelpMenu({
   ui,
   timed,
@@ -773,151 +637,5 @@ function HelpMenu({
         <CloseButton>{pick(ui, { en: "Back to the test", bn: "Test-এ ফিরুন" })}</CloseButton>
       </div>
     </Menu>
-  );
-}
-
-function ExitMenu({ ui, timed }: { ui: Lang; timed: boolean }) {
-  return (
-    <Menu
-      label={pick(ui, { en: "Leave the test?", bn: "Test ছেড়ে যাবেন?" })}
-      text={pick(ui, { en: "Exit", bn: "বের হন" })}
-    >
-      <p className="mt-3 max-w-prose">
-        {timed
-          ? pick(ui, {
-              en: "The clock keeps running while you are away. You can come back from the Tests page until the time is up.",
-              bn: "বাইরে গেলেও সময় চলতে থাকবে। সময় শেষ হওয়ার আগে Tests page থেকে ফিরতে পারবেন।",
-            })
-          : pick(ui, {
-              en: "Your answers are saved. You can carry on from the Tests page.",
-              bn: "উত্তর save আছে। Tests page থেকে আবার শুরু করতে পারবেন।",
-            })}
-      </p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <CloseButton>{pick(ui, { en: "Stay", bn: "থাকি" })}</CloseButton>
-        <Link href="/tests" className="button button-plain">
-          {pick(ui, { en: "Leave", bn: "বের হই" })}
-        </Link>
-      </div>
-    </Menu>
-  );
-}
-
-function HandIn({
-  ui,
-  open,
-  mode,
-  handing,
-  ended,
-  onHandIn,
-  onShow,
-}: {
-  ui: Lang;
-  open: number[];
-  mode: Mode;
-  handing: "no" | "sending" | "waiting" | "signed_out";
-  ended: boolean;
-  onHandIn: () => void;
-  onShow: (number: number) => void;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const sending = handing !== "no";
-  useEffect(() => {
-    if (sending && !dialog.current?.open) dialog.current?.showModal();
-  }, [sending]);
-
-  const name =
-    mode === "test"
-      ? pick(ui, { en: "Submit test", bn: "Test জমা দিন" })
-      : pick(ui, { en: "Check answers", bn: "উত্তর দেখুন" });
-
-  return (
-    <>
-      <button
-        type="button"
-        className="button button-main shrink-0"
-        onClick={() => dialog.current?.showModal()}
-      >
-        {name}
-      </button>
-      <dialog
-        ref={dialog}
-        className="dialog"
-        aria-labelledby="hand-in"
-        // Once it is on its way there is nothing to go back to.
-        onCancel={(event) => sending && event.preventDefault()}
-      >
-        <h2 id="hand-in" className="text-xl font-bold">
-          {sending
-            ? ended
-              ? pick(ui, { en: "Time is up", bn: "সময় শেষ" })
-              : name
-            : open.length === 0
-              ? pick(ui, { en: "Every question is answered", bn: "সব প্রশ্নের উত্তর দেওয়া হয়েছে" })
-              : pick(ui, {
-                  en:
-                    open.length === 1
-                      ? `Question ${open[0]} has no answer`
-                      : `${open.length} questions have no answer`,
-                  bn: `${open.length}টা প্রশ্নের উত্তর দেওয়া হয়নি`,
-                })}
-        </h2>
-        {sending ? (
-          <p role="status" className="mt-3 max-w-prose">
-            {handing === "sending" && pick(ui, { en: "Marking your answers.", bn: "উত্তর দেখা হচ্ছে।" })}
-            {handing === "waiting" &&
-              pick(ui, {
-                en: "There is no connection. Your answers are safe on this device, and they will be sent as soon as it is back. Keep this page open.",
-                bn: "Internet নেই। উত্তর এই device-এ নিরাপদে আছে, সংযোগ ফিরলেই পাঠানো হবে। এই page খোলা রাখুন।",
-              })}
-            {handing === "signed_out" && (
-              <>
-                {pick(ui, {
-                  en: "You have been signed out. Your answers are safe on this device. Sign in again in a new tab, and they will be sent.",
-                  bn: "আপনি sign out হয়ে গেছেন। উত্তর এই device-এ নিরাপদে আছে। নতুন tab-এ sign in করলেই পাঠানো হবে।",
-                })}{" "}
-                <a
-                  href="/login"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-petrol underline"
-                >
-                  {pick(ui, { en: "Sign in", bn: "Sign in করুন" })}
-                </a>
-              </>
-            )}
-          </p>
-        ) : (
-          <>
-            {open.length > 0 && (
-              <p className="mt-3 flex flex-wrap gap-1">
-                {open.map((number) => (
-                  <button
-                    key={number}
-                    type="button"
-                    className="question-button"
-                    aria-label={`Go to question ${number}`}
-                    onClick={() => {
-                      dialog.current?.close();
-                      onShow(number);
-                    }}
-                  >
-                    {number}
-                  </button>
-                ))}
-              </p>
-            )}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button type="button" className="button button-main" onClick={onHandIn}>
-                {name}
-              </button>
-              <button type="button" className="button button-plain" onClick={() => dialog.current?.close()}>
-                {pick(ui, { en: "Keep working", bn: "আরও কাজ করি" })}
-              </button>
-            </div>
-          </>
-        )}
-      </dialog>
-    </>
   );
 }

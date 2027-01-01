@@ -83,7 +83,7 @@ export const TRACK_NAMES: Record<Track, { name: Text; level: Text; advice: Text 
 };
 
 export function paperName(paper: Paper, mode: Mode): Text {
-  const name = { listening: "Listening", reading: "Reading", placement: "Placement Test", drill: "Drill" }[paper];
+  const name = { ...SKILL_NAMES, placement: "Placement Test", drill: "Drill" }[paper];
   const text = mode === "practice" && paper !== "drill" ? `${name} practice` : name;
   return { en: text, bn: text };
 }
