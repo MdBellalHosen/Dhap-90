@@ -52,7 +52,7 @@ Which word is the sign for present perfect? | since / ago / yesterday | Since go
     ]],
     practice: `
 Which sentence is right? | The advantage of this plan is its price. / Advantage of this plan is its price. / An advantage of plan is price. | One special advantage, and one special plan. | নির্দিষ্ট একটা advantage, নির্দিষ্ট plan।
-He works as ___ engineer in ___ UK. | an, the / -, the / an, - | A job takes an, and the UK takes the. | পেশায় an, আর the UK।
+He works as ___ engineer in ___ UK. | an, the / a, the / an, a | A job takes an, and the UK takes the. | পেশায় an, আর the UK।
 Crime is a problem ___ many cities. | in / of / at | In a city. | শহরের ভেতরে: in।
 At ___ beginning of the year, sales were low. | the / a / - | The beginning of something. | নির্দিষ্ট কিছুর শুরু: the beginning of।
 The report focuses ___ young drivers. | on / in / to | Focus on. | Focus-এর সাথে on।

@@ -10,22 +10,29 @@
 |---|---|---|
 | 1 | Login, database, ৯০ দিনের plan, Today, Plan ও Settings page | তৈরি |
 | 2 | Test engine, Listening ও Reading score, placement test, Error Log, Progress, band tool | তৈরি |
-| 3 | Module 0, grammar lesson, vocabulary | বাকি |
+| 3 | Module 0, ৭২টা grammar lesson, ১,৪৪০টা শব্দ, প্রথম সপ্তাহের lesson, ছোট practice | তৈরি |
 | 4 | Writing ও Speaking-এর AI score, chat box | বাকি |
 | 5 | বাকি section, General Training, backup | বাকি |
 
 এখন app-এ যা করা যায়:
 
-- **Today, Plan:** আজ কী পড়বেন দেখা, কাজে টিক দেওয়া, দিন বাদ গেলে plan পিছিয়ে নেওয়া
-- **Tests:** ৩০ প্রশ্নের Placement Test, আর Full Test 1-এর Listening ও Reading। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে, জমা দিলেই score আর আনুমানিক band
-- **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন
-- **Question types:** ১৬ ধরনের প্রশ্নের কৌশল আর ১৮টা ছোট drill
-- **Mistakes:** প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
+- **Today, Plan:** আজ কী পড়বেন, প্রতিটা কাজের lesson বা practice-এ সরাসরি link, দিন বাদ গেলে plan পিছিয়ে নেওয়া
+- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, আর প্রথম সপ্তাহের Listening, Reading, Writing ও Speaking। প্রতিটায় নিয়ম, উদাহরণ, সাধারণ ভুল, প্রশ্ন আর সাথে সাথে ব্যাখ্যা
+- **Words:** দিনে ২০টা করে ১,৪৪০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। নিজের শব্দ যোগ, CSV import ও export
+- **Review:** আজ যেসব শব্দ, ভুল আর দুর্বল lesson আবার দেখা দরকার
+- **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ১৮টা drill
+- **Tests:** ৩০ প্রশ্নের Placement Test, সহজ Weekly Test 1, আর Full Test 1-এর Listening ও Reading। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে, জমা দিলেই score আর আনুমানিক band
+- **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন। যেকোনো শব্দ বেছে নিলে তার অর্থ
+- **Mistakes:** lesson, drill ও test-এর প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
 - **Progress, Bands and target, Book scores:** band-এর হিসাব, লক্ষ্যের হিসাব, নিজের বইয়ের test-এর score
 
-এখনও নেই: lesson, vocabulary, Writing ও Speaking test, AI score, chat box। Full Test আছে একটাই। সেটা দেওয়া হয়ে গেলে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
+এখনও নেই:
 
-**প্রশ্নগুলো AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে, কিন্তু কোনো শিক্ষক এখনও দেখেননি। কোনো উত্তর ভুল মনে হলে সেটা হতে পারে।
+- Writing ও Speaking-এর AI score, আর chat box (Phase 4)। প্রথম সপ্তাহের লেখা আর বলার কাজ নিজে তালিকা ও নমুনা উত্তরের সাথে মেলাতে হয়। বলা কথার recording শুধু আপনার device-এ থাকে।
+- সপ্তাহ ২ থেকে Writing ও Speaking-এর lesson। Grammar, শব্দ, Listening আর Reading-এর কাজ app-এই আছে।
+- Weekly Test 2 থেকে 9, আর Full Test 2 থেকে। Test শেষ হয়ে গেলে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
+
+**Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে, কিন্তু কোনো শিক্ষক এখনও দেখেননি। কিছু ভুল মনে হলে সেটা হতে পারে। কণ্ঠগুলো computer-এর।
 
 ## সব phase শেষে যা থাকবে
 
@@ -61,7 +68,8 @@
 | Database | Neon Postgres, Drizzle ORM |
 | Login | নিজস্ব: scrypt hash আর signed cookie |
 | Hosting | Vercel Hobby |
-| Listening-এর audio | Kokoro TTS দিয়ে একবার বানানো MP3, repo-র ভেতরে |
+| Listening ও শব্দের audio | Kokoro TTS দিয়ে একবার বানানো MP3, repo-র ভেতরে |
+| উচ্চারণের চিহ্ন (IPA) | eSpeak NG দিয়ে একবার বানানো |
 | পরে যোগ হবে | Gemini ও Groq (AI score, chat), Vercel Blob (নিজের speaking recording) |
 
 ## যা লাগবে
@@ -143,13 +151,13 @@ App live থাকলে **আগে database আপডেট করুন, ত�
 
 ```bash
 git fetch
-git checkout phase-2-test-engine
+git checkout phase-3-lessons
 npm install
 npm run db:migrate
 npm run db:seed
 ```
 
-এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan আর test নতুন হয়, আপনার progress, উত্তর ও score থেকে যায়।
+এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan, lesson, শব্দ আর test নতুন হয়; আপনার progress, উত্তর, score, review আর নিজের শব্দ থেকে যায়।
 
 ### Email বা password বদলানো
 
@@ -170,30 +178,40 @@ npm run db:seed
 |---|---|
 | `npm run dev` | নিজের PC-তে চালানো |
 | `npm run build` | Production build |
-| `npm test` | Login, plan, marking, band ও content-এর test |
+| `npm test` | Login, plan, marking, band, শব্দ ও content-এর test |
 | `npm run typecheck` | TypeScript-এর ভুল ধরা |
 | `npm run lint` | Code-এর নিয়ম দেখা |
 | `npm run admin:hash` | Password-এর hash |
 | `npm run db:migrate` | Database-এর গঠন আপডেট |
-| `npm run db:seed` | ৯০ দিনের plan ও সব test database-এ ঢোকানো |
+| `npm run db:seed` | ৯০ দিনের plan, lesson, শব্দ ও সব test database-এ ঢোকানো |
 | `npm run db:generate` | `schema.ts` বদলালে নতুন migration বানানো |
-| `npm run content:check` | সব test-এর প্রশ্ন, উত্তর, প্রমাণ ও audio মিলিয়ে দেখা |
-| `npm run audio:make` | Listening script থেকে MP3 বানানো (শুধু script বদলালে লাগে) |
+| `npm run content:check` | সব lesson, শব্দ ও test-এর প্রশ্ন, উত্তর, প্রমাণ ও audio মিলিয়ে দেখা |
+| `npm run ipa:make` | শব্দের উচ্চারণের চিহ্ন বানানো (শুধু শব্দ বদলালে লাগে) |
+| `npm run audio:make` | Listening script আর শব্দ থেকে MP3 বানানো (শুধু লেখা বদলালে লাগে) |
 
 ## Folder
 
 ```
 Dhap-90/
-  content/            সব test-এর লেখা: passage, script, প্রশ্ন, উত্তর, ব্যাখ্যা
+  content/
+    lessons/          Module 0, ৭২টা grammar lesson, প্রথম সপ্তাহের skill lesson
+    words/            ১,৪৪০টা শব্দ, সপ্তাহ ধরে
+    labs/             dictation, সংখ্যা, দ্রুত পড়া, collocation
+    tests/, drills/   passage, script, প্রশ্ন, উত্তর, ব্যাখ্যা
+    audio/            recording-এর সময় আর IPA
   drizzle/            database migration
-  public/audio/       Listening-এর MP3
+  public/audio/       Listening আর শব্দের MP3
   scripts/            migrate, seed, admin-hash, content-check, audio
   src/
     app/              page আর login
     components/       Band Rail, menu, form
     db/               schema ও connection
     features/
-      plan/           ৯০ দিনের curriculum, schedule-এর নিয়ম
+      plan/           ৯০ দিনের curriculum, schedule-এর নিয়ম, কোন কাজ কোথায়
+      lessons/        lesson-এর পাতা, প্রশ্ন, উত্তর মেলানো
+      words/          শেখা, review, CSV, শব্দের অর্থ দেখা
+      labs/           dictation, দ্রুত পড়া, collocation
+      results/        practice-এর ফল
       tests/          marking, band, পরীক্ষার পর্দা (player/), ফল (result/)
       mistakes/       Error Log
       practice/       ১৬ ধরনের প্রশ্নের কৌশল
@@ -202,6 +220,12 @@ Dhap-90/
     lib/              login, ভাষা, তারিখ
   tests/
 ```
+
+## Lesson বা শব্দ বদলানো
+
+- **শব্দ:** `content/words/week-XX.ts`-এ এক লাইনে একটা শব্দ: `word|part of speech|বাংলা|English অর্থ|উদাহরণ|উদাহরণের বাংলা|একসাথে বসা শব্দ`। তারপর `npm run ipa:make`, `npm run audio:make`, `npm run content:check`, `npm run db:seed`।
+- **Grammar lesson:** `content/lessons/grammar-XX.ts`। প্রশ্ন লেখার নিয়ম `content/lessons/format.ts`-এর শুরুতে।
+- App-এর ভেতর থেকে নিজের শব্দ যোগ করতে এসব লাগে না: **Words** পাতাতেই করা যায়।
 
 ## নতুন test যোগ করা
 
@@ -232,7 +256,8 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | "The lessons are not in the database yet", "The tests are not in the database yet" | `npm run db:seed` চালান |
 | Listening-এ "The browser paused the sound" | **Continue the recording** চাপুন। Page refresh করলে browser শব্দ আটকায় |
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
-| ঠিক উত্তরকে ভুল ধরেছে | Result page-এ **My answer is also right** চাপুন, score আবার হিসাব হবে |
+| ঠিক উত্তরকে ভুল ধরেছে | **My answer is also right** চাপুন (test-এ Result page-এ, lesson-এ প্রশ্নের নিচে) |
+| Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
 | "Too many wrong tries" | ৫ বার ভুল হলে ১৫ মিনিট বন্ধ থাকে, অপেক্ষা করুন |
 | প্রথম page খুলতে দেরি | Neon ঘুম থেকে জাগছে, আবার চেষ্টা করুন |
 
@@ -241,7 +266,8 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 - Cambridge IELTS বা অন্য কোনো বইয়ের PDF, passage, প্রশ্ন বা audio এই repo-তে যোগ করবেন না, repo private হলেও। `.gitignore`-এ `*.pdf` থাকবে।
 - বই থেকে নেওয়া হয়েছে শুধু কাঠামোর হিসাব (PRD, অংশ 5)।
 - `public/audio/`-র MP3 আমাদের নিজের script থেকে [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) দিয়ে বানানো।
-- সব test নতুন লেখা। বাইরের উৎস থেকে কিছু নিলে তার নাম ও licence **Credits** page-এ থাকবে।
+- IPA বানানো [eSpeak NG](https://github.com/espeak-ng/espeak-ng) দিয়ে, আর [misaki](https://github.com/hexgrad/misaki)-র British তালিকার সাথে মিলিয়ে দেখা।
+- সব lesson, শব্দের অর্থ, উদাহরণ ও test নতুন লেখা। বাইরের উৎস থেকে কিছু নিলে তার নাম ও licence **Credits** page-এ থাকবে।
 - নিজের বইয়ের test-এর score **Book Score Log**-এ রাখুন।
 
 ## Score নিয়ে

@@ -30,6 +30,7 @@ MODEL_DIR = Path(os.environ.get("KOKORO_DIR", WORK))
 
 RATE = 24_000
 SPEED = 0.95
+WORD_SPEED = 0.92
 NARRATOR = "bm_george"
 GAP_SECONDS = 0.45
 
@@ -52,11 +53,12 @@ def speak(kokoro: Kokoro, voice: str, text: str) -> np.ndarray:
 
 def speak_word(kokoro: Kokoro, voice: str, word: str) -> np.ndarray:
     """A single word, said from its sounds, so that "live" is not read as in "live music"."""
-    sounds = phonemes([word])[0]
-    key = hashlib.sha256(f"word|{voice}|{sounds}".encode()).hexdigest()[:24]
+    # The full stop gives the voice an end to aim for. Without it, single words trail off.
+    sounds = phonemes([word])[0] + "."
+    key = hashlib.sha256(f"word|{voice}|{WORD_SPEED}|{sounds}".encode()).hexdigest()[:24]
     path = CACHE / f"{key}.wav"
     if not path.exists():
-        samples, rate = kokoro.create(sounds, voice=voice, speed=0.85, lang="en-gb", is_phonemes=True)
+        samples, rate = kokoro.create(sounds, voice=voice, speed=WORD_SPEED, lang="en-gb", is_phonemes=True)
         assert rate == RATE
         sf.write(path, samples, RATE)
     return sf.read(path, dtype="float32")[0]

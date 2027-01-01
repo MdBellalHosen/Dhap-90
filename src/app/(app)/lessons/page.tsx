@@ -129,6 +129,18 @@ export default async function LessonsPage() {
           <List lang={lang} lessons={skills} results={results} />
         </section>
       )}
+
+      {lessons.length > 0 && (
+        <p className="max-w-prose border-t border-line pt-6 text-soft">
+          <Bi
+            lang={lang}
+            text={{
+              en: "AI wrote these lessons and the word list, and a program checked them, but no teacher has read them yet. If something looks wrong, check it in a grammar book or a dictionary.",
+              bn: "এই lesson আর শব্দের তালিকা AI লিখেছে, program মিলিয়ে দেখেছে, কিন্তু কোনো শিক্ষক এখনও পড়ে দেখেননি। কিছু ভুল মনে হলে grammar বই বা dictionary-তে মিলিয়ে নিন।",
+            }}
+          />
+        </p>
+      )}
     </div>
   );
 }

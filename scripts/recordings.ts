@@ -85,7 +85,8 @@ export function allRecordings(): Recording[] {
     clips(
       wordsAudio(dayNo),
       "word",
-      [dayNo % 2 === 0 ? "bm_george" : "bf_emma"],
+      // Of the British voices this one says single words the most clearly.
+      ["bf_emma"],
       // With its part of speech: the noun "record" does not sound like the verb.
       WORDS.filter((word) => word.dayNo === dayNo).map((word) => `${word.en}|${word.pos}`),
     ),

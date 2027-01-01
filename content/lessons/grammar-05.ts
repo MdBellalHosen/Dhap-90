@@ -28,7 +28,7 @@ He got up, had breakfast and ___ to work. | went / had gone / has gone | The eve
 By 2010 the city ___ (grow) to two million people. | =had grown | By 2010 means before that year. | By 2010 মানে তার আগেই।
 When I opened the fridge, somebody ___ (eat) my cake. | =had eaten | It was eaten before I opened it. | খোলার আগেই খাওয়া শেষ।
 * After he had ate, he slept. | =After he had eaten, he slept. | The participle of eat is eaten. | Eat-এর past participle eaten।
-* I was late, and the bus has left already. | =I was late, and the bus had left already. | The story is in the past: had. | গল্প অতীতে, তাই had।
+* I was late, and the bus has left already. | =I was late, and the bus had left already;I was late, and the bus had already left. | The story is in the past: had. | গল্প অতীতে, তাই had।
 * They had not finish when I called. | =They had not finished when I called;They hadn't finished when I called. | Had takes the participle. | Had-এর পরে past participle।`,
     use: t("In Part 2, one past perfect is a strong point: I was nervous because I had never spoken in public before.", "Part 2-তে একটা past perfect-ই ভালো ছাপ ফেলে: I was nervous because I had never spoken in public before।"),
   }),

@@ -185,7 +185,7 @@ We went to ___ beach near our hotel. ___ beach was empty. Which word is missing 
 It is ___ best film I have ever seen. | the / a / - | The best takes the. | Best-এর আগে the।
 My cousin studies in ___ USA. | the / - / an | The name has the word States in it. | নামে States আছে, তাই the।
 I go to ___ work by bus. | - / the / a | Go to work is a fixed phrase. | Go to work নির্দিষ্ট কথা, article লাগে না।
-He wants to go to ___ university abroad. | a / an / - | You hear "you" at the start, not a vowel. | শুরুতে "ইউ" শোনা যায়, তাই a।
+There is ___ university near my house. | a / an / - | You hear "you" at the start, not a vowel. | শুরুতে "ইউ" শোনা যায়, তাই a।
 * The education is important for everyone. | =Education is important for everyone. | It is education in general. | সাধারণভাবে শিক্ষা।
 * Sun rises in the east. | =The sun rises in the east. | There is only one sun. | সূর্য একটাই।
 * I have idea. | =I have an idea. | One idea, and it is new. | একটা idea, প্রথমবার বলছি।`,

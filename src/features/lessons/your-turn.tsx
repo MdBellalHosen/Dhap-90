@@ -55,7 +55,7 @@ export function YourTurn({
       )}
 
       <section>
-        <h3 className="text-xl font-bold">{pick(lang, { en: "Check it yourself", bn: "নিজে মিলিয়ে দেখুন" })}</h3>
+        <h2 className="text-xl font-bold">{pick(lang, { en: "Check it yourself", bn: "নিজে মিলিয়ে দেখুন" })}</h2>
         <ul className="mt-2 grid gap-1">
           {task.checklist.map((item) => (
             <li key={item.en}>

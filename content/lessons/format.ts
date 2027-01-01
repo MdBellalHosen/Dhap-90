@@ -122,7 +122,11 @@ export function grammar(no: number, written: Written): Lesson {
 }
 
 export function skill(dayNo: number, slot: Exclude<Slot, "grammar">, written: Written): Lesson {
-  const { title, minutes } = planned(dayNo, slot);
+  const plan = planned(dayNo, slot);
+  const { minutes } = plan;
+  // In the plan a test day only says "One task".
+  const name = slot === "writing" ? "Writing" : "Speaking";
+  const title = dayNo % 7 === 0 ? t(`Weekly Test ${dayNo / 7}: ${name}`, `সাপ্তাহিক Test ${dayNo / 7}: ${name}`) : plan.title;
   const id = `d${String(dayNo).padStart(2, "0")}-${slot}`;
   return { id, kind: "skill", dayNo, slot, title, minutes, ...build(id, written) };
 }

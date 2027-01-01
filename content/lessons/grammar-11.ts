@@ -28,8 +28,8 @@ Choose the academic form of "find out". | discover / get / look | One exact verb
 Which one fits an essay? | Many people believe that taxes are too high. / Everybody's fed up with taxes. / You know taxes are crazy. | It is careful and neutral. | সাবধানী আর নিরপেক্ষ।
 Choose the academic form of "go up". | increase / get up / climb on | One exact verb. | এক শব্দের নির্দিষ্ট verb।
 Write the full form of "can't" for an essay. ___ | =cannot;can not | No short forms in an essay. | Essay-তে short form নয়।
-* In conclusion, I think kids shouldn't work. Write it for an essay. | =In conclusion, I think children should not work;In conclusion, I believe children should not work;In conclusion, children should not work. | Children and should not. | Children আর should not।
-* Firstly, lots of folks can't pay the rent. Write it for an essay. | =Firstly, many people cannot pay the rent;Firstly, many people cannot afford the rent;Firstly, a large number of people cannot pay the rent. | Many people cannot. | Many people cannot লিখুন।
+* In conclusion, I think kids shouldn't work. | =In conclusion, I think children should not work;In conclusion, I believe children should not work;In conclusion, children should not work. | For an essay: children, and should not. | Essay-র জন্য: children, আর should not।
+* Firstly, lots of folks can't pay the rent. | =Firstly, many people cannot pay the rent;Firstly, many people cannot afford the rent;Firstly, a large number of people cannot pay the rent. | For an essay: many people cannot. | Essay-র জন্য: many people cannot।
 Which one fits a Part 3 answer? | Well, I suppose it depends on the family. / It is hereby noted that families differ. / Dunno, whatever. | Natural and polite. | স্বাভাবিক আর ভদ্র।`,
     use: t("When an essay is ready, search it for the sign '. In an academic essay it should only show who owns something.", "Essay শেষে ' চিহ্নটা খুঁজুন। Academic essay-তে সেটা শুধু \"কার\" বোঝাতে থাকবে।"),
   }),
@@ -58,7 +58,7 @@ Doctors advise people to walk more. ___ advice is often ignored. | Their / Its /
 Which paragraph start has too many connectors? | Firstly, and moreover, in addition, sport is good. / Sport has two benefits. / One benefit of sport is health. | One is enough. | একটাই যথেষ্ট।
 He wanted to stop smoking. The ___ failed twice before he succeeded. | attempt / however / smoke | It gives the action a name. | কাজটার নাম: চেষ্টা।
 Governments could tax sugar. Such a ___ already works in several countries. | policy / sugar / reason | It names the whole idea. | পুরো কথাটার নাম: policy।
-* Cars are noisy. However, they are noisy, so people sleep badly. Keep the facts, and use one joining word. | =Cars are noisy, so people sleep badly;Because cars are noisy, people sleep badly;People sleep badly because cars are noisy. | The second sentence repeats the first. | দ্বিতীয় sentence প্রথমটাই আবার বলছে।
+* Cars are noisy. However, they are noisy, so people sleep badly. | =Cars are noisy, so people sleep badly;Because cars are noisy, people sleep badly;People sleep badly because cars are noisy. | The second sentence repeats the first. | দ্বিতীয় sentence প্রথমটাই আবার বলছে।
 Which word can replace "the use of bicycles" in the next sentence? "The city supports the use of bicycles. ___ has doubled since 2015." | It / They / There | The use is one thing. | The use একটা জিনিস, তাই it।
 Which pair shows a turn in the logic? | The flat is cheap. However, it is far from work. / The flat is cheap. However, it is not expensive. / The flat is cheap. However, I like cheap flats. | Far from work goes against cheap. | সস্তা, কিন্তু দূরে: উল্টো কথা।`,
     use: t("Take an old essay and cross out every connector. Put back only those the reader really misses.", "পুরনো essay-র সব connector কেটে দিন। যেগুলো ছাড়া বোঝা যায় না, শুধু সেগুলো ফেরত আনুন।"),

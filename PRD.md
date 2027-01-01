@@ -4,9 +4,9 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.1 |
+| Version | 2.2 |
 | তারিখ | 1 January 2027 |
-| অবস্থা | Phase 1 ও 2-এর code তৈরি (login, plan, test engine, placement, Error Log, Progress, band tool)। Phase 3-5 পরিকল্পনায় |
+| অবস্থা | Phase 1, 2 ও 3-এর code তৈরি (login, plan, test engine, placement, Error Log, lesson, grammar, vocabulary, ছোট practice)। Phase 4 ও 5 পরিকল্পনায় |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
 | মাসিক খরচ | $0, যতক্ষণ free limit-এর ভেতরে এবং ব্যক্তিগত ব্যবহারে থাকে |
@@ -84,12 +84,12 @@
 | **5. পরীক্ষার প্রস্তুতি** | সপ্তাহ 12, Day 85-90 | লক্ষ্য 8+ | 6 | নির্ভুলতা, সময় মাপা, শেষ দুর্বলতা | L ও R 35+ (Band 8-এর গড় মান [17]) |
 
 - শর্ত পূরণ না হলে app পরের module আটকাবে না, তবে পরিষ্কার বলবে: **"এই module আবার করলে বেশি লাভ হবে"** এবং দুর্বল lesson-গুলো সাজিয়ে দেবে।
-- Placement test-এ যা জানা আছে, সেই lesson quiz দিয়ে পার হওয়া যাবে।
+- যে lesson জানা, সেখানে নিয়ম বাদ দিয়ে সরাসরি **Practise**-এ যাওয়া যায়। ৮০% পেলেই lesson শেষ।
 - ৯০ দিনে সব module শেষ হওয়া মানেই Band 8 নয়। Module 2-তে বেশি সময় লাগলে সেটাই ঠিক পথ।
 
 ### 4.1 Module 0-এর ১০টা lesson
 
-প্রতিটা ১০-১৫ মিনিট, পুরোটা বাংলায়, মোট প্রায় ২ ঘণ্টা, তারপর placement test।
+প্রতিটা ১০-১৫ মিনিট, English ও বাংলায়, মোট প্রায় ২ ঘণ্টা। শেষে ১০ প্রশ্নের একটা quiz (৮টা ঠিক হলে পাস), তারপর placement test।
 
 | # | Lesson | মূল কথা |
 |---|---|---|
@@ -109,9 +109,13 @@
 1. **কেন শিখছি:** এক লাইনে, IELTS-এ কোথায় লাগে।
 2. **দেখি:** বাংলায় নিয়ম, দুটো উদাহরণ।
 3. **একসাথে করি:** ধাপে ধাপে সমাধান, প্রতিটা ধাপের কারণ সহ।
-4. **নিজে করি:** ১০-১৫টা প্রশ্ন, সহজ থেকে কঠিন।
-5. **ভুল দেখি:** প্রতিটা ভুলের বাংলা ব্যাখ্যা, Error Log-এ জমা।
-6. **IELTS-এ লাগাই:** একটা আসল ধরনের প্রশ্নে ব্যবহার।
+4. **নিজে করি:** grammar-এ ১০টা প্রশ্ন, সহজ থেকে কঠিন: বাছাই, শূন্যস্থান, আর ভুল sentence ঠিক করা। প্রতিটার পর সাথে সাথে ব্যাখ্যা।
+5. **ভুল দেখি:** প্রতিটা ভুলের বাংলা ব্যাখ্যা, Error Log-এ জমা, ভুলগুলো তখনই আবার করা যায়। লেখা উত্তর অন্যভাবেও ঠিক হলে "আমার উত্তরও ঠিক" বোতাম।
+6. **IELTS-এ লাগাই:** পরীক্ষার কোথায় কীভাবে কাজে লাগবে।
+
+Skill lesson-এ এর সাথে থাকে ছোট লেখা বা recording, আর Writing ও Speaking-এ নিজের কাজ: শব্দ গোনা, timer, মিলিয়ে দেখার তালিকা আর নমুনা উত্তর। AI score Phase 4-এ আসার আগে Writing ও Speaking নিজে মিলিয়ে নিতে হয়। বলা কথার recording শুধু নিজের device-এ থাকে।
+
+**এখন আছে:** Module 0, ৭২টা grammar lesson, আর প্রথম সপ্তাহের ১৪টা skill lesson (Day 1-7)। সপ্তাহ ২ থেকে Listening ও Reading-এর কাজ যায় প্রশ্নের ধরনের কৌশল ও drill-এ; Writing ও Speaking-এর lesson এখনও লেখা হয়নি।
 
 কোনো পরিভাষা প্রথমবার এলে তার পাশে বাংলা অর্থ থাকবে। "Skimming", "paraphrase", "collocation"-এর মতো শব্দ আগে থেকে জানা বলে ধরা হবে না।
 
@@ -274,7 +278,7 @@ Day 1-এর আগে Module 0 আর placement test (অংশ 4)। তার
 
 - দিনটা "complete" হবে Grammar, প্রধান skill আর নতুন শব্দ শেষ হলে।
 - এক দিন বাদ গেলে plan ভাঙবে না। দুটো option আসবে: **পুরো plan এক দিন পেছাও**, অথবা **আজ ছোট করে দুটো করো**।
-- নতুন শব্দ দিনে 20টা, ৭২ দিনে 1,440। Setting থেকে 15 বা 25 করা যাবে।
+- নতুন শব্দ দিনে 20টা, ৭২ দিনে 1,440। ৫টা করে শেখা হয়, তাই যেকোনো ৫টার পর থেমে পরে বাকিটা করা যায়।
 
 ### 6.2 দিনভিত্তিক schedule
 
@@ -437,9 +441,9 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 
 ### 6.3 Grammar-এর নিয়ম
 - মোট ৭২টা lesson, A1 থেকে C1/C2।
-- প্রতিটা lesson-এ থাকবে: বাংলায় নিয়ম, English উদাহরণ ও অনুবাদ, বাংলাভাষীদের সাধারণ ভুল, ১৫টা exercise, আর IELTS-এ এর ব্যবহার।
-- Article, preposition, agreement ও plural প্রতি সপ্তাহের review-তে ফিরে আসবে।
-- Quiz-এ 80% না পেলে topic-টা "weak" হিসেবে review-তে যাবে।
+- প্রতিটা lesson-এ আছে: বাংলা ও English-এ নিয়ম, উদাহরণ ও অনুবাদ, বাংলাভাষীদের সাধারণ ভুল, ধাপে ধাপে একটা সমাধান, ১০টা exercise, আর IELTS-এ এর ব্যবহার। মোট ৭২০টা exercise।
+- Article, preposition, agreement ও plural বারবার ফিরে আসে: আলাদা lesson-এ, সপ্তাহ ১২-র editing lesson-এ, আর ভুল হলে Error Log দিয়ে।
+- শেষবার 80% না পেলে lesson-টা "আবার করুন" চিহ্নসহ **Review** পাতায় থাকে।
 
 ---
 
@@ -472,11 +476,13 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 - Browser-এর speech recognition শুধু live caption-এর জন্য, কারণ support আংশিক [10]। Score আসবে server-এ পাঠানো recording থেকে।
 
 ### 7.5 Vocabulary (English-বাংলা)
-- প্রতিটা শব্দে: অর্থ (বাংলা ও English), part of speech, IPA, audio, উদাহরণ ও তার অনুবাদ, collocation, synonym, topic, level।
-- Base list: NGSL (2,809 শব্দ) ও NAWL (960 শব্দ); site বলছে এগুলো Creative Commons এবং বাণিজ্যিক ব্যবহারও চলে [11]। সঠিক licence version launch-এর আগে দেখে credit page-এ লিখতে হবে।
+- প্রতিটা শব্দে: অর্থ (বাংলা ও English), part of speech, British IPA, audio, উদাহরণ ও তার অনুবাদ, আর একসাথে বসা শব্দ।
+- ১,৪৪০টা শব্দ নিজেরা বাছা, প্রতি সপ্তাহের topic ধরে, A1 থেকে C1। কোনো list কপি করা হয়নি, অর্থ আর উদাহরণও নতুন লেখা। পরে তালিকা বাড়াতে NGSL (2,809) ও NAWL (960) দেখা যেতে পারে; site বলছে এগুলো Creative Commons [11]।
+- IPA বানানো eSpeak NG দিয়ে, তারপর আরেকটা খোলা উচ্চারণ-তালিকার (misaki) সাথে মিলিয়ে ভুলগুলো ঠিক করা। Audio একই উচ্চারণ থেকে Kokoro-তে।
 - Oxford 3000/5000 ব্যবহার হবে না, কারণ পুনঃব্যবহারের অনুমতি নিশ্চিত নয়।
 - Review: 1, 3, 7, 14, 30, 60 দিন পর। ভুল হলে আবার দিন 1। সহজ নিয়মই যথেষ্ট, কারণ এক meta-analysis-এ সমান আর বাড়তে থাকা বিরতির ফল একই এসেছে [12]।
-- তিন ধরনের quiz: অর্থ মনে করা, শূন্যস্থান, নিজের sentence লেখা।
+- তিন ধরনের quiz: অর্থ বাছা, শূন্যস্থানে শব্দ লেখা (প্রথম অক্ষর দেওয়া থাকে), নিজের sentence লেখা।
+- আগে থেকে জানা শব্দে চিহ্ন দিলে সেটা এক মাস পর একবারই আসে। ৬০ দিনের ধাপ পার হলে শব্দটা "জানা"।
 - খোঁজা, filter, নিজের শব্দ যোগ, CSV import/export।
 
 ---
@@ -676,27 +682,27 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 4 | Target Planner | কোন skill-এ কত পেলে 8.0 হয় | 2, তৈরি |
 | 5 | Band Calculator | Raw score থেকে band | 2, তৈরি |
 | 6 | Question Type Drills | ১৬ ধরনের কৌশল, প্রতিটার drill। এখন ১৮টা drill, পরে আরও | 2, তৈরি |
-| 7 | Dictation Lab | শুনে লেখা, শব্দে শব্দে মেলানো | 3 |
-| 8 | Spelling and Numbers | নাম, নম্বর, তারিখ, বানান | 3 |
+| 7 | Dictation Lab | শুনে লেখা, শব্দে শব্দে মেলানো। ৮টা set, A1 থেকে C1 | 3, তৈরি |
+| 8 | Spelling and Numbers | নাম, নম্বর, তারিখ, বানান। ৬টা set, Dictation পাতায় | 3, তৈরি |
 | 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা | 4 |
 | 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress | 4 |
 | 11 | Speaking Examiner | AI examiner-এর সাথে পূর্ণ interview | 4 |
 | 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ | 4 |
-| 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল | 3 |
+| 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল। ৬টা লেখা, A2 থেকে C1 | 3, তৈরি |
 | 14 | Paraphrase Trainer | একই কথা অন্যভাবে | 4 |
-| 15 | Collocation Bank | একসাথে বসা শব্দ, topic ধরে | 3 |
+| 15 | Collocation Bank | একসাথে বসা শব্দ, ১২টা topic-এ ১৪৪টা | 3, তৈরি |
 | 16 | Chart Lab | T1-এর chart, map, process দেখে overview লেখা | 4 |
 | 17 | Letter Lab | GT চিঠির tone ও format | 5 |
 | 18 | Idea Bank | T2 topic-এ যুক্তি, উদাহরণ, বাংলা ব্যাখ্যা | 4 |
 | 19 | Model Answers | একই প্রশ্নে 6, 7, 8 মানের উত্তর পাশাপাশি | 4 |
 | 20 | Rewrite Studio | নিজের essay-র version তুলনা | 4 |
-| 21 | Bangla Speaker Mistakes | বাংলাভাষীদের সাধারণ ভুল ও সমাধান | 3 |
+| 21 | Bangla Speaker Mistakes | সব grammar lesson থেকে বাংলাভাষীদের সাধারণ ভুল, সাথে ১০টা করে ঠিক করার practice | 3, তৈরি |
 | 22 | Typing Trainer | Computer test-এর জন্য typing গতি | 5 |
 | 23 | Book Score Log | নিজের Cambridge বইয়ের test-এর score | 2, তৈরি |
 | 24 | Exam Day Guide | Bangladesh-এ booking, কাগজপত্র, দিনের checklist | 5 |
 | 25 | Free Resources | অফিসিয়াল practice page-এর link | 5 |
 | 26 | Bangla to English Writer | আগে বাংলায় ভাবনা লেখা, তারপর ধাপে ধাপে English sentence | 4 |
-| 27 | Mock Vocabulary | যে mock দিলেন, তার না-জানা শব্দের নিজস্ব deck | 3 |
+| 27 | Mock Vocabulary | Result-এর passage বা transcript থেকে বাছা শব্দ নিজের তালিকায়, কোন test থেকে এসেছে তা সহ | 3, তৈরি |
 | 28 | Daily Challenge | দিনে একটা ৫ মিনিটের প্রশ্ন, ধারাবাহিকতা রাখতে | 5 |
 | 29 | Readiness Meter | পরীক্ষা দেওয়ার মতো তৈরি কিনা, শেষ ৩ test থেকে | 2, তৈরি |
 | 30 | AI Tutor | যেকোনো প্রশ্নের পাশে "এটা বোঝাও" বোতাম | 4 |
@@ -711,7 +717,7 @@ Section 10-এর শব্দগুলো সাধারণ ধারণা �
 - প্রতিটা লেখার দুটো field: `en` ও `bn`। কোনোটা খালি থাকলে content publish হবে না।
 - ওপরে switch: **English**, **বাংলা**, **দুটোই**। পছন্দ মনে রাখবে।
 - Passage ও transcript-এ paragraph ধরে "অনুবাদ দেখাও"।
-- যেকোনো English শব্দে click করলে বাংলা অর্থ আর "শব্দ তালিকায় যোগ করো"।
+- Lesson, result আর Speed Reading-এর লেখায় শব্দে double-click করলে (phone-এ চেপে ধরলে) বাংলা অর্থ আর "শব্দটা শিখব"। তালিকায় না থাকলে নিজে অর্থ লিখে রাখা যায়।
 - Test চলাকালে অনুবাদ বন্ধ।
 - বাংলা অনুবাদ AI খসড়া করলে `needs_review` চিহ্ন থাকবে, মানুষ দেখে approve করবে।
 
@@ -749,20 +755,21 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 
 ### Layout
 - Home মানে **Today**। প্রথমেই আজকের কাজ, পরিসংখ্যান নয়।
-- বাম পাশে menu: Today, Plan, Tests, Mistakes, Question types, Progress, Bands and target, Book scores, Settings। Phase 3-এ Vocabulary ও Grammar যোগ হবে। Phone-এ নিচে পাঁচটা tab: Today, Plan, Tests, Mistakes, More।
+- বাম পাশে menu: Today, Lessons, Words, Tests, Plan, Mistakes, Practice, Progress, Bands and target, Book scores, Settings। Phone-এ নিচে পাঁচটা tab: Today, Lessons, Words, Tests, More।
+- Today-র প্রতিটা কাজে সরাসরি link: lesson, শব্দ, review বা drill। একটা শেষ হলে বোতাম পরেরটায় নিয়ে যায়।
 - সব কিছু বাম দিকে align। একই মাপের card-এর সারি নয়; কাজগুলো একটা তালিকা, যার উচ্চতা সময়ের অনুপাতে।
 
 ```
 +-----------+-----------------------------------+------------------+
-| Today     | Day 23, week 4                    | Overall          |
-| Plan      | Transport and cities              | Band Rail        |
-| Practice  |                                   |                  |
-| Mock      | Review    20 min   done           | Listening rail   |
-| Vocabulary| Grammar   30 min   [Start]        | Reading rail     |
-| Grammar   | Reading   60 min                  | Writing rail     |
-| Progress  | Speaking  40 min                  | Speaking rail    |
-| More      | New words 20 min                  |                  |
-|           | Error log 10 min                  | Mock 1 in 5 days |
+| Today     | Friday 22 January                 | Listening        |
+| Lessons   | Day 22                            | Band Rail        |
+| Words  40 | Transport and cities              | Reading          |
+| Tests     |                                   | Band Rail        |
+| Plan      | 20 Review    Open your review     |                  |
+| Mistakes 3| 30 Grammar   Open the lesson  [v] | Days finished 21 |
+| Practice  | 60 Listening How it works     [ ] | Words to review  |
+| Progress  | 40 Reading   Open the drills  [ ] | Mistakes to redo |
+| ...       | 20 New words Learn the words  [ ] | Mock 1 in 6 days |
 +-----------+-----------------------------------+------------------+
 ```
 
@@ -825,20 +832,22 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 |---|---|
 | `users` | id, email, settings |
 | `modules` | no, title_en, title_bn, exit_en, exit_bn |
-| `lessons` | id, day_no, kind, week, module_no, level, title_en, title_bn, tasks। Lesson-এর লেখা Phase 3-এ যোগ হবে |
+| `lessons` | id, day_no, kind, week, module_no, level, title_en, title_bn, tasks (plan-এর ৯০ দিন) |
+| `study_lessons` | id (`g-01`, `d01-main`, `m0-01`), kind (`intro`, `grammar`, `skill`), position, day_no, slot, title_en, title_bn, minutes, body (নিয়ম, উদাহরণ, প্রশ্ন, উত্তর, নমুনা) |
+| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`), key, score, total, speed, done_on |
 | `plan_days` | id, user_id, lesson_id, day_no, date, tasks_done, completed_at |
-| `tests` | id, kind (`full`, `placement`, `drill`), position, title_en, title_bn |
+| `tests` | id, kind (`full`, `weekly`, `placement`, `drill`), position, title_en, title_bn |
 | `test_sections` | id, test_id, position, skill, part_no, title, passage (দুই ভাষা), audio, audio_seconds, speakers, script, starts |
 | `question_groups` | id, section_id, position, type, instruction, word_limit, title, layout, options |
 | `questions` | id, group_id, number, prompt, options, accepted, extra_accepted, evidence, explain (দুই ভাষা) |
 | `attempts` | id, user_id, test_id, paper, mode, parts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band |
 | `answers` | id, attempt_id, question_id, value, correct, reason (`blank`, `spelling`, `plural`, `too_long`, `wrong`) |
-| `submissions` | id, attempt_id, skill, task_no, text, audio_url, transcript, word_count |
+| `submissions` | id, user_id, lesson_id, text, word_count। Phase 4-এ যোগ হবে: attempt_id, audio_url, transcript |
 | `ai_scores` | id, submission_id, model, criteria, band_low, band_high, feedback_en, feedback_bn |
 | `band_tables` | id, paper, raw_min, raw_max, band |
-| `words` | id, en, bn, pos, ipa, example_en, example_bn, collocations, topic, level, source |
-| `word_reviews` | id, user_id, word_id, step, due_on, last_result |
-| `mistakes` | id, user_id, question_id, skill, last_value, reason, note, right_answer, step, due_on, times_wrong, fixed_at |
+| `words` | id, user_id (নিজের শব্দ হলে), en, pos, bn, meaning, example, example_bn, goes_with, ipa, day_no, audio, clip, source |
+| `word_reviews` | id, user_id, word_id, step, due_on, right, wrong, sentence |
+| `mistakes` | id, user_id, question_id, exercise_key (lesson-এর প্রশ্ন হলে), skill, last_value, reason, note, right_answer, step, due_on, times_wrong, fixed_at |
 | `book_scores` | id, user_id, book, test_no, skill, raw, band, taken_on |
 | `chat_messages` | id, user_id, role, content, actions |
 | `change_log` | id, actor, action, entity, before, after, undone_at |
@@ -867,6 +876,16 @@ Test লেখা হয় `content/` folder-এ TypeScript file হিসে�
 
 `npm run content:check` যা যা দেখে: প্রতি paper-এ ৪০ প্রশ্ন, নম্বরের ধারাবাহিকতা, Reading-এর শব্দসংখ্যা, প্রমাণ বাক্য লেখায় ঠিক একবার আছে কিনা, `accepted` খালি কিনা ও word limit মানে কিনা, দেওয়া উত্তর আমাদের নিজের marking-এ পাস করে কিনা, `en` ও `bn` দুটোই আছে কিনা, recording আছে কিনা ও script বদলানোর পর নতুন করে বানানো হয়েছে কিনা। অংশ 5.7-এর নকশার বাইরে গেলে সতর্ক করে।
 
+Lesson আর শব্দও `content/`-এ লেখা, ছোট একটা নিয়মে, যাতে এক লাইনে একটা প্রশ্ন বা শব্দ হয়:
+
+```
+She ___ tea every day. | drinks / drink / drinking | "She" takes -s. | She-র সাথে -s।
+* He don't like tea. | =He doesn't like tea | He takes does. | He-র সাথে does।
+family|n|পরিবার|parents, children and relatives|My family lives in a small town.|আমার পরিবার ছোট একটা শহরে থাকে।|a big family
+```
+
+`/` দিয়ে option (প্রথমটা ঠিক), `=` দিয়ে লেখা উত্তর, `*` মানে ভুল sentence ঠিক করা। `content:check` দেখে: প্রতিটা lesson-এ ১০টা প্রশ্ন, দুই ভাষা, একটাই ঠিক option, ভুল sentence সত্যিই ভুল ধরা পড়ে কিনা, প্রতি দিনে ২০টা শব্দ, কোনো শব্দ দুবার নেই, উদাহরণে শব্দটা আছে, IPA আর recording আছে।
+
 **Audio:** script থেকে `npm run audio:make` Kokoro দিয়ে MP3 বানায় (mono, 48 kbps) আর প্রতিটা লাইন কখন শুরু তা `content/audio/timings.json`-এ রাখে। তাই ভুল উত্তরের ঠিক জায়গা থেকে audio বাজানো যায়।
 
 ### 14.6 Security
@@ -894,7 +913,8 @@ Test লেখা হয় `content/` folder-এ TypeScript file হিসে�
 | Module 0 lesson | 10 | 10 |
 | প্রশ্নের ধরনের কৌশল lesson | 16 | 16 |
 | Grammar lesson | 72 | 72 |
-| শব্দ | 1,440 | 3,769 (NGSL + NAWL) |
+| Skill lesson | 14 (সপ্তাহ ১) | 144 |
+| শব্দ | 1,440 | 3,769 |
 | Placement test | 1 | 2 |
 | Full Mock, Academic | 4 | 12 |
 | GT Reading ও Writing set | 0 | 4 |
@@ -904,12 +924,14 @@ Test লেখা হয় `content/` folder-এ TypeScript file হিসে�
 | Writing prompt | 48 | 120 |
 | Cue card (P3 সহ) | 36 | 100 |
 
-**এখন আছে (Phase 2):** ১টা Placement Test, ১টা Full Test (Listening ও Reading, Academic), ১৮টা drill। মোট ২০টা test, ১৯৮টা প্রশ্ন। বাকি ৩টা Full Mock আর ৯টা Weekly Test এখনও লেখা হয়নি।
+**এখন আছে (Phase 3 পর্যন্ত):** Module 0 (১০টা lesson আর একটা quiz), ৭২টা grammar lesson, ১৪টা skill lesson, ১,৪৪০টা শব্দ, Dictation ও Numbers-এর ১৪টা set, ৬টা Speed Reading, ১৪৪টা collocation, ১টা Placement Test, ১টা Weekly Test, ১টা Full Test (Listening ও Reading, Academic), ১৮টা drill। বাকি ৩টা Full Mock, ৮টা Weekly Test আর সপ্তাহ ২ থেকে skill lesson এখনও লেখা হয়নি।
+
+Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার চেয়ে সহজ আর ছোট (Listening ২০, Reading ১৩ প্রশ্ন), কারণ সেটা প্রথম সপ্তাহের পড়া দেখে।
 
 **তৈরির নিয়ম**
 1. AI দিয়ে নতুন খসড়া, অথবা public domain উৎস থেকে। VOA Learning English-এর text ও MP3 public domain, credit দিতে হয়; AP, Reuters ও AFP-র অংশ বাদ [30]।
 2. `content:check` চালানো।
-3. মানুষ প্রতিটা উত্তর নিজে সমাধান করে মেলাবে। **Phase 2-এর content-এ এই ধাপ এখনও বাকি,** তাই Tests page-এ সেটা লেখা আছে।
+3. মানুষ প্রতিটা উত্তর নিজে সমাধান করে মেলাবে। **এখন পর্যন্ত কোনো content-এ এই ধাপ হয়নি** (test, lesson, শব্দ), তাই Tests ও Lessons page-এ সেটা লেখা আছে।
 4. বাংলা অনুবাদ review।
 5. Publish।
 
@@ -923,8 +945,8 @@ Test লেখা হয় `content/` folder-এ TypeScript file হিসে�
 |---|---|---|
 | 1. ভিত্তি (তৈরি) | Project, login, database, design system, Today page, Vercel deploy | Live link-এ login হয়, ভুল password আটকায় |
 | 2. Test engine (তৈরি) | সব প্রশ্নের ধরন, mock-এর পর্দা, Listening/Reading score, Placement, Error Log | একটা পূর্ণ Listening ও Reading test দিয়ে সাথে সাথে সঠিক band পাওয়া যায় |
-| 3. শেখার অংশ | Module 0, ৯০ দিনের plan, 72 grammar lesson, vocabulary review | Module 0 থেকে Day 7 একটানা করা যায় |
-| 4. AI | Writing ও Speaking score, calibration, chat box | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
+| 3. শেখার অংশ (তৈরি) | Module 0, 72 grammar lesson, ১,৪৪০ শব্দ ও review, সপ্তাহ ১-এর skill lesson, Weekly Test 1, ছোট practice | Module 0 থেকে Day 7 একটানা করা যায় |
+| 4. AI | Writing ও Speaking score, calibration, chat box, সপ্তাহ ২ থেকে Writing ও Speaking lesson, আরও Weekly Test ও Full Mock | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
 | 5. পূর্ণতা | বাকি section, GT mode, home screen install, backup | সব ৩০টা section চালু, backup থেকে data ফেরে |
 
 প্রতিটা phase-এ deploy হবে, তাই শুরু থেকেই ব্যবহার করা যাবে।

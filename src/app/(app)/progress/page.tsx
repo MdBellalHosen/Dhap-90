@@ -4,8 +4,11 @@ import Link from "next/link";
 import { BandRail } from "@/components/band-rail";
 import { Bi } from "@/components/bi";
 import { ShareBar } from "@/components/share-bar";
+import { isPassed } from "@/features/lessons/marking";
+import { getLessons } from "@/features/lessons/queries";
 import { getPlan } from "@/features/plan/queries";
 import { studyTotals } from "@/features/plan/totals";
+import { getResults } from "@/features/results/queries";
 import { HistoryChart } from "@/features/scores/history-chart";
 import { getScores, latestBand } from "@/features/scores/queries";
 import { ReadinessMeter } from "@/features/scores/readiness";
@@ -13,6 +16,7 @@ import { overallBand } from "@/features/tests/bands";
 import { SKILL_NAMES, TYPE_NAMES } from "@/features/tests/labels";
 import { getAccuracy } from "@/features/tests/queries";
 import type { ExamSkill } from "@/features/tests/types";
+import { getWordDays } from "@/features/words/queries";
 import { requireUser } from "@/lib/auth/session";
 import { appToday, formatDate } from "@/lib/dates";
 import { band, num, pick, singleLang } from "@/lib/i18n";
@@ -24,12 +28,24 @@ const SKILLS = Object.keys(SKILL_NAMES) as ExamSkill[];
 
 export default async function ProgressPage() {
   const user = await requireUser();
-  const [lang, scores, accuracy, plan] = await Promise.all([
+  const [lang, scores, accuracy, plan, lessons, results, wordDays] = await Promise.all([
     getLang(),
     getScores(user.id),
     getAccuracy(user.id),
     getPlan(user.id),
+    getLessons(),
+    getResults(user.id, "lesson"),
+    getWordDays(user.id),
   ]);
+  const grammar = lessons.filter((lesson) => lesson.kind === "grammar");
+  const passed = grammar.filter((lesson) => {
+    const result = results.get(lesson.id);
+    return result !== undefined && isPassed(result.last, result.total);
+  }).length;
+  const words = {
+    learnt: wordDays.reduce((sum, day) => sum + day.learnt, 0),
+    total: wordDays.reduce((sum, day) => sum + day.total, 0),
+  };
   const { targetBand, dayLength } = user.settings;
   const now = SKILLS.map((skill) => latestBand(scores, skill));
   const overall = now.every((value) => value !== null)
@@ -193,6 +209,20 @@ export default async function ProgressPage() {
                 value: pick(lang, {
                   en: totals.streak === 1 ? "1 day" : `${totals.streak} days`,
                   bn: `${num("bn", totals.streak)} দিন`,
+                }),
+              },
+              {
+                name: { en: "Grammar lessons at 80% or more", bn: "৮০% বা বেশি পাওয়া grammar lesson" },
+                value: pick(lang, {
+                  en: `${passed} of ${grammar.length}`,
+                  bn: `${num("bn", grammar.length)}টার ${num("bn", passed)}টা`,
+                }),
+              },
+              {
+                name: { en: "Words learnt", bn: "শেখা শব্দ" },
+                value: pick(lang, {
+                  en: `${num("en", words.learnt)} of ${num("en", words.total)}`,
+                  bn: `${num("bn", words.total)}টার ${num("bn", words.learnt)}টা`,
                 }),
               },
               {
