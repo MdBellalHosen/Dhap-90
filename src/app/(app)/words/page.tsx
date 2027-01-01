@@ -128,7 +128,7 @@ export default async function WordsPage({ searchParams }: Props) {
         <p className="my-3 text-soft" role="status">
           {found.total === 0
             ? pick(lang, { en: "No words found.", bn: "কোনো শব্দ পাওয়া যায়নি।" })
-            : pick(lang, { en: `${num("en", found.total)} words`, bn: `${num("bn", found.total)}টা শব্দ` })}
+            : pick(lang, { en: found.total === 1 ? "1 word" : `${num("en", found.total)} words`, bn: `${num("bn", found.total)}টা শব্দ` })}
         </p>
         {found.rows.length > 0 && (
           <WordRows lang={lang} words={found.rows}>
