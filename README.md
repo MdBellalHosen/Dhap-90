@@ -133,6 +133,7 @@ Browser-এ http://localhost:3000 খুলুন।
 3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
 4. **Environment Variables**-এ ওপরের পাঁচটা মান বসান।
 5. Deploy করুন, তারপর live link-এ login করুন।
+6. Vercel-এর **Settings → Functions**-এ function-এর region আর Neon project-এর region কাছাকাছি রাখুন (বাংলাদেশ থেকে দুটোই Singapore ভালো)। দূরে থাকলে page আর score আসতে দেরি হয়।
 
 কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
 

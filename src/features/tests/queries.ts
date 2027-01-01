@@ -93,19 +93,18 @@ export async function getPaper(db: Conn, testId: string, paper: Paper, parts: nu
   if (sections.length === 0) return [];
 
   const ids = sections.map((section) => section.id);
-  const [groups, questionRows] = await Promise.all([
-    db
-      .select()
-      .from(questionGroups)
-      .where(inArray(questionGroups.sectionId, ids))
-      .orderBy(asc(questionGroups.position)),
-    db
-      .select({ question: questions })
-      .from(questions)
-      .innerJoin(questionGroups, eq(questionGroups.id, questions.groupId))
-      .where(inArray(questionGroups.sectionId, ids))
-      .orderBy(asc(questions.number)),
-  ]);
+  // One after the other: inside a transaction there is only one connection.
+  const groups = await db
+    .select()
+    .from(questionGroups)
+    .where(inArray(questionGroups.sectionId, ids))
+    .orderBy(asc(questionGroups.position));
+  const questionRows = await db
+    .select({ question: questions })
+    .from(questions)
+    .innerJoin(questionGroups, eq(questionGroups.id, questions.groupId))
+    .where(inArray(questionGroups.sectionId, ids))
+    .orderBy(asc(questions.number));
 
   return sections.map((section) => ({
     ...section,
