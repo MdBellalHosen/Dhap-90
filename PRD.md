@@ -4,9 +4,9 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.3 |
+| Version | 2.4 |
 | তারিখ | 2 January 2027 |
-| অবস্থা | Phase 1 থেকে 4-এর code তৈরি (login, plan, test engine, lesson, grammar, vocabulary, Writing ও Speaking-এর AI score, chat box, ছোট practice)। AI-এর অংশ এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা, আসল key দিয়ে নয়। Phase 5 পরিকল্পনায় |
+| অবস্থা | ৫টা phase-এরই code তৈরি। দুটো কাজ বাকি: AI-এর অংশ আসল key দিয়ে দেখা (এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15) |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
 | মাসিক খরচ | $0, যতক্ষণ free limit-এর ভেতরে এবং ব্যক্তিগত ব্যবহারে থাকে |
@@ -66,7 +66,10 @@
 | Advanced | 6.0-7.0 | Grammar-এ শুধু দুর্বল অংশ, বেশি timed practice ও rewriting |
 | Target 8+ | 7.5+ | পূর্ণ test, error-free writing, কঠিন passage ও Part 3 speaking |
 
-**Mode:** Academic মূল। General Training আলাদা switch। Listening ও Speaking দুটোতে একই, Reading ও Writing আলাদা [4]।
+**Mode:** Academic মূল। General Training-এ যাওয়া যায় Settings থেকে বা chat-এ বলে, যেকোনো সময়। Listening ও Speaking দুটোতে একই, Reading ও Writing আলাদা [4]। General Training-এ যা বদলায়:
+- চারটা Full Test-এর Reading আর Writing Task 1 (চিঠি)। Weekly, Express ও Mini Test-এর Reading একই থাকে, Writing Task 1 হলে চিঠি আসে।
+- Plan-এর T1-এর দিনগুলোতে chart-এর lesson-এর জায়গায় চিঠির ৯টা lesson।
+- Reading-এর band আলাদা table থেকে (অংশ 9.1)। আগের test যে version-এ দেওয়া, তার ফল সেই version-এই থাকে।
 
 ---
 
@@ -113,9 +116,9 @@
 5. **ভুল দেখি:** প্রতিটা ভুলের বাংলা ব্যাখ্যা, Error Log-এ জমা, ভুলগুলো তখনই আবার করা যায়। লেখা উত্তর অন্যভাবেও ঠিক হলে "আমার উত্তরও ঠিক" বোতাম।
 6. **IELTS-এ লাগাই:** পরীক্ষার কোথায় কীভাবে কাজে লাগবে।
 
-Skill lesson-এ এর সাথে থাকে ছোট লেখা বা recording, আর Writing ও Speaking-এ নিজের কাজ: শব্দ গোনা, timer, মিলিয়ে দেখার তালিকা আর নমুনা উত্তর। AI score Phase 4-এ আসার আগে Writing ও Speaking নিজে মিলিয়ে নিতে হয়। বলা কথার recording শুধু নিজের device-এ থাকে।
+Skill lesson-এ এর সাথে থাকে ছোট লেখা বা recording, আর Writing ও Speaking-এ নিজের কাজ: শব্দ গোনা, timer, মিলিয়ে দেখার তালিকা আর নমুনা উত্তর। চাইলে AI-এর feedback। AI key না থাকলে নিজে মিলিয়ে নিতে হয়।
 
-**এখন আছে:** Module 0, ৭২টা grammar lesson, আর প্রথম সপ্তাহের ১৪টা skill lesson (Day 1-7)। সপ্তাহ ২ থেকে Listening ও Reading-এর কাজ যায় প্রশ্নের ধরনের কৌশল ও drill-এ; Writing ও Speaking-এর lesson এখনও লেখা হয়নি।
+**এখন আছে:** Module 0, ৭২টা grammar lesson, আর ৭৭টা skill lesson: সপ্তাহ ১-এর চার skill, সপ্তাহ ২ থেকে ১০-এর প্রতিটা Writing ও Speaking, আর General Training-এর চিঠির ৯টা। সপ্তাহ ২ থেকে Listening ও Reading-এর কাজ যায় প্রশ্নের ধরনের কৌশল ও drill-এ।
 
 কোনো পরিভাষা প্রথমবার এলে তার পাশে বাংলা অর্থ থাকবে। "Skimming", "paraphrase", "collocation"-এর মতো শব্দ আগে থেকে জানা বলে ধরা হবে না।
 
@@ -458,13 +461,13 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 
 ### 7.2 Reading
 - Academic: ৩ passage, মোট 2,150-2,750 শব্দ, ৪০ প্রশ্ন, ৬০ মিনিট [7]।
-- General Training: Section 1 দৈনন্দিন ছোট text, Section 2 কর্মক্ষেত্র, Section 3 একটা লম্বা text।
+- General Training: Section 1 দৈনন্দিন ছোট text, Section 2 কর্মক্ষেত্র, Section 3 একটা লম্বা text। চারটা Full Test-এ 14, 13 ও 13টা প্রশ্ন, মোট 1,700-2,500 শব্দ। Section 3-এ বসে ওই test-এর Academic passage 2।
 - **প্রশ্নের ধরন (১১):** multiple choice; True/False/Not Given; Yes/No/Not Given; matching information; matching headings; matching features; matching sentence endings; sentence completion; summary/note/table/flow-chart completion; diagram label; short answer [7]।
 - প্রতিটা উত্তরের সাথে থাকবে: passage-এর প্রমাণ বাক্য, বাংলা ব্যাখ্যা, আর ভুল option কেন ভুল।
 
 ### 7.3 Writing
 - T1: কমপক্ষে 150 শব্দ, প্রায় ২০ মিনিট। T2: কমপক্ষে 250 শব্দ, প্রায় ৪০ মিনিট। T2-এর ওজন T1-এর দ্বিগুণ [8]।
-- **T1 Academic:** map/plan, line, bar, process, mixed, pie। **T1 GT:** formal, semi-formal, informal চিঠি।
+- **T1 Academic:** map/plan, line, bar, process, mixed, pie। **T1 GT:** formal, semi-formal, informal চিঠি, প্রতিটায় তিনটা কথা লিখতে হয়। ২০টা প্রশ্ন, প্রতিটার নমুনা উত্তর সহ [44]।
 - **T2:** discuss both views, agree/disagree, দুই প্রশ্নের essay, advantages-disadvantages, positive/negative development। কোনটা কত আসে তা অংশ 5.3-এ।
 - Live word count, timer, autosave। Test mode-এ spell-check বন্ধ।
 - Feedback-এর পর **Rewrite** বোতাম, আর দুই version পাশাপাশি।
@@ -493,9 +496,11 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 ### 8.1 দেওয়ার ধরন
 - **Full Mock:** Listening → Reading → Writing → Speaking, প্রায় ২ ঘণ্টা ৪৫ মিনিট।
 - **আলাদা part:** চারটার যেকোনো একটা আলাদা করে দেওয়া যাবে। চারটা শেষ হলে overall band আসবে।
-- **Express (২৫ মিনিট) ও Mini (৫০ মিনিট):** ব্যস্ত দিনের জন্য। British Council-ও এই দুই মাপের mock দেয় [38]। Phase 5-এ।
-- **Full Test 1:** চারটা part-ই আছে। এক বসায় পরপর বা আলাদা আলাদা দিনে দেওয়া যায়। প্রতিটা part-এর শেষ band নিয়ে overall band হয়, কোনটা বাকি সেটাও দেখায়।
-- **Weekly Test (প্রায় ৭৫ মিনিট):** Listening 20 প্রশ্ন, Reading এক passage 13 প্রশ্ন, Writing এক task, Speaking P2। সপ্তাহ 4, 8, 12-এ এর জায়গায় Full Mock। সপ্তাহ ১-এর Writing ও Speaking ছোট, lesson-এর মতো। কোন test-এর কী এখনও বাকি তা অংশ 15-এ।
+- **Express (২৫ মিনিট) ও Mini (৫০ মিনিট):** ব্যস্ত দিনের জন্য, একটা করে। British Council-ও এই দুই মাপের mock দেয় [38]। ৪০টার কম প্রশ্ন বলে এতে band নয়, কতটা ঠিক সেটা দেখায়।
+  - Express: Listening Part 1 আর Reading-এর একটা সহজ passage।
+  - Mini: Listening Part 3, Reading passage 2, Writing Task 1, Speaking Part 2 ও 3।
+- **Full Test 1 থেকে 4:** প্রতিটায় চারটা part-ই আছে। Plan-এ আসে Day 28, 56, 84 আর 90-এ। এক বসায় পরপর বা আলাদা আলাদা দিনে দেওয়া যায়। প্রতিটা part-এর শেষ band নিয়ে overall band হয়, কোনটা বাকি সেটাও দেখায়।
+- **Weekly Test (প্রায় ৭৫ মিনিট):** Listening 20 প্রশ্ন, Reading এক passage 13 প্রশ্ন, Writing এক task, Speaking P2। সপ্তাহ 4, 8, 12-এ এর জায়গায় Full Mock। সপ্তাহ ১-এর Writing ও Speaking ছোট, lesson-এর মতো।
 - **One Skill:** আগের mock-এর একটা skill আবার দেওয়া, কারণ আসল পরীক্ষাতেও computer test-এর ৬০ দিনের মধ্যে একটা skill আবার দেওয়া যায় [13]।
 
 ### 8.2 পরীক্ষার পর্দা
@@ -642,6 +647,7 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 - প্রশ্নের সাথে প্রায় সম্পর্ক না থাকলে Band 2 বা কম।
 - প্রশ্ন থেকে হুবহু কপি করা অংশ (পরপর ৬ শব্দ বা বেশি) শব্দ গোনায় ধরা হয় না।
 - Academic T1-এ পরিষ্কার overview না থাকলে Task Achievement 7 বা বেশি দেওয়া হয় না।
+- General Training-এর চিঠিতে তিনটা কথার একটা বাদ গেলে Task Achievement 4-এর বেশি নয়। একটা কথা নামমাত্র লেখা থাকলে 5-এর বেশি নয়।
 
 ---
 
@@ -658,10 +664,8 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | Plan | `move_day`, `swap_lesson`, `set_daily_time`, `set_exam_date` | সরাসরি, Undo সহ |
 | Lesson | `create_lesson`, `edit_lesson`, `create_exercise` | Preview দেখে Save |
 | Test | `create_test_draft`, `edit_question`, `edit_band_table` | Preview দেখে Save |
-| Setting | `set_target`, `set_theme`, `set_language`, `toggle_section` | সরাসরি, Undo সহ |
+| Setting | `set_target`, `switch_mode` (Academic বা General Training), `set_theme`, `set_language`, `toggle_section` | সরাসরি, Undo সহ |
 | মুছে ফেলা | `archive_item` (নিজের শব্দ, lesson বা test) | নিশ্চিত করতে হয়। আসলে মোছে না, লুকায়, তাই পরেও ফেরানো যায় |
-
-`switch_mode` (Academic থেকে General Training) Phase 5-এ, GT-এর সাথে।
 
 প্রতিটা বদল **AI ও পরিবর্তন** পাতায় তালিকা হয়ে থাকে, সেখান থেকেও Undo করা যায়। যা পরে আরেকবার বদলেছে তা Undo করা যায় না; app সেটা বলে দেয়।
 
@@ -694,27 +698,27 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা। এখন ৬টা talk, বাক্য ধরে বা একটানা | 4, তৈরি |
 | 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress। এখন ৬টা ধ্বনির জোড়া শুনে চেনা, ১৬টা শব্দের stress, নিজের উচ্চারণ record করে তুলনা | 4, তৈরি |
 | 11 | Speaking Examiner | Computer-এর examiner-এর সাথে পূর্ণ interview। প্রশ্নগুলো আগে record করা, উত্তর শুনে নতুন প্রশ্ন বানায় না | 4, তৈরি |
-| 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ। এখন ৩৬টা card, প্রতিটার P3 সহ, আর ১৮টা Part 1 topic | 4, তৈরি |
+| 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ। এখন ৩৬টা card, প্রতিটার P3 সহ, আর ২৬টা Part 1 topic | 4, তৈরি |
 | 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল। ৬টা লেখা, A2 থেকে C1 | 3, তৈরি |
 | 14 | Paraphrase Trainer | একই কথা অন্যভাবে। এখন ৪টা set, ৩০টা প্রশ্ন | 4, তৈরি |
 | 15 | Collocation Bank | একসাথে বসা শব্দ, ১২টা topic-এ ১৪৪টা | 3, তৈরি |
 | 16 | Chart Lab | T1-এর chart, map, process দেখে overview লেখা। এখন ২২টা chart, table, process ও map | 4, তৈরি |
-| 17 | Letter Lab | GT চিঠির tone ও format | 5 |
+| 17 | Letter Lab | GT চিঠির tone ও format। তিন ধরনের চিঠির কাঠামো, কাজ ধরে বাক্য, আর ৩টা practice | 5, তৈরি |
 | 18 | Idea Bank | T2 topic-এ যুক্তি, উদাহরণ, বাংলা ব্যাখ্যা। এখন ১২টা topic | 4, তৈরি |
 | 19 | Model Answers | একই প্রশ্নে 6, 7, 8 মানের উত্তর পাশাপাশি। এখন কিছু প্রশ্নে তিন মানের, বাকিগুলোতে একটা করে | 4, তৈরি |
 | 20 | Rewrite Studio | নিজের essay-র version তুলনা | 4, তৈরি |
 | 21 | Bangla Speaker Mistakes | সব grammar lesson থেকে বাংলাভাষীদের সাধারণ ভুল, সাথে ১০টা করে ঠিক করার practice | 3, তৈরি |
-| 22 | Typing Trainer | Computer test-এর জন্য typing গতি | 5 |
+| 22 | Typing Trainer | Computer test-এর জন্য typing গতি। ৬টা লেখা, মিনিটে কত শব্দ, কত ভাগ ঠিক | 5, তৈরি |
 | 23 | Book Score Log | নিজের Cambridge বইয়ের test-এর score | 2, তৈরি |
-| 24 | Exam Day Guide | Bangladesh-এ booking, কাগজপত্র, দিনের checklist | 5 |
-| 25 | Free Resources | অফিসিয়াল practice page-এর link | 5 |
+| 24 | Exam Day Guide | Bangladesh-এ booking, কাগজপত্র, দিনের checklist, ফল পাওয়ার পর কী করা যায়। টিক মনে থাকে। তথ্য January 2027-এ দেখা [45]-[49] | 5, তৈরি |
+| 25 | Free Resources | অফিসিয়াল practice page-এর link, আর Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা | 5, তৈরি |
 | 26 | Bangla to English Writer | আগে বাংলায় ভাবনা লেখা, তারপর ধাপে ধাপে English sentence। এখন ৩টা set, ২৪টা sentence, আর নিজের ভাবনা থেকে | 4, তৈরি |
 | 27 | Mock Vocabulary | Result-এর passage বা transcript থেকে বাছা শব্দ নিজের তালিকায়, কোন test থেকে এসেছে তা সহ | 3, তৈরি |
-| 28 | Daily Challenge | দিনে একটা ৫ মিনিটের প্রশ্ন, ধারাবাহিকতা রাখতে | 5 |
+| 28 | Daily Challenge | দিনে ৫টা নতুন প্রশ্ন, প্রায় ৫ মিনিট, আর টানা কত দিন হলো | 5, তৈরি |
 | 29 | Readiness Meter | পরীক্ষা দেওয়ার মতো তৈরি কিনা, শেষ ৩ test থেকে | 2, তৈরি |
 | 30 | AI Tutor | যেকোনো প্রশ্নের পাশে "এটা বোঝাও" বোতাম | 4, তৈরি |
 
-**Admin tools (আলাদা):** AI Calibrate, AI Usage ও Change Log (Phase 4, তৈরি), Settings (তৈরি), Content Manager ও Backup (Phase 5)।
+**Admin tools (আলাদা, সব তৈরি):** AI Calibrate, AI Usage ও Change Log, Settings, Backup (Settings-এর ভেতরে), আর Content Manager। Content Manager-এ দেখা যায় app-এ কী কত আছে, নিজের বানানো lesson ও test (সরিয়ে রাখা, ফেরানো), আর কী কী বদলানো হয়েছে (আগের মতো করা, "এটাও ঠিক" বলা উত্তর ফিরিয়ে নেওয়া)। নতুন কিছু বানানো হয় chat থেকে।
 
 Section 10-এর শব্দগুলো সাধারণ ধারণা থেকে নেওয়া, গবেষণায় যাচাই করা নয়। ব্যবহারের সময় নিজের recording দেখে তালিকা ঠিক করতে হবে।
 
@@ -762,7 +766,7 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 
 ### Layout
 - Home মানে **Today**। প্রথমেই আজকের কাজ, পরিসংখ্যান নয়।
-- বাম পাশে menu: Today, Lessons, Words, Tests, Plan, Mistakes, Practice, Progress, Bands and target, Book scores, Settings। Phone-এ নিচে পাঁচটা tab: Today, Lessons, Words, Tests, More।
+- বাম পাশে menu: Today, Lessons, Words, Tests, Writing, Speaking, Plan, Mistakes, Practice, Progress, Bands and target, Book scores, Exam day, Free resources, AI and changes, Content, Settings। Phone-এ নিচে পাঁচটা tab: Today, Lessons, Words, Tests, More।
 - Today-র প্রতিটা কাজে সরাসরি link: lesson, শব্দ, review বা drill। একটা শেষ হলে বোতাম পরেরটায় নিয়ে যায়।
 - সব কিছু বাম দিকে align। একই মাপের card-এর সারি নয়; কাজগুলো একটা তালিকা, যার উচ্চতা সময়ের অনুপাতে।
 
@@ -841,15 +845,15 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | `users` | id, email, settings |
 | `modules` | no, title_en, title_bn, exit_en, exit_bn |
 | `lessons` | id, day_no, kind, week, module_no, level, title_en, title_bn, tasks (plan-এর ৯০ দিন) |
-| `study_lessons` | id (`g-01`, `d01-main`, `m0-01`), kind (`intro`, `grammar`, `skill`, chat-এ বানানো `own`), position, day_no, slot, title_en, title_bn, minutes, body (নিয়ম, উদাহরণ, প্রশ্ন, উত্তর, নমুনা), edited, user_id, archived_at |
-| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`, `paraphrase`, `bangla`, `sounds`, `shadowing`, `chart`), key, score, total, speed, done_on |
+| `study_lessons` | id (`g-01`, `d01-main`, `m0-01`), kind (`intro`, `grammar`, `skill`, chat-এ বানানো `own`), position, day_no, slot, exam (শুধু এক version-এর হলে), title_en, title_bn, minutes, body (নিয়ম, উদাহরণ, প্রশ্ন, উত্তর, নমুনা), edited, user_id, archived_at |
+| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`, `paraphrase`, `bangla`, `sounds`, `shadowing`, `chart`, `tone`, `typing`, `challenge`), key, score, total, speed, done_on |
 | `plan_days` | id, user_id, lesson_id, day_no, date, tasks_done, completed_at |
-| `tests` | id, kind (`full`, `weekly`, `placement`, `drill`, একক task-এর `bank`), position, title_en, title_bn, writing, speaking (prompt-এর id), user_id, archived_at |
+| `tests` | id, kind (`full`, `weekly`, `short`, `placement`, `drill`, একক task-এর `bank`), position, title_en, title_bn, writing, writing_general, speaking (prompt-এর id), user_id, archived_at |
 | `prompts` | id, skill, part, position, form, topic, title_en, title_bn, body (প্রশ্ন, chart, নমুনা উত্তর), audio |
-| `test_sections` | id, test_id, position, skill, part_no, title, passage (দুই ভাষা), audio, audio_seconds, speakers, script, starts |
+| `test_sections` | id, test_id, position, exam (শুধু এক version-এর হলে), skill, part_no, title, passage (দুই ভাষা), audio, audio_seconds, speakers, script, starts |
 | `question_groups` | id, section_id, position, type, instruction, word_limit, title, layout, options |
 | `questions` | id, group_id, number, prompt, options, accepted, extra_accepted, evidence, explain (দুই ভাষা) |
-| `attempts` | id, user_id, test_id, paper, mode, parts, prompts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band |
+| `attempts` | id, user_id, test_id, paper, mode, exam, parts, prompts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band |
 | `answers` | id, attempt_id, question_id, value, correct, reason (`blank`, `spelling`, `plural`, `too_long`, `wrong`) |
 | `submissions` | id, user_id, skill, lesson_id, attempt_id, prompt_id, version_of, text, word_count, state, problem, state_at |
 | `recordings` | id, user_id, attempt_id, lesson_id, no, part, question, mime, seconds, pauses, size, data (sound), transcript |
@@ -885,6 +889,7 @@ Test লেখা হয় `content/` folder-এ TypeScript file হিসে�
 - শূন্যস্থান লেখা হয় `{7}` দিয়ে, সংখ্যাটা প্রশ্নের নম্বর।
 - `(the) station` মানে `the` লিখলেও ঠিক, না লিখলেও ঠিক।
 - যে test একবার দেওয়া হয়েছে তার প্রশ্ন বদলাতে হলে নতুন `id` দিতে হবে, নইলে পুরোনো ফলের সাথে মিলবে না।
+- Phase 5-এর test-গুলো লেখা আরও ছোট নিয়মে, `content/tests/write.ts` দিয়ে: এক লাইনে একটা প্রশ্ন, উত্তর, প্রমাণ আর দুই ভাষার ব্যাখ্যা। নিয়মটা ওই file-এর শুরুতে।
 
 `npm run content:check` যা যা দেখে: প্রতি paper-এ ৪০ প্রশ্ন, নম্বরের ধারাবাহিকতা, Reading-এর শব্দসংখ্যা, প্রমাণ বাক্য লেখায় ঠিক একবার আছে কিনা, `accepted` খালি কিনা ও word limit মানে কিনা, দেওয়া উত্তর আমাদের নিজের marking-এ পাস করে কিনা, `en` ও `bn` দুটোই আছে কিনা, recording আছে কিনা ও script বদলানোর পর নতুন করে বানানো হয়েছে কিনা। অংশ 5.7-এর নকশার বাইরে গেলে সতর্ক করে।
 
@@ -914,7 +919,14 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 - Listening/Reading score 2 সেকেন্ডের মধ্যে। Writing/Speaking-এর লক্ষ্য 60 সেকেন্ড।
 - Keyboard দিয়ে পুরো mock দেওয়া যাবে, focus দেখা যাবে, contrast WCAG AA।
 - Chrome, Edge, Safari, Firefox-এর বর্তমান version, 360px থেকে বড় পর্দা। Full Mock-এর জন্য laptop ভালো।
-- মাসে একবার backup-এর reminder, এক click-এ পুরো data JSON।
+
+### 14.8 Backup
+- **Settings → Save a backup:** এক click-এ সব কিছু এক JSON file-এ: plan, উত্তর, score, essay, ভুল, শব্দের review, chat, setting, নিজের বানানো lesson, test ও শব্দ, আর app-এর content-এ করা বদল।
+- থাকে না: Speaking-এর sound (file অনেক বড় হয়ে যেত; কী বলেছিলেন সেই লেখা আর score থাকে), AI ব্যবহারের হিসাব, আর login-এর তথ্য।
+- **ফেরানো:** আগে দেখায় file-এ কী আছে। বদলানোর আগে এখনকার অবস্থার একটা copy নামায়। তারপর সব এক সাথে বসে: মাঝে কোনো ভুল হলে কিছুই বদলায় না। নতুন, খালি database-এও ফেরানো যায়, তাই Neon project বদলানো সম্ভব।
+- File compress করে পাঠানো হয়, কারণ Vercel-এ request 4.5 MB-র বেশি হতে পারে না।
+- শেষ backup-এর ৩০ দিন পর Today পাতায় মনে করায়।
+
 
 ---
 
@@ -929,24 +941,28 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 | শব্দ | 1,440 | 3,769 |
 | Placement test | 1 | 2 |
 | Full Mock, Academic | 4 | 12 |
-| GT Reading ও Writing set | 0 | 4 |
+| GT Reading ও Writing set | 4 | 4 |
 | Weekly Test | 9 | 18 |
 | Listening practice set | 24 | 60 |
 | Reading practice set | 24 | 60 |
 | Writing prompt | 48 | 120 |
 | Cue card (P3 সহ) | 36 | 100 |
 
-**এখন আছে (Phase 4 পর্যন্ত):**
+**এখন আছে:**
 
-| Content | আছে | বাকি |
+| Content | আছে | শুরুর লক্ষ্যের হিসাবে |
 |---|---|---|
-| Module 0, Grammar, শব্দ | ১০টা lesson আর quiz, ৭২টা, ১,৪৪০টা | শুরুর লক্ষ্য পূরণ |
-| Skill lesson | ৬৮টা: সপ্তাহ ১-এর চার skill, সপ্তাহ ২ থেকে ১০-এর প্রতিটা Writing ও Speaking | সপ্তাহ ১১-১২ মূলত ঘড়ি ধরে লেখা আর বলা, app-এর প্রশ্ন দিয়েই হয় |
-| Writing prompt | ৪৯টা (T1 ২২, T2 ২৭) | শুরুর লক্ষ্য পূরণ |
-| Speaking | ৩৬টা cue card (P3 সহ), ১৮টা P1 topic | শুরুর লক্ষ্য পূরণ |
-| Weekly Test | ৯টা। সপ্তাহ ১, ২, ৩, ৫, ৬, ৭-এর Listening ও Reading; সব কটার Writing ও Speaking | সপ্তাহ ৯, ১০, ১১-এর Listening ও Reading |
-| Full Mock | Full Test 1, চার part | Full Test 2, 3, 4 |
-| Practice set | ১৮টা drill, Dictation ও Numbers ১৪টা, Speed Reading ৬টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ৬টা, Shadowing ৬টা, Idea Bank ১২টা topic | Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৩০টা |
+| Module 0, Grammar, শব্দ | ১০টা lesson আর quiz, ৭২টা, ১,৪৪০টা | পূরণ |
+| Skill lesson | ৭৭টা: সপ্তাহ ১-এর চার skill, সপ্তাহ ২ থেকে ১০-এর প্রতিটা Writing ও Speaking, GT চিঠির ৯টা | পূরণ। সপ্তাহ ১১-১২ মূলত ঘড়ি ধরে লেখা আর বলা, app-এর প্রশ্ন দিয়েই হয় |
+| Writing prompt | ৬৯টা (Academic T1 ২২, GT চিঠি ২০, T2 ২৭) | পূরণ |
+| Speaking | ৩৬টা cue card (P3 সহ), ২৬টা P1 topic | পূরণ |
+| Full Mock | ৪টা, চার part, Academic ও General Training | পূরণ |
+| Weekly Test | ৯টা, চার skill | পূরণ |
+| ছোট mock | Express ১টা, Mini ১টা | |
+| Practice set | ১৮টা drill, Dictation ও Numbers ১৪টা, Speed Reading ৬টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ৬টা, Shadowing ৬টা, Typing ৬টা, চিঠির practice ৩টা, Idea Bank ১২টা topic | **বাকি:** Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৩০টা। চাইলে chat থেকে নিজেও বানানো যায় |
+| Placement test | ১টা | পূরণ |
+
+সব মিলিয়ে ৩৪টা test ও drill, ৯৪১টা প্রশ্ন। General Training-এর Section 3-এর প্রশ্নগুলো Academic passage 2-এরই, তাই আলাদা করে গুনলে ৭৮১টা।
 
 Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার চেয়ে সহজ আর ছোট (Listening ২০, Reading ১৩ প্রশ্ন), কারণ সেটা প্রথম সপ্তাহের পড়া দেখে।
 
@@ -969,9 +985,14 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | 2. Test engine (তৈরি) | সব প্রশ্নের ধরন, mock-এর পর্দা, Listening/Reading score, Placement, Error Log | একটা পূর্ণ Listening ও Reading test দিয়ে সাথে সাথে সঠিক band পাওয়া যায় |
 | 3. শেখার অংশ (তৈরি) | Module 0, 72 grammar lesson, ১,৪৪০ শব্দ ও review, সপ্তাহ ১-এর skill lesson, Weekly Test 1, ছোট practice | Module 0 থেকে Day 7 একটানা করা যায় |
 | 4. AI (তৈরি) | Writing ও Speaking score, calibration, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, Weekly Test 2, 3, 5, 6, 7, Full Mock 1-এর চার part, ১১টা নতুন section | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
-| 5. পূর্ণতা | বাকি ৫টা section, Content Manager, GT mode, Express ও Mini mock, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
+| 5. পূর্ণতা (তৈরি) | বাকি ৫টা section, Content Manager, GT mode, Express ও Mini mock, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
 
 প্রতিটা phase-এ deploy হবে, তাই শুরু থেকেই ব্যবহার করা যাবে।
+
+**এরপর যা করা ভালো, এই ক্রমে:**
+1. আসল AI key বসিয়ে একটা essay আর একটা Speaking score করানো, তারপর Calibration।
+2. একজন শিক্ষক বা ভালো English জানা কারও কাছে অন্তত Full Test-গুলোর উত্তর মিলিয়ে নেওয়া।
+3. বাকি ১৮টা Listening ও Reading practice set।
 
 ---
 
@@ -982,9 +1003,10 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | Gemini-র free limit কমে বা বন্ধ হয় | Model-এর নাম env-এ, দুটো fallback, লেখা save থাকে, পরে আবার score চাওয়া যায় |
 | AI ভুল band দেয় | Range, calibration, AI estimate label |
 | AI-এর লেখা প্রশ্নে ভুল উত্তর | `content:check`, app-এ পরিষ্কার লেখা যে শিক্ষক এখনও দেখেননি, "আমার উত্তরও ঠিক" বোতাম, তারপর মানুষের review |
-| Content বানাতে বেশি কাজ | Phase ধরে, আগে 4 mock |
+| Content বানাতে বেশি কাজ | Phase ধরে, আগে 4 mock। এখন ছোট নিয়মে লেখা যায় (`write.ts`) |
 | Copyright | শুধু নতুন বা licence-পরিষ্কার content, Credits page |
-| Data হারানো | মাসিক backup |
+| Data হারানো | মাসিক backup, মনে করিয়ে দেওয়া, আর ফেরানো পরীক্ষা করা |
+| পরীক্ষার fee, নিয়ম বা কাগজপত্র বদলায় | Exam Day Guide-এ কবে দেখা হয়েছে তা লেখা, আর প্রতিটা অংশে অফিসিয়াল link |
 
 ---
 
@@ -992,7 +1014,7 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 
 | প্রশ্ন | ধরে নেওয়া উত্তর |
 |---|---|
-| Academic নাকি General Training? | Academic মূল, GT Phase 5-এ। |
+| Academic নাকি General Training? | Academic। Settings থেকে যেকোনো সময় বদলানো যায় |
 | দিনে কত সময়? | ৩ ঘণ্টা |
 | পরীক্ষার তারিখ | খালি, পরে Setting-এ |
 | ভবিষ্যতে student account? | না, তবে database প্রস্তুত |
@@ -1044,5 +1066,11 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 41. Cambridge IELTS Academic 11-19, শুধু কাঠামোর বিশ্লেষণ (নিয়মের অংশ: Book 11, পৃষ্ঠা 8)
 42. IDP, new to IELTS: https://ielts.idp.com/bangladesh/prepare/new-to-ielts
 43. Gemini API, available regions: https://ai.google.dev/available_regions
+44. General Training Writing format: https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-writing
+45. IDP Bangladesh, test day on computer: https://ielts.idp.com/bangladesh/about/news-and-articles/article-exam-day-guide-for-ielts-on-computer
+46. IDP Bangladesh, exam fee: https://ielts.idp.com/bangladesh/about/ielts-exam-fee
+47. British Council, test day advice: https://takeielts.britishcouncil.org/what-is-ielts/test-day-advice
+48. IDP Bangladesh, results: https://www.idp.com/bangladesh/ielts/test-result/
+49. Dhaka Tribune, One Skill Retake in Bangladesh: https://www.dhakatribune.com/bangladesh/326390/british-council-ielts-launches-one-skill-retake-in
 
 এই app IELTS, British Council, IDP বা Cambridge-এর সাথে যুক্ত নয় এবং তাদের অনুমোদিত নয়।
