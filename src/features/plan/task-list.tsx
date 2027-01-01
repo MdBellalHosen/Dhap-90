@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useOptimistic, useTransition } from "react";
 
 import { Bi } from "@/components/bi";
@@ -19,6 +20,15 @@ const SKILLS: Record<Skill, Text> = {
   mistakes: { en: "Mistakes", bn: "ভুল" },
 };
 
+/** Where the work for a task already is in the app. */
+function placeFor(skill: Skill, isTest: boolean): { href: string; text: Text } | null {
+  if (skill === "mistakes") return { href: "/mistakes", text: { en: "Open your mistakes", bn: "ভুলগুলো খুলুন" } };
+  if (isTest && (skill === "listening" || skill === "reading")) {
+    return { href: "/tests", text: { en: "Open the tests", bn: "Test খুলুন" } };
+  }
+  return null;
+}
+
 /** The day as a timetable: a longer task takes more room on the page. */
 export function TaskList({
   lang,
@@ -26,12 +36,14 @@ export function TaskList({
   tasks,
   tasksDone,
   short,
+  isTest,
 }: {
   lang: Lang;
   dayNo: number;
   tasks: PlanTask[];
   tasksDone: string[];
   short: boolean;
+  isTest: boolean;
 }) {
   const [, startTransition] = useTransition();
   const [done, setDone] = useOptimistic(tasksDone, (current, change: { key: string; done: boolean }) =>
@@ -51,6 +63,7 @@ export function TaskList({
         const isDone = done.includes(task.key);
         const minutes = short ? task.shortMinutes : task.minutes;
         const title = pick(lang, task.title);
+        const place = placeFor(task.skill, isTest);
         return (
           <li
             key={task.key}
@@ -72,11 +85,20 @@ export function TaskList({
               <span className="block">
                 <Bi lang={lang} text={task.title} />
               </span>
+              {place && (
+                <Link href={place.href} className="link inline-block py-1">
+                  {pick(lang, place.text)}
+                </Link>
+              )}
             </span>
             <button
               type="button"
               aria-pressed={isDone}
-              aria-label={pick(lang, { en: `Done: ${title}`, bn: `হয়েছে: ${title}` })}
+              aria-label={
+                isDone
+                  ? pick(lang, { en: `Done: ${title}`, bn: `হয়েছে: ${title}` })
+                  : pick(lang, { en: `Mark done: ${title}`, bn: `শেষ করেছি: ${title}` })
+              }
               onClick={() => toggle(task.key, !isDone)}
               className={`button size-11 p-0 sm:h-11 sm:w-auto sm:min-w-28 sm:px-3 ${isDone ? "button-main" : "button-plain"}`}
             >

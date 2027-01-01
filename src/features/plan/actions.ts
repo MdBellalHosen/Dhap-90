@@ -62,7 +62,10 @@ export async function startPlan(_previous: FormState, form: FormData): Promise<F
         })),
       )
       .onConflictDoNothing();
-    await tx.update(users).set({ settings: settings.value }).where(eq(users.id, user.id));
+    await tx
+      .update(users)
+      .set({ settings: sql`${users.settings} || ${JSON.stringify(settings.value)}::jsonb` })
+      .where(eq(users.id, user.id));
   });
   redirect("/");
 }
