@@ -2,9 +2,21 @@
 
 ৯০ দিনের IELTS প্রস্তুতির personal web app। IELTS কী তা না জানলেও শুরু করা যায়। শূন্য থেকে advanced, English ও বাংলা দুই ভাষায়, এক জন Admin-এর জন্য, free hosting-এ।
 
-> **অবস্থা: পরিকল্পনা।** Code এখনও লেখা হয়নি। নিচের setup ধাপগুলো Phase 1 শেষ হলে কাজ করবে। পূর্ণ পরিকল্পনা [PRD.md](./PRD.md)-তে।
+পূর্ণ পরিকল্পনা [PRD.md](./PRD.md)-তে।
 
-## কী কী থাকবে
+## এখন কী চলে
+
+| Phase | কাজ | অবস্থা |
+|---|---|---|
+| 1 | Login, database, ৯০ দিনের plan, Today, Plan ও Settings page | তৈরি |
+| 2 | Test engine, Listening ও Reading score, placement test, Error Log | বাকি |
+| 3 | Module 0, grammar lesson, vocabulary | বাকি |
+| 4 | Writing ও Speaking-এর AI score, chat box | বাকি |
+| 5 | বাকি section, General Training, backup | বাকি |
+
+Phase 1-এ app আপনার দৈনিক রুটিন চালায়: আজ কী পড়বেন দেখায়, কাজে টিক দেওয়া যায়, দিন বাদ গেলে plan পিছিয়ে নেয়। Lesson আর test নিজে app-এর ভেতরে আসবে পরের phase-গুলোতে। ততদিন নিজের বই থেকে পড়তে হবে।
+
+## সব phase শেষে যা থাকবে
 
 - **৬টা module, Basic থেকে Advanced:** Module 0-তে IELTS-এর পরিচয়, Module 5-এ পরীক্ষার প্রস্তুতি
 - **৯০ দিনের plan:** ৭২টা lesson, ১২টা সাপ্তাহিক test (এর ৩টা Full Mock), শেষে final mock
@@ -36,17 +48,15 @@
 |---|---|
 | App | Next.js 16, TypeScript, Tailwind CSS |
 | Database | Neon Postgres, Drizzle ORM |
-| File | Vercel Blob |
-| AI | Gemini, fallback Groq ও OpenRouter |
-| Listening audio | Kokoro TTS (নিজের PC-তে) |
+| Login | নিজস্ব: scrypt hash আর signed cookie |
 | Hosting | Vercel Hobby |
+| পরে যোগ হবে | Vercel Blob (audio), Gemini ও Groq (AI score, chat), Kokoro TTS |
 
 ## যা লাগবে
 
-- Node.js 24 বা 26
-- Git ও GitHub account
-- Free account: [Vercel](https://vercel.com), [Neon](https://neon.com), [Google AI Studio](https://aistudio.google.com), [Groq](https://console.groq.com)
-- Python 3, শুধু নতুন listening audio বানাতে
+- Node.js 22 বা নতুন
+- Git
+- Free account: [Vercel](https://vercel.com) ও [Neon](https://neon.com)
 
 ## নিজের PC-তে চালানো
 
@@ -72,7 +82,7 @@ Windows Command Prompt-এ `cp`-এর বদলে `copy`।
 npm run admin:hash
 ```
 
-Password চাইবে, তারপর `scrypt:...` দিয়ে শুরু একটা লাইন দেবে। সেটা `ADMIN_PASSWORD_HASH`-এ বসান। আসল password কোথাও লিখবেন না।
+Password দুবার চাইবে (লেখার সময় দেখা যাবে না), তারপর `scrypt:` দিয়ে শুরু একটা লাইন দেবে। পুরো লাইনটা `.env.local`-এর `ADMIN_PASSWORD_HASH=`-এর পরে বসান। আসল password কোথাও লিখবেন না।
 
 **4. Session secret বানান**
 
@@ -80,9 +90,9 @@ Password চাইবে, তারপর `scrypt:...` দিয়ে শুর
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-**5. `.env.local` পূরণ করুন** (নিচের তালিকা)
+**5. `.env.local`-এর বাকিটা পূরণ করুন** (নিচের তালিকা)
 
-**6. Database তৈরি ও চালু করুন**
+**6. Database তৈরি করে app চালু করুন**
 
 ```bash
 npm run db:migrate
@@ -94,45 +104,37 @@ Browser-এ http://localhost:3000 খুলুন।
 
 ## Environment variables
 
-| নাম | কী | দরকার |
-|---|---|---|
-| `ADMIN_EMAIL` | Login email | হ্যাঁ |
-| `ADMIN_PASSWORD_HASH` | `admin:hash`-এর ফল | হ্যাঁ |
-| `SESSION_SECRET` | ৬৪ অক্ষরের random লেখা | হ্যাঁ |
-| `DATABASE_URL` | Neon-এর connection string | হ্যাঁ |
-| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token | হ্যাঁ |
-| `GEMINI_API_KEY` | Google AI Studio key | হ্যাঁ |
-| `GEMINI_MODEL` | `gemini-3.8-flash` | হ্যাঁ |
-| `GROQ_API_KEY` | Fallback | ভালো হয় |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` | ভালো হয় |
-| `GROQ_STT_MODEL` | `whisper-large-v3-turbo` | ভালো হয় |
-| `OPENROUTER_API_KEY` | শেষ fallback | না |
-| `APP_TIMEZONE` | `Asia/Dhaka` | হ্যাঁ |
+| নাম | কী |
+|---|---|
+| `ADMIN_EMAIL` | Login email |
+| `ADMIN_PASSWORD_HASH` | `npm run admin:hash`-এর ফল |
+| `SESSION_SECRET` | কমপক্ষে ৩২ অক্ষরের random লেখা |
+| `DATABASE_URL` | Neon-এর **Connect** থেকে connection string |
+| `APP_TIMEZONE` | `Asia/Dhaka`, নতুন দিন কখন শুরু হবে তা ঠিক করে |
 
-`.env.local` কখনও GitHub-এ দেবেন না। `.gitignore`-এ এটা বাদ থাকবে।
+`.env.local` কখনও GitHub-এ দেবেন না। `.gitignore`-এ এটা বাদ দেওয়া আছে।
 
 ## Vercel-এ live করা
 
-1. Code GitHub-এ push করুন। Repo private রাখা ভালো।
-2. Neon-এ নতুন project খুলে connection string নিন।
-3. Vercel-এ **Add New → Project** থেকে repo import করুন।
-4. Project-এর **Storage** থেকে Blob store যোগ করুন।
-5. **Settings → Environment Variables**-এ ওপরের সব মান বসান।
-6. Deploy করুন।
-7. নিজের PC থেকে production `DATABASE_URL` দিয়ে একবার `npm run db:migrate` ও `npm run db:seed` চালান।
-8. Live link-এ login করে দেখুন।
+1. Neon-এ নতুন project খুলে connection string নিন।
+2. নিজের PC-র `.env.local`-এ সেই `DATABASE_URL` বসিয়ে `npm run db:migrate` ও `npm run db:seed` চালান।
+3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
+4. **Environment Variables**-এ ওপরের পাঁচটা মান বসান।
+5. Deploy করুন, তারপর live link-এ login করুন।
 
-Menu-র নাম Vercel বদলাতে পারে।
+কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
+
+নতুন code merge করার পর `drizzle/` folder-এ নতুন file থাকলে `npm run db:migrate` আবার চালাতে হবে। `npm run db:seed` আবার চালালে plan নতুন হয়, আপনার progress মোছে না।
 
 ### Email বা password বদলানো
 
 1. `npm run admin:hash` আবার চালান।
-2. Vercel-এ `ADMIN_EMAIL` ও `ADMIN_PASSWORD_HASH` বদলান।
+2. Vercel-এ `ADMIN_EMAIL` বা `ADMIN_PASSWORD_HASH` বদলান।
 3. Redeploy করুন।
 
-সব device থেকে logout করাতে `SESSION_SECRET`-ও বদলান।
+সব device থেকে logout করাতে `SESSION_SECRET`-ও বদলান। Email বদলালে progress থেকে যায়।
 
-### iPhone বা Android-এর home screen-এ
+### Phone-এর home screen-এ
 
 - iPhone: Safari → Share → Add to Home Screen
 - Android: Chrome → menu → Add to Home screen
@@ -143,36 +145,28 @@ Menu-র নাম Vercel বদলাতে পারে।
 |---|---|
 | `npm run dev` | নিজের PC-তে চালানো |
 | `npm run build` | Production build |
-| `npm run test` | Scoring ও উত্তর মেলানোর test |
-| `npm run test:e2e` | পুরো mock-এর test |
-| `npm run db:migrate` | Database-এর গঠন আপডেট |
-| `npm run db:seed` | Lesson, শব্দ ও test ঢোকানো |
-| `npm run content:check` | Content-এর ভুল ধরা |
-| `npm run audio:make` | Script থেকে listening audio |
+| `npm test` | Login, plan ও তারিখের নিয়মের test |
+| `npm run typecheck` | TypeScript-এর ভুল ধরা |
+| `npm run lint` | Code-এর নিয়ম দেখা |
 | `npm run admin:hash` | Password-এর hash |
-| `npm run backup` | সব data JSON file-এ |
+| `npm run db:migrate` | Database-এর গঠন আপডেট |
+| `npm run db:seed` | ৯০ দিনের plan database-এ ঢোকানো |
+| `npm run db:generate` | `schema.ts` বদলালে নতুন migration বানানো |
 
 ## Folder
 
 ```
 Dhap-90/
-  PRD.md
-  README.md
-  .env.example
+  drizzle/            database migration
+  scripts/            migrate, seed, admin-hash
   src/
-    app/            pages ও API routes
-    components/     Band Rail, test player, editor
-    features/       listening, reading, writing, speaking,
-                    grammar, vocabulary, mock, plan, chat
-    lib/
-      ai/           provider, prompt, fallback
-      auth/         login, session
-      scoring/      band table, উত্তর মেলানো
-    db/             schema, migrations
-  content/
-    modules/  lessons/  strategies/  words/
-    tests/  audio-scripts/
-  scripts/          seed, check, audio, hash, backup
+    app/              page আর login
+    components/       Band Rail, menu, form
+    db/               schema ও connection
+    features/
+      plan/           ৯০ দিনের curriculum, schedule-এর নিয়ম
+      settings/
+    lib/              login, ভাষা, তারিখ
   tests/
 ```
 
@@ -183,24 +177,19 @@ Dhap-90/
 | Service | Free limit |
 |---|---|
 | [Vercel Hobby](https://vercel.com/docs/plans/hobby) | মাসে 100 GB transfer, 1M function call |
-| [Vercel Blob](https://vercel.com/docs/vercel-blob/usage-and-pricing) | 1 GB |
 | [Neon](https://neon.com/pricing) | Project প্রতি 1 GB, মাসে 100 CU-hour |
-| [Gemini](https://aistudio.google.com/rate-limit) | নিজের account-এ দেখুন, সংখ্যা প্রকাশিত নয় |
-| [Groq](https://console.groq.com/docs/rate-limits) | দিনে 100 request |
 
-- Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণিজ্যিক** ব্যবহারের জন্য।
-- Gemini free-তে পাঠানো লেখা Google নিজের product উন্নত করতে ব্যবহার করে। গোপন তথ্য দেবেন না।
-- Google Cloud বা Groq-এ billing চালু না করলে AI-এর জন্য bill আসার কথা নয়।
+Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণিজ্যিক** ব্যবহারের জন্য।
 
 ## সমস্যা হলে
 
 | সমস্যা | সমাধান |
 |---|---|
-| Login হচ্ছে না | Hash পুরোটা বসেছে কিনা দেখুন, তারপর redeploy |
-| "AI limit শেষ" | উত্তর save আছে। পরে **Score again** চাপুন |
+| "The app is not set up yet" | যে নামগুলো দেখাচ্ছে সেগুলো Vercel-এ ঠিক করে redeploy |
+| "The database did not answer" | `DATABASE_URL` দেখুন, `npm run db:migrate` চালান |
+| "The lessons are not in the database yet" | `npm run db:seed` চালান |
+| "Too many wrong tries" | ৫ বার ভুল হলে ১৫ মিনিট বন্ধ থাকে, অপেক্ষা করুন |
 | প্রথম page খুলতে দেরি | Neon ঘুম থেকে জাগছে, আবার চেষ্টা করুন |
-| Mic কাজ করছে না | Browser-এ microphone permission দিন। HTTPS বা localhost লাগবে |
-| Audio বাজছে না | `BLOB_READ_WRITE_TOKEN` আর Blob-এর limit দেখুন |
 
 ## Content ও copyright
 
