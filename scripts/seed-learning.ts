@@ -60,7 +60,7 @@ export function learningRows() {
     return list.map((word, i) => ({
       ...word,
       position: dayNo * 100 + i,
-      ipa: ipa[word.en] ?? "",
+      ipa: ipa[word.id] ?? "",
       audio,
       clip: clips[i]!,
     }));

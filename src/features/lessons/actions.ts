@@ -19,19 +19,23 @@ import type { Lesson } from "./types";
 const finishInput = z.object({
   id: z.string().min(1).max(40),
   answers: z.record(z.string().regex(/^\d{1,2}$/), z.string().max(300)),
+  /** Typed answers that the learner calls right as well. */
+  also: z.array(z.number().int()).max(50),
 });
 
 /** Keeps the result of the questions. Mistakes go to the Error Log, and the plan is ticked. */
-export async function finishLesson(id: string, answers: Record<string, string>): Promise<void> {
+export async function finishLesson(id: string, answers: Record<string, string>, also: number[] = []): Promise<void> {
   const user = await requireUser();
-  const input = finishInput.parse({ id, answers });
+  const input = finishInput.parse({ id, answers, also });
   const lesson = await getLesson(input.id);
   if (!lesson || lesson.exercises.length === 0) return;
 
   const today = appToday();
   const marked = lesson.exercises.map((exercise) => {
     const value = input.answers[exercise.no] ?? "";
-    return { exercise, value, ...markExercise(exercise, value) };
+    const mark = markExercise(exercise, value);
+    const right = exercise.kind !== "choose" && value !== "" && input.also.includes(exercise.no);
+    return { exercise, value, ...(right ? { correct: true, reason: null } : mark) };
   });
   const wrong = marked.filter((mark) => !mark.correct && mark.reason !== "blank");
 

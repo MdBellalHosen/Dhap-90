@@ -15,7 +15,7 @@ import { appToday } from "@/lib/dates";
 import type { Text } from "@/lib/i18n";
 
 import { getMistake, nextDue, sourceAnswer } from "./queries";
-import { afterReview, firstDue } from "./schedule";
+import { afterReview, firstDue, WAITS } from "./schedule";
 
 export type Checked = {
   correct: boolean;
@@ -68,14 +68,31 @@ export async function checkMistake(id: number, value: string): Promise<Checked |
   };
 }
 
-/** The same for a question from a lesson, which the page has marked already. */
-export async function checkExercise(id: number, value: string): Promise<Pick<Checked, "dueOn" | "next"> | null> {
+const alsoInput = z.object({ step: z.number().int().min(0).max(WAITS.length - 1) }).nullable();
+
+/**
+ * The same for a question from a lesson, which the page has marked already.
+ * `also` means "my answer is right too": it takes the wrong mark back, from the step the mistake had before.
+ */
+export async function checkExercise(id: number, value: string, also: { step: number } | null = null): Promise<Pick<Checked, "dueOn" | "next"> | null> {
   const user = await requireUser();
   const input = checkInput.parse({ id, value });
   const found = await getMistake(user.id, input.id);
   if (!found?.lesson) return null;
-  const mark = markExercise(found.lesson.exercise, input.value);
-  const dueOn = await move(user.id, input.id, found.mistake.step, mark.correct, { text: input.value, reason: mark.reason });
+  const { exercise } = found.lesson;
+  const mark = markExercise(exercise, input.value);
+  const before = exercise.kind === "choose" ? null : alsoInput.parse(also);
+  const right = mark.correct || before !== null;
+  const dueOn = await move(user.id, input.id, before?.step ?? found.mistake.step, right, {
+    text: input.value,
+    reason: mark.reason,
+  });
+  if (before) {
+    await getDb()
+      .update(mistakes)
+      .set({ timesWrong: sql`greatest(${mistakes.timesWrong} - 1, 1)` })
+      .where(and(eq(mistakes.id, input.id), eq(mistakes.userId, user.id)));
+  }
   const next = await nextDue(user.id, input.id);
   refresh();
   return { dueOn, next };

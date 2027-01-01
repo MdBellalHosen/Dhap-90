@@ -6,7 +6,7 @@ import { ClipButton } from "@/components/clip-button";
 import { Tick } from "@/features/tests/result/part-review";
 import { type Lang, pick } from "@/lib/i18n";
 
-import { isRight, type QuizWord, type WordQuestion } from "./quiz";
+import { hint, isRight, type QuizWord, type WordQuestion } from "./quiz";
 import { posName } from "./types";
 
 /** The word with its sound, its kind and how it is said. */
@@ -105,13 +105,11 @@ export function WordQuiz({
           <p lang="bn" className="mt-3 text-2xl font-semibold">
             {word.bn}
           </p>
-          {(question.before || question.after) && (
-            <p lang="en" className="mt-2 text-xl">
-              {question.before}
-              <span aria-label={pick(lang, { en: "gap", bn: "ফাঁকা" })}>______</span>
-              {question.after}
-            </p>
-          )}
+          <p lang="en" className="mt-2 text-xl">
+            {question.before}
+            <span className="tracking-widest whitespace-nowrap">{hint(question.accepted[0]!)}</span>
+            {question.after}
+          </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <input
               ref={field}

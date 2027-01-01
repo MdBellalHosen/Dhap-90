@@ -38,6 +38,7 @@ export default async function MistakePage({ params }: Props) {
           key={mistake.id}
           lang={lang}
           id={mistake.id}
+          step={mistake.step}
           exercise={lesson.exercise}
           audio={lesson.audio}
           lessonId={lesson.lessonId}

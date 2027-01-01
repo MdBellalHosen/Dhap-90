@@ -16,24 +16,28 @@ import { checkExercise } from "./actions";
 export function RedoExercise({
   lang,
   id,
+  step: now,
   exercise,
   audio,
   lessonId,
 }: {
   lang: Lang;
   id: number;
+  step: number;
   exercise: Exercise;
   audio: string | null;
   lessonId: string;
 }) {
   const router = useRouter();
+  // The step before this answer. It changes on the server as soon as the answer is sent.
+  const [step] = useState(now);
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [after, setAfter] = useState<{ dueOn: string | null; next: number | null } | "failed" | null>(null);
 
-  async function send(value: string) {
+  async function send(value: string, also = false) {
     setAfter(null);
     try {
-      setAfter((await checkExercise(id, value)) ?? "failed");
+      setAfter((await checkExercise(id, value, also ? { step } : null)) ?? "failed");
     } catch {
       setAfter("failed");
     }
@@ -51,6 +55,16 @@ export function RedoExercise({
           setAnswered({ exercise, value, mark: markExercise(exercise, value) });
           void send(value);
         }}
+        onAlso={(also) => {
+          const { value } = answered!;
+          setAnswered({
+            exercise,
+            value,
+            also,
+            mark: also ? { correct: true, reason: null } : markExercise(exercise, value),
+          });
+          void send(value, also);
+        }}
         next={next !== null ? pick(lang, { en: "Next mistake", bn: "পরের ভুল" }) : pick(lang, { en: "All mistakes", bn: "সব ভুল" })}
         onNext={() => router.push(next !== null ? `/mistakes/${next}` : "/mistakes")}
       />
@@ -59,7 +73,7 @@ export function RedoExercise({
           <p className="font-semibold text-brick">
             {pick(lang, { en: "The result was not saved.", bn: "ফল save হয়নি।" })}
           </p>
-          <button type="button" className="button button-plain mt-2" onClick={() => void send(answered!.value)}>
+          <button type="button" className="button button-plain mt-2" onClick={() => void send(answered!.value, answered!.also)}>
             {pick(lang, { en: "Save it again", bn: "আবার save করুন" })}
           </button>
         </div>

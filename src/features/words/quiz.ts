@@ -40,9 +40,13 @@ export function mixed<T>(items: readonly T[], random: () => number): T[] {
   return list;
 }
 
+/** "আসা, পৌঁছানো" and "পৌঁছানো" would both be right answers. */
+const meanings = (bn: string) => bn.split(/[,;()]/).map((part) => part.trim()).filter(Boolean);
+const overlap = (a: string, b: string) => meanings(a).some((part) => meanings(b).includes(part));
+
 /** "What does it mean?" with four Bangla answers, from words of the same kind if there are enough. */
 export function meaningQuestion(word: QuizWord, others: readonly QuizWord[], random: () => number): WordQuestion {
-  const different = others.filter((other) => other.id !== word.id && other.bn !== word.bn);
+  const different = others.filter((other) => other.id !== word.id && !overlap(other.bn, word.bn));
   const alike = mixed(different.filter((other) => other.pos === word.pos), random);
   const rest = mixed(different.filter((other) => other.pos !== word.pos), random);
   const wrong = [...new Set([...alike, ...rest].map((other) => other.bn))].slice(0, 3);
@@ -62,6 +66,11 @@ export function gapQuestion(word: QuizWord): WordQuestion {
     // "studied" is asked for, but "study" shows the word is known.
     accepted: [...new Set([inside, word.en])],
   };
+}
+
+/** "s____ e_____": the first letters tell apart words that mean nearly the same. */
+export function hint(answer: string): string {
+  return answer.replace(/[a-z]+/gi, (part) => part[0]! + "_".repeat(Math.max(part.length - 1, 1)));
 }
 
 const plain = (text: string) => text.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.!?]$/, "");

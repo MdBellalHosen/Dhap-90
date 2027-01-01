@@ -31,7 +31,7 @@ for (const recording of allRecordings()) {
 }
 
 const ipa: Record<string, string> = JSON.parse(readFileSync("content/audio/ipa.json", "utf8"));
-const unsaid = [...new Set(WORDS.map((word) => word.en))].filter((word) => !ipa[word]);
+const unsaid = WORDS.filter((word) => !ipa[word.id]);
 if (unsaid.length > 0) {
   problems.push({ level: "error", where: "words", text: `${unsaid.length} words have no pronunciation. Run npm run ipa:make` });
 }

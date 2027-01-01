@@ -12,7 +12,13 @@ import { type Lang, num, pick } from "@/lib/i18n";
 import { markExercise } from "./marking";
 import type { Exercise } from "./types";
 
-export type Answered = { exercise: Exercise; value: string; mark: Mark };
+export type Answered = {
+  exercise: Exercise;
+  value: string;
+  mark: Mark;
+  /** The learner says that this answer is right too. */
+  also?: boolean;
+};
 
 /** Shown where no word is needed. */
 const NOTHING = "-";
@@ -69,6 +75,17 @@ export function Practice({
           next[place] = { exercise, value, mark: markExercise(exercise, value) };
           setAnswers(next);
         }}
+        onAlso={(also) => {
+          const next = [...answers];
+          const { value } = next[place]!;
+          next[place] = {
+            exercise,
+            value,
+            also,
+            mark: also ? { correct: true, reason: null } : markExercise(exercise, value),
+          };
+          setAnswers(next);
+        }}
         next={
           last
             ? pick(lang, { en: "See your result", bn: "ফল দেখুন" })
@@ -92,6 +109,7 @@ export function Question({
   audio,
   answered,
   onAnswer,
+  onAlso,
   next,
   onNext,
 }: {
@@ -100,6 +118,8 @@ export function Question({
   audio: string | null;
   answered: Answered | null;
   onAnswer: (value: string) => void;
+  /** A typed answer can be right in more ways than the app knows. */
+  onAlso: (also: boolean) => void;
   next: string;
   onNext: () => void;
 }) {
@@ -218,6 +238,13 @@ export function Question({
             <p className="mt-2">
               <Bi lang={lang} text={exercise.explain} />
             </p>
+            {exercise.kind !== "choose" && (!answered.mark.correct || answered.also) && (
+              <button type="button" className="link mt-1 min-h-10" onClick={() => onAlso(!answered.also)}>
+                {answered.also
+                  ? pick(lang, { en: "Undo: mark it wrong again", bn: "ফিরিয়ে নিন: আবার ভুল ধরুন" })
+                  : pick(lang, { en: "My answer is also right", bn: "আমার উত্তরও ঠিক" })}
+              </button>
+            )}
           </div>
         )}
       </div>

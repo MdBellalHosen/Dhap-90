@@ -9,8 +9,36 @@ import espeakng_loader
 from phonemizer.backend import EspeakBackend
 from phonemizer.backend.espeak.wrapper import EspeakWrapper
 
-# One spelling, two words. This is the one that content/words means.
+# One spelling, two words: "record|v" is for the verb alone. The rest are sounds that eSpeak gets wrong.
 FIXED = {
+    "graduate|v": "ɡɹˈædʒueɪt",
+    "separate|v": "sˈɛpəɹeɪt",
+    "record|v": "ɹɪkˈɔːd",
+    "attribute|v": "ɐtɹˈɪbjuːt",
+    "advocate|n": "ˈædvəkət",
+    "export|n": "ˈɛkspɔːt",
+    "import|n": "ˈɪmpɔːt",
+    "suspect|n": "sˈʌspɛkt",
+    "accessible": "ɐksˈɛsəbəl",
+    "adverse": "ˈædvɜːs",
+    "curriculum": "kəɹˈɪkjʊləm",
+    "dissolve": "dɪzˈɒlv",
+    "distribute": "dɪstɹˈɪbjuːt",
+    "encourage": "ɪnkˈʌɹɪdʒ",
+    "entrepreneur": "ˌɒntɹəpɹənˈɜː",
+    "evolution": "ˌiːvəlˈuːʃən",
+    "exploration": "ˌɛkspləɹˈeɪʃən",
+    "handicraft": "hˈandɪkɹɑːft",
+    "industry": "ˈɪndəstɹi",
+    "innate": "ɪnˈeɪt",
+    "observe": "əbzˈɜːv",
+    "opinion": "əpˈɪnjən",
+    "refugee": "ˌɹɛfjuːdʒˈiː",
+    "species": "spˈiːʃiːz",
+    "taboo": "təbˈuː",
+    "threshold": "θɹˈɛʃhəʊld",
+    "vaccine": "vˈæksiːn",
+    "worldwide": "wˌɜːldwˈaɪd",
     "live": "lˈɪv",
     "quiet": "kwˈaɪət",
     "early": "ˈɜːli",
@@ -57,7 +85,7 @@ FIXED = {
 
 # Words where southern British English has a long ah: bath, class, after.
 LONG_A = re.compile(
-    r"\b(?:un|en|ad|dis|over|broad|fore|out|under)?(?:"
+    r"\b(?:un|en|ad|dis|over|broad|fore|out|under|space|air)?(?:"
     r"aunt|bath|path|class|glass|grass|pass|past|fast|last|vast|cast|blast|mast|plaster|disaster|master|castle|basket|"
     r"ask|mask|task|after|craft|draft|shaft|raft|staff|half|halv|calf|laugh|branch|plant|grant|advanc|advantag|chance|"
     r"dance|glance|hance|demand|command|example|sample|answer|graph|telegraph|photograph|rather|nasty|slant|france)",
@@ -77,13 +105,15 @@ def _espeak():
 
 
 def phonemes(words: list[str]) -> list[str]:
-    """Sounds as eSpeak writes them. Kokoro reads these."""
+    """Sounds as eSpeak writes them. Kokoro reads these. A word may carry its part of speech: "record|v"."""
     out = []
-    for word, sounds in zip(words, _espeak().phonemize(words), strict=True):
+    plain = [word.split("|")[0] for word in words]
+    for full, word, sounds in zip(words, plain, _espeak().phonemize(plain), strict=True):
         sounds = sounds.strip()
-        if word.lower() in FIXED:
-            sounds = FIXED[word.lower()]
-        elif LONG_A.search(word):
+        fixed = FIXED.get(full.lower()) or FIXED.get(word.lower())
+        if fixed:
+            sounds = fixed
+        elif LONG_A.search(word) and not word.startswith("passeng"):
             # Only the letter a on its own, not the one in "aɪ" and "aʊ".
             sounds = re.sub(r"a(?![ɪʊ])", "ɑː", sounds)
         out.append(sounds)
@@ -105,11 +135,19 @@ def dictionary_form(sounds: str) -> str:
     sounds = re.sub(r"a(?![ɪʊ])", "æ", sounds)
     sounds = re.sub(r"ɪ(?= |$)", "i", sounds)
     sounds = re.sub(r"(?<=[aeɔ])i(?= |$)", "ɪ", sounds)
-    return " ".join(_move_stress(word) for word in sounds.split())
+    # "conclusion": n stays n before a stressed syllable.
+    sounds = re.sub(r"(?<=[əɪe])ŋ(?=[kɡ][rlw]?ˈ)", "n", sounds)
+    return " ".join(_move_stress(word) for word in sounds.split()).replace("lˈdwaɪd", "ldˈwaɪd")
+
+
+# "hire" has one syllable, "quiet" has two.
+ONE_VOWEL = re.compile(r"aɪə$|eɪ|aɪ|aʊ|ɔɪ|əʊ|ɪə|eə|ʊə|[iuɑɔɜ]ː|[iɪeæɑɒɔəɜʊʌu]")
 
 
 def _move_stress(word: str) -> str:
-    out = word
+    # Only the last strong stress of a word is the main one.
+    *before, last = word.split("ˈ")
+    out = "ˌ".join(before) + ("ˈ" if before else "") + last
     for mark in "ˈˌ":
         at = out.find(mark)
         while at >= 0:
@@ -128,6 +166,6 @@ def _move_stress(word: str) -> str:
     if first >= 0:
         out = out[: first + 1] + out[first + 1 :].replace("ˌ", "")
     # One syllable needs no mark.
-    if len(re.findall(rf"[{VOWELS}]+ː?", out)) == 1 and "aɪə" not in out and "iə" not in out:
+    if len(ONE_VOWEL.findall(out)) == 1:
         out = out.replace("ˈ", "")
     return out

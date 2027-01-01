@@ -52,9 +52,11 @@ export function LessonView({
 
   function save(list: Answered[]) {
     setUnsaved(null);
-    finishLesson(lesson.id, Object.fromEntries(list.map((one) => [one.exercise.no, one.value]))).catch(() =>
-      setUnsaved(list),
-    );
+    finishLesson(
+      lesson.id,
+      Object.fromEntries(list.map((one) => [one.exercise.no, one.value])),
+      list.filter((one) => one.also).map((one) => one.exercise.no),
+    ).catch(() => setUnsaved(list));
   }
 
   const steps: { key: Step; text: Text }[] = [

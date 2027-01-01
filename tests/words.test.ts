@@ -4,7 +4,7 @@ import { compareWords } from "@/features/labs/compare";
 import { nextPlace, taskPlace } from "@/features/plan/places";
 import { CURRICULUM } from "@/features/plan/curriculum";
 import { readWords, writeCsv } from "@/features/words/csv";
-import { gapQuestion, isRight, meaningQuestion, mixer, type QuizWord } from "@/features/words/quiz";
+import { gapQuestion, hint, isRight, meaningQuestion, mixer, type QuizWord } from "@/features/words/quiz";
 import { afterWord, firstReview } from "@/features/words/schedule";
 
 import { LESSONS } from "../content/lessons/index";
@@ -47,6 +47,16 @@ describe("questions about words", () => {
       expect(isRight(question, ` ${word.en.toUpperCase()} `)).toBe(true);
       expect(isRight(question, "?")).toBe(false);
     }
+  });
+
+  it("never offers a second right answer", () => {
+    const find = (en: string) => quizWords.find((word) => word.en === en)!;
+    const question = meaningQuestion(find("arrive"), [find("reach"), find("train"), find("ticket"), find("walk"), find("cook")], mixer(1));
+    expect(question.kind === "meaning" && question.options.filter((one) => one.includes("পৌঁছানো"))).toHaveLength(1);
+  });
+
+  it("shows the first letters in a gap", () => {
+    expect([hint("give up"), hint("self-employed"), hint("a")]).toEqual(["g___ u_", "s___-e_______", "a_"]);
   });
 
   it("asks by meaning alone when there is no example", () => {
