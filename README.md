@@ -137,18 +137,19 @@ Browser-এ http://localhost:3000 খুলুন।
 
 কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
 
-### নতুন code merge করার পর
+### নতুন phase merge করার আগে
 
-নিজের PC-তে, `.env.local`-এ Neon-এর `DATABASE_URL` রেখে:
+App live থাকলে **আগে database আপডেট করুন, তারপর merge করুন।** Merge হলেই Vercel নতুন code চালু করে, আর তখন নতুন table না থাকলে app error দেখাবে। নিজের PC-তে, `.env.local`-এ Neon-এর `DATABASE_URL` রেখে:
 
 ```bash
-git pull
+git fetch
+git checkout phase-2-test-engine
 npm install
 npm run db:migrate
 npm run db:seed
 ```
 
-Phase 2-তে নতুন table আর test আছে, তাই এই দুটো command না চালালে Tests page ফাঁকা বা error দেখাবে। বারবার চালালে ক্ষতি নেই: plan আর test নতুন হয়, আপনার progress, উত্তর ও score থেকে যায়।
+এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan আর test নতুন হয়, আপনার progress, উত্তর ও score থেকে যায়।
 
 ### Email বা password বদলানো
 
@@ -227,7 +228,7 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | সমস্যা | সমাধান |
 |---|---|
 | "The app is not set up yet" | যে নামগুলো দেখাচ্ছে সেগুলো Vercel-এ ঠিক করে redeploy |
-| "The database did not answer" | `DATABASE_URL` দেখুন, `npm run db:migrate` চালান |
+| "The database did not answer" | `DATABASE_URL` দেখুন। নতুন code merge করার পর হলে `npm run db:migrate` আর `npm run db:seed` চালান |
 | "The lessons are not in the database yet", "The tests are not in the database yet" | `npm run db:seed` চালান |
 | Listening-এ "The browser paused the sound" | **Continue the recording** চাপুন। Page refresh করলে browser শব্দ আটকায় |
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
