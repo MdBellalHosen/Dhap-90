@@ -66,8 +66,10 @@ export default async function CalibratePage() {
               <tbody className="divide-y divide-line">
                 {essays.map((essay) => (
                   <tr key={essay.id}>
-                    <th scope="row" className="max-w-64 truncate py-2 pr-4 font-normal">
-                      Task {essay.part}: {essay.question}
+                    <th scope="row" className="py-2 pr-4 font-normal">
+                      <span className="line-clamp-2">
+                        Task {essay.part}: {essay.question}
+                      </span>
                     </th>
                     <td className="py-2 pr-4 text-right tabular-nums">{band(lang, essay.known)}</td>
                     <td className="py-2 pr-4 text-right font-semibold tabular-nums">
