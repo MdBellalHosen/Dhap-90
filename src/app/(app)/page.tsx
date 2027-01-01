@@ -1,0 +1,202 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { BandRail } from "@/components/band-rail";
+import { Bi } from "@/components/bi";
+import { SubmitButton } from "@/components/submit-button";
+import { doBothToday, movePlanToToday } from "@/features/plan/actions";
+import { DayView } from "@/features/plan/day-view";
+import { getPlan, type PlanEntry } from "@/features/plan/queries";
+import { canCatchUp, type Situation, situationOn } from "@/features/plan/schedule";
+import { StartForm } from "@/features/plan/start-form";
+import type { UserSettings } from "@/features/settings/types";
+import { requireUser } from "@/lib/auth/session";
+import { appToday, daysBetween, formatDate } from "@/lib/dates";
+import { type Lang, num, pick, singleLang } from "@/lib/i18n";
+import { getLang } from "@/lib/prefs";
+
+export const metadata: Metadata = { title: "Today" };
+
+export default async function TodayPage() {
+  const user = await requireUser();
+  const [lang, plan] = await Promise.all([getLang(), getPlan(user.id)]);
+  const today = appToday();
+
+  if (plan.length === 0) {
+    return (
+      <>
+        <h1 className="text-4xl font-bold">
+          <Bi lang={lang} text={{ en: "Set up your 90 days", bn: "আপনার ৯০ দিন সাজান" }} second="block text-2xl font-semibold" />
+        </h1>
+        <p className="mt-3 max-w-prose">
+          <Bi
+            lang={lang}
+            text={{
+              en: "The target shows where you are heading. It is not a promise: studies found gains of about 0.3 to 0.5 of a band in three months, and you can repeat the plan.",
+              bn: "লক্ষ্য মানে কোন দিকে যাচ্ছেন, গ্যারান্টি নয়। গবেষণায় তিন মাসে প্রায় 0.3 থেকে 0.5 band উন্নতি দেখা গেছে, আর plan-টা আবার করা যায়।",
+            }}
+          />
+        </p>
+        <StartForm lang={lang} today={today} settings={user.settings} />
+      </>
+    );
+  }
+
+  const situation = situationOn(plan, today);
+  const byNo = (no: number) => plan[no - 1]!;
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-[1fr_17rem]">
+      <div className="grid gap-10">
+        {situation.kind === "missed" && <Missed lang={lang} situation={situation} />}
+
+        {(situation.kind === "missed" || situation.kind === "today") &&
+          situation.today.map((no) => (
+            <DayView
+              key={no}
+              lang={lang}
+              day={byNo(no)}
+              short={user.settings.dayLength === "short" || situation.today.length > 1}
+            />
+          ))}
+
+        {situation.kind === "waiting" && (
+          <section>
+            <h1 className="text-4xl font-bold">
+              {pick(lang, { en: "Nothing for today", bn: "আজ কোনো কাজ নেই" })}
+            </h1>
+            <p className="mt-3">
+              {pick(lang, {
+                en: `Day ${situation.next} is on ${formatDate(situation.date, "en")}.`,
+                bn: `দিন ${num("bn", situation.next)} শুরু ${formatDate(situation.date, "bn")}।`,
+              })}
+            </p>
+            <Link href={`/plan/${situation.next}`} className="button button-plain mt-4">
+              {pick(lang, { en: `Open Day ${situation.next}`, bn: `দিন ${num("bn", situation.next)} খুলুন` })}
+            </Link>
+          </section>
+        )}
+
+        {situation.kind === "finished" && (
+          <section>
+            <h1 className="text-4xl font-bold">
+              {pick(lang, { en: "All 90 days are done", bn: "৯০ দিন শেষ" })}
+            </h1>
+            <p className="mt-3 max-w-prose">
+              <Bi
+                lang={lang}
+                text={{
+                  en: "Look back through the plan and open any day you want to do again.",
+                  bn: "Plan-টা ঘুরে দেখুন, যে দিন আবার করতে চান সেটা খুলুন।",
+                }}
+              />
+            </p>
+          </section>
+        )}
+      </div>
+
+      <Aside lang={lang} plan={plan} settings={user.settings} today={today} />
+    </div>
+  );
+}
+
+function Missed({ lang, situation }: { lang: Lang; situation: Extract<Situation, { kind: "missed" }> }) {
+  const { missed } = situation;
+  const first = missed[0]!;
+  return (
+    <section className="rounded-xl border-2 border-marigold bg-sheet p-5">
+      <h2 className="text-xl font-bold">
+        {missed.length === 1
+          ? pick(lang, { en: `Day ${first} is not finished`, bn: `দিন ${num("bn", first)} শেষ হয়নি` })
+          : pick(lang, {
+              en: `${missed.length} days are not finished, from Day ${first}`,
+              bn: `দিন ${num("bn", first)} থেকে ${num("bn", missed.length)} দিন শেষ হয়নি`,
+            })}
+      </h2>
+      <p className="mt-1 max-w-prose">
+        <Bi
+          lang={lang}
+          text={{
+            en: "Missing a day is fine. Move the plan, and every day left keeps its order.",
+            bn: "এক দিন বাদ যেতেই পারে। Plan পিছিয়ে দিলে বাকি দিনগুলো একই ক্রমে থাকবে।",
+          }}
+        />
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <form action={movePlanToToday}>
+          <SubmitButton>
+            {pick(lang, { en: `Do Day ${first} today`, bn: `আজ দিন ${num("bn", first)} করব` })}
+          </SubmitButton>
+        </form>
+        {canCatchUp(situation) && (
+          <form action={doBothToday}>
+            <SubmitButton className="button button-plain">
+              {pick(lang, { en: "Do both today, shorter", bn: "আজ ছোট করে দুটোই করব" })}
+            </SubmitButton>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Aside({
+  lang,
+  plan,
+  settings,
+  today,
+}: {
+  lang: Lang;
+  plan: PlanEntry[];
+  settings: UserSettings;
+  today: string;
+}) {
+  const mock = plan.find((day) => (day.kind === "full_mock" || day.kind === "final_mock") && !day.done);
+  const finished = plan.filter((day) => day.done).length;
+  const daysLeft = (date: string) => {
+    const days = daysBetween(today, date);
+    if (days <= 0) return pick(lang, { en: "today", bn: "আজ" });
+    if (days === 1) return pick(lang, { en: "tomorrow", bn: "কাল" });
+    return pick(lang, { en: `in ${days} days`, bn: `${num("bn", days)} দিন পর` });
+  };
+
+  return (
+    <aside className="grid content-start gap-6 lg:pt-7">
+      <section>
+        <h2 className="font-semibold">{pick(lang, { en: "Your band", bn: "আপনার band" })}</h2>
+        <BandRail lang={lang} target={settings.targetBand} />
+        <p className="text-[0.9375rem] text-soft">
+          <Bi
+            lang={lang}
+            text={{
+              en: "Your own score will appear here after the first test.",
+              bn: "প্রথম test-এর পর আপনার score এখানে দেখা যাবে।",
+            }}
+          />
+        </p>
+      </section>
+      <dl className="grid gap-3 border-t border-line pt-4">
+        <Fact
+          name={pick(lang, { en: "Days finished", bn: "শেষ হয়েছে" })}
+          value={pick(lang, { en: `${finished} of 90`, bn: `৯০ দিনের ${num("bn", finished)}` })}
+        />
+        {mock && mock.date >= today && <Fact name={pick(lang, mock.title)} value={daysLeft(mock.date)} />}
+        {settings.examDate && settings.examDate >= today && (
+          <Fact
+            name={pick(lang, { en: "Exam", bn: "পরীক্ষা" })}
+            value={`${daysLeft(settings.examDate)}, ${formatDate(settings.examDate, singleLang(lang))}`}
+          />
+        )}
+      </dl>
+    </aside>
+  );
+}
+
+function Fact({ name, value }: { name: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4">
+      <dt className="text-soft">{name}</dt>
+      <dd className="text-right font-semibold">{value}</dd>
+    </div>
+  );
+}

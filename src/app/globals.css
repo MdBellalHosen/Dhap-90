@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --mist: #f1f5f8;
+  --sheet: #ffffff;
+  --ink: #17324d;
+  --soft: #4a6076;
+  --line: #c8d4de;
+  --petrol: #0a6070;
+  --on-petrol: #ffffff;
+  --petrol-wash: #e0eef0;
+  --brick: #b23a3a;
+  /* The same in both themes: the target mark and the current day. */
+  --marigold: #f2b01e;
+  --on-marigold: #17324d;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mist: #10212f;
+    --sheet: #182e40;
+    --ink: #e4edf3;
+    --soft: #a3b7c7;
+    --line: #34506a;
+    --petrol: #5cc0cf;
+    --on-petrol: #10212f;
+    --petrol-wash: #1d4353;
+    --brick: #f2938f;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --mist: #10212f;
+  --sheet: #182e40;
+  --ink: #e4edf3;
+  --soft: #a3b7c7;
+  --line: #34506a;
+  --petrol: #5cc0cf;
+  --on-petrol: #10212f;
+  --petrol-wash: #1d4353;
+  --brick: #f2938f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-mist: var(--mist);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-petrol: var(--petrol);
+  --color-on-petrol: var(--on-petrol);
+  --color-petrol-wash: var(--petrol-wash);
+  --color-brick: var(--brick);
+  --color-marigold: var(--marigold);
+  --color-on-marigold: var(--on-marigold);
+  --font-sans: "Anek Latin Variable", "Anek Bangla Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--mist);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  :lang(bn) {
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  summary,
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--petrol);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.375rem 1.125rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .button-main {
+    background: var(--petrol);
+    color: var(--on-petrol);
+  }
+  .button-plain {
+    background: var(--sheet);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .button:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  .button:disabled {
+    opacity: 0.6;
+  }
+
+  .field {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--soft);
+    border-radius: 0.5rem;
+    background: var(--sheet);
+    padding: 0.375rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .rail-mark {
+    transition:
+      filter 120ms,
+      left 300ms ease-out;
+  }
+}

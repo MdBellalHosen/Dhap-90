@@ -1,0 +1,18 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# books and recordings never go into this repository
+*.pdf
+*.mp3
+*.wav
+
+.DS_Store
+npm-debug.log*
