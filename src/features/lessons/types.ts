@@ -16,7 +16,7 @@ export type Point = {
 };
 
 /** What Bangla speakers often say, and what to say instead. */
-export type Slip = { wrong: string; right: string; why: Text };
+export type Slip = { wrong: string; right: string; why: Text; also?: string[] };
 
 /** One question solved step by step. */
 export type Worked = { question: string; answer: string; steps: Text[] };

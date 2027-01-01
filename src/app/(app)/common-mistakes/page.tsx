@@ -29,7 +29,7 @@ export default async function CommonMistakesPage() {
         kind: "fix",
         prompt: slip.wrong,
         options: [],
-        accepted: [slip.right],
+        accepted: [slip.right, ...(slip.also ?? [])],
         explain: slip.why,
       }),
     );

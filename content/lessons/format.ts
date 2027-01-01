@@ -57,7 +57,13 @@ export function exercises(lines: string): Exercise[] {
     });
 }
 
-export const slip = (wrong: string, right: string, en: string, bn: string): Slip => ({ wrong, right, why: t(en, bn) });
+/** After the reason: other sentences that are right too. */
+export const slip = (wrong: string, right: string, en: string, bn: string, ...also: string[]): Slip => ({
+  wrong,
+  right,
+  why: t(en, bn),
+  ...(also.length > 0 ? { also } : {}),
+});
 
 type Written = Pick<LessonBody, "why"> & {
   points: Point[];
