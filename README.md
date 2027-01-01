@@ -200,7 +200,7 @@ npm run db:seed
 
 ## Backup ও ফেরানো
 
-- **রাখা:** **Settings → Save a backup**। একটা JSON file নামবে: plan, উত্তর, score, essay, ভুল, শব্দ, chat, setting আর নিজের বানানো সবকিছু। মাসে একবার Today পাতা মনে করিয়ে দেয়। File-টা নিজের কাছে রাখুন, এই repo-তে নয়।
+- **রাখা:** **Settings → Save a backup**। একটা JSON file নামবে: plan, উত্তর, score, essay, ভুল, শব্দ, chat, setting আর নিজের বানানো সবকিছু। মাসে একবার Today পাতা মনে করিয়ে দেয়। File-টা নিজের কাছে রাখুন। এই repo public, তাই এখানে কখনও নয় (`.gitignore`-এ বাদ দেওয়া আছে)।
 - **ফেরানো:** একই জায়গায় **Bring back a backup**-এ file-টা দিন। File-এ কী আছে দেখাবে, এখনকার অবস্থার একটা copy আগে নামাবে, তারপর সব বদলাবে। মাঝে ভুল হলে কিছুই বদলায় না।
 - **নতুন database-এ নিতে:** নতুন Neon project বানিয়ে `db:migrate` আর `db:seed` চালান, Vercel-এ `DATABASE_URL` বদলে redeploy করুন, login করে backup ফেরান।
 - **যা থাকে না:** Speaking-এর sound। কী বলেছিলেন সেই লেখা আর score থাকে।
