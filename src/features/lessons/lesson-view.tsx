@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Bi } from "@/components/bi";
+import { AskButton } from "@/features/chat/ask-button";
 import { Tick } from "@/features/tests/result/part-review";
+import type { Work } from "@/features/scoring/queries";
 import { WordLookup } from "@/features/words/lookup";
 import { type Lang, num, pick, type Text } from "@/lib/i18n";
 
@@ -22,6 +24,9 @@ export function LessonView({
   lang,
   lesson,
   saved,
+  work = null,
+  ready = false,
+  exam = null,
   next,
   start = "learn",
 }: {
@@ -29,6 +34,12 @@ export function LessonView({
   lesson: Lesson;
   /** Text the learner wrote for this lesson before. */
   saved: string;
+  /** The same text, or the recording, with its feedback. */
+  work?: Work | null;
+  /** An AI service is set up. */
+  ready?: boolean;
+  /** A whole exam task to use the lesson in. */
+  exam?: Next | null;
   next: Next;
   start?: Step;
 }) {
@@ -133,16 +144,31 @@ export function LessonView({
       )}
 
       {step === "turn" && lesson.task && (
-        <YourTurn lang={lang} lessonId={lesson.id} task={lesson.task} saved={saved} onDone={() => setStep("done")} />
+        <YourTurn
+          lang={lang}
+          lessonId={lesson.id}
+          task={lesson.task}
+          saved={saved}
+          work={work}
+          ready={ready}
+          onDone={() => setStep("done")}
+        />
       )}
 
       {step === "done" && (
         <div className="max-w-2xl">
           <p className="text-2xl font-bold">{pick(lang, { en: "Lesson finished", bn: "Lesson শেষ" })}</p>
           <Use lang={lang} use={lesson.use} />
-          <Link href={next.href} className="button button-main mt-6">
-            {pick(lang, next.text)}
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {exam && (
+              <Link href={exam.href} className="button button-main">
+                {pick(lang, exam.text)}
+              </Link>
+            )}
+            <Link href={next.href} className={`button ${exam ? "button-plain" : "button-main"}`}>
+              {pick(lang, next.text)}
+            </Link>
+          </div>
         </div>
       )}
 
@@ -377,6 +403,7 @@ function Result({
               <p>
                 <Bi lang={lang} text={exercise.explain} />
               </p>
+              <AskButton lang={lang} about={{ kind: "exercise", id: `${lesson.id}/${exercise.no}`, answer: value }} />
             </li>
           ))}
         </ul>

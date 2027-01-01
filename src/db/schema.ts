@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
   boolean,
+  customType,
   date,
   index,
   integer,
@@ -13,8 +15,11 @@ import {
   unique,
 } from "drizzle-orm/pg-core";
 
+import type { ChatAction } from "@/features/chat/types";
 import type { Clip, LessonBody, LessonKind, Slot } from "@/features/lessons/types";
 import type { DayKind, PlanTask } from "@/features/plan/types";
+import type { PromptBody, WritingForm } from "@/features/prompts/types";
+import type { Criterion, Feedback, Fluency, ScoreState } from "@/features/scoring/types";
 import type { UserSettings } from "@/features/settings/types";
 import type { BandRow } from "@/features/tests/bands";
 import type { Reason, Responses } from "@/features/tests/marking";
@@ -34,6 +39,8 @@ import type {
 } from "@/features/tests/types";
 import type { PartOfSpeech } from "@/features/words/types";
 import type { Text } from "@/lib/i18n";
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 
 export const users = pgTable("users", {
   id: serial().primaryKey(),
@@ -106,7 +113,31 @@ export const tests = pgTable("tests", {
   position: integer().notNull(),
   titleEn: text("title_en").notNull(),
   titleBn: text("title_bn").notNull(),
+  /** Ids in `prompts`, in the order of the exam. */
+  writing: text().array().notNull().default(sql`'{}'::text[]`),
+  speaking: text().array().notNull().default(sql`'{}'::text[]`),
+  /** Null for the tests that come with the app. */
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+  archivedAt: timestamp("archived_at", { withTimezone: true }),
 });
+
+/** Writing tasks, Speaking topics and cue cards. */
+export const prompts = pgTable(
+  "prompts",
+  {
+    id: text().primaryKey(),
+    skill: text().$type<"writing" | "speaking">().notNull(),
+    part: integer().$type<1 | 2>().notNull(),
+    position: integer().notNull(),
+    form: text().$type<WritingForm>(),
+    topic: text().notNull(),
+    titleEn: text("title_en").notNull(),
+    titleBn: text("title_bn").notNull(),
+    body: jsonb().$type<PromptBody>().notNull(),
+    audio: text(),
+  },
+  (t) => [index().on(t.skill, t.part)],
+);
 
 export const testSections = pgTable(
   "test_sections",
@@ -166,6 +197,8 @@ export const questions = pgTable(
       .default(sql`'{}'::text[]`),
     evidence: text().notNull(),
     explain: jsonb().$type<Text>().notNull(),
+    /** Changed in the chat. A new seed then leaves the text alone. */
+    edited: boolean().notNull().default(false),
   },
   (t) => [index().on(t.groupId)],
 );
@@ -184,6 +217,8 @@ export const attempts = pgTable(
     mode: text().$type<Mode>().notNull(),
     /** Part numbers, when only some parts of a paper are taken. */
     parts: integer().array(),
+    /** Writing and Speaking: ids in `prompts`, in the order they are taken. */
+    prompts: text().array(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     /** The clock runs from here, not from when the page was opened. */
     startedAt: timestamp("started_at", { withTimezone: true }),
@@ -294,6 +329,10 @@ export const studyLessons = pgTable(
     titleBn: text("title_bn").notNull(),
     minutes: integer().notNull(),
     body: jsonb().$type<LessonBody>().notNull(),
+    edited: boolean().notNull().default(false),
+    /** For a lesson made in the chat. */
+    userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+    archivedAt: timestamp("archived_at", { withTimezone: true }),
   },
   (t) => [index().on(t.dayNo)],
 );
@@ -318,6 +357,8 @@ export const words = pgTable(
     clip: jsonb().$type<Clip>(),
     /** For own words: the test or page where the word was met. */
     source: text().notNull().default(""),
+    edited: boolean().notNull().default(false),
+    archivedAt: timestamp("archived_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index().on(t.dayNo), index().on(t.userId)],
@@ -347,7 +388,18 @@ export const wordReviews = pgTable(
   (t) => [unique().on(t.userId, t.wordId), index().on(t.userId, t.dueOn)],
 );
 
-export type PracticeKind = "lesson" | "dictation" | "numbers" | "speed" | "collocations" | "slips";
+export type PracticeKind =
+  | "lesson"
+  | "dictation"
+  | "numbers"
+  | "speed"
+  | "collocations"
+  | "slips"
+  | "paraphrase"
+  | "bangla"
+  | "sounds"
+  | "shadowing"
+  | "chart";
 
 /** Every finished lesson and short practice, one row each time. */
 export const practiceResults = pgTable(
@@ -369,7 +421,10 @@ export const practiceResults = pgTable(
   (t) => [index().on(t.userId, t.kind, t.key)],
 );
 
-/** What the learner wrote for a lesson. Speaking stays on the device for now. */
+/**
+ * One piece of writing or speaking: a lesson's task, one task of a test, or a new version of an older one.
+ * For speaking, one row covers the whole sitting and `text` is what was said.
+ */
 export const submissions = pgTable(
   "submissions",
   {
@@ -377,12 +432,140 @@ export const submissions = pgTable(
     userId: integer("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    lessonId: text("lesson_id")
-      .notNull()
-      .references(() => studyLessons.id),
+    skill: text().$type<"writing" | "speaking">().notNull().default("writing"),
+    lessonId: text("lesson_id").references(() => studyLessons.id),
+    attemptId: integer("attempt_id").references(() => attempts.id, { onDelete: "cascade" }),
+    promptId: text("prompt_id").references(() => prompts.id),
+    /** The first version of this essay. */
+    versionOf: integer("version_of").references((): AnyPgColumn => submissions.id, { onDelete: "cascade" }),
     text: text().notNull(),
     wordCount: integer("word_count").notNull(),
+    state: text().$type<ScoreState>().notNull().default("none"),
+    /** Why the last try failed, in words the learner can use. */
+    problem: jsonb().$type<Text>(),
+    stateAt: timestamp("state_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique().on(t.userId, t.lessonId)],
+  (t) => [unique().on(t.userId, t.lessonId), unique().on(t.attemptId, t.promptId), index().on(t.versionOf)],
+);
+
+/** One spoken answer. Kept here and not in a file store, so the app needs no other service. */
+export const recordings = pgTable(
+  "recordings",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    attemptId: integer("attempt_id").references(() => attempts.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").references(() => studyLessons.id),
+    /** Counts through the whole sitting, from 1. */
+    no: integer().notNull(),
+    part: integer().notNull(),
+    question: text().notNull(),
+    mime: text().notNull(),
+    seconds: real().notNull(),
+    /** Silences of a second or more inside the answer, counted in the browser. */
+    pauses: integer().notNull().default(0),
+    size: integer().notNull(),
+    /** Null after the learner has deleted the sound and kept the words. */
+    data: bytea(),
+    transcript: text(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.attemptId, t.no), unique().on(t.userId, t.lessonId)],
+);
+
+/** Every score the AI gave. The newest counts. */
+export const aiScores = pgTable(
+  "ai_scores",
+  {
+    id: serial().primaryKey(),
+    submissionId: integer("submission_id")
+      .notNull()
+      .references(() => submissions.id, { onDelete: "cascade" }),
+    provider: text().notNull(),
+    model: text().notNull(),
+    /** Changes when the instructions to the AI change. */
+    rules: text().notNull(),
+    criteria: jsonb().$type<Criterion[]>().notNull(),
+    /** The average of the criteria, before rounding. Null for lesson tasks, which get no band. */
+    average: real(),
+    /** After the correction from the Calibrate page. */
+    offset: real().notNull().default(0),
+    feedback: jsonb().$type<Feedback>().notNull(),
+    fluency: jsonb().$type<Fluency>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.submissionId)],
+);
+
+/** An essay whose band is known from an examiner, to measure the AI against. */
+export const calibrationEssays = pgTable("calibration_essays", {
+  id: serial().primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  part: integer().$type<1 | 2>().notNull(),
+  question: text().notNull(),
+  text: text().notNull(),
+  known: real().notNull(),
+  /** What the AI said the last time, and which one it was. */
+  given: real(),
+  model: text(),
+  rules: text(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** One request to an AI service. No text is kept, only what it cost. */
+export const aiCalls = pgTable(
+  "ai_calls",
+  {
+    id: serial().primaryKey(),
+    at: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    purpose: text().notNull(),
+    provider: text().notNull(),
+    model: text().notNull(),
+    /** HTTP status, or 0 when no answer came. */
+    status: integer().notNull(),
+    ms: integer().notNull(),
+    tokensIn: integer("tokens_in").notNull().default(0),
+    tokensOut: integer("tokens_out").notNull().default(0),
+  },
+  (t) => [index().on(t.at)],
+);
+
+export const chatMessages = pgTable(
+  "chat_messages",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    role: text().$type<"user" | "assistant">().notNull(),
+    content: text().notNull(),
+    /** What the assistant did or offers to do. */
+    actions: jsonb().$type<ChatAction[]>().notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId, t.id)],
+);
+
+/** Every change made in the chat, with what was there before. */
+export const changeLog = pgTable(
+  "change_log",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    action: text().notNull(),
+    label: jsonb().$type<Text>().notNull(),
+    before: jsonb().$type<unknown>(),
+    after: jsonb().$type<unknown>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    undoneAt: timestamp("undone_at", { withTimezone: true }),
+  },
+  (t) => [index().on(t.userId, t.id)],
 );

@@ -7,6 +7,8 @@ const TITLES: Record<FigureId, string> = {
     "Map of Ashmere Park. Reception is at the bottom, in the middle, with the car park to its left. From Reception the main path runs north to a crossroads, and on to a lake. At the crossroads one path goes west and one goes east. The east path crosses a stream by a bridge. A is between the car park and Reception. B is at the far end of the west path. C is on the north side of the west path. D is at the crossroads, on the north-east corner. E is on the south side of the east path, before the stream. F is on the east path, beyond the bridge. G is on the north shore of the lake. H is on the west shore of the lake.",
   "harbour-museum":
     "Plan of a museum. The entrance is at the bottom, in the middle, and a round hall is in the centre. A is the room to the left of the entrance. B is the room to the right of the entrance. The ship gallery is on the left of the hall. C is on the right of the hall. The stairs are at the back, in the middle. D is the back corner to the left of the stairs. E is the back corner to the right of the stairs.",
+  "westbrook-college":
+    "Map of Westbrook College. The main gate is at the bottom, in the middle. From the gate a path runs north to a fountain. At the fountain one path goes west and one goes east. The main building stands north of the fountain. A is on the west side of the first path, between the gate and the fountain. B is on the east side of the first path, between the gate and the fountain. C is at the far end of the west path. D is on the north side of the west path, half way along. E is north of the main building. F is on the north side of the east path. The sports field is on the south side of the east path. G is at the far end of the east path.",
   "drip-irrigation":
     "Diagram of a drip system. 1 is a container on a platform about two metres high. Water leaves it through 2, a small box on the pipe. 3 is the pipe that runs along the edge of the field. Narrow tubes lead off it between the plants. 4 is a small hole in a tube beside a plant, with a drop of water coming out.",
 };
@@ -100,6 +102,39 @@ function Museum() {
   );
 }
 
+function College() {
+  return (
+    <svg viewBox="0 0 600 440" role="img" aria-label={TITLES["westbrook-college"]} className="w-full">
+      <rect x="1" y="1" width="598" height="438" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* paths */}
+      <path
+        d="M300 400 V250 M300 250 H95 M300 250 H520"
+        className="fill-none stroke-soft"
+        strokeWidth="10"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <circle cx="300" cy="250" r="26" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <circle cx="300" cy="250" r="6" className="fill-petrol" />
+      <Label x={334} y={284} anchor="start">Fountain</Label>
+      {/* buildings */}
+      <rect x="220" y="120" width="160" height="82" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <Label x={300} y={166}>Main building</Label>
+      <rect x="404" y="304" width="150" height="82" rx="3" className="fill-mist stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <Label x={479} y={350}>Sports field</Label>
+      <path d="M268 406 H290 M310 406 H332" className="stroke-ink" strokeWidth="6" strokeLinecap="round" />
+      <Label x={300} y={430}>Main gate</Label>
+      <Spot x={246} y={340}>A</Spot>
+      <Spot x={352} y={340}>B</Spot>
+      <Spot x={62} y={250}>C</Spot>
+      <Spot x={176} y={214}>D</Spot>
+      <Spot x={300} y={66}>E</Spot>
+      <Spot x={440} y={214}>F</Spot>
+      <Spot x={552} y={250}>G</Spot>
+    </svg>
+  );
+}
+
 function Drip() {
   const plants = [250, 350, 450, 550];
   return (
@@ -143,7 +178,7 @@ function Drip() {
 }
 
 export function Figure({ id }: { id: FigureId }) {
-  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "drip-irrigation": Drip }[id];
+  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "drip-irrigation": Drip }[id];
   return (
     <figure className="max-w-2xl">
       <Drawing />

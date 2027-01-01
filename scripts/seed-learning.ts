@@ -1,17 +1,22 @@
 import { readFileSync } from "node:fs";
 
-import { and, inArray, isNotNull, isNull, notInArray, sql } from "drizzle-orm";
+import { and, inArray, isNotNull, isNull, like, not, notInArray, sql } from "drizzle-orm";
+
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 
 import { LESSONS } from "../content/lessons/index";
 import { WORDS } from "../content/words/index";
 import type { Db } from "../src/db/connect";
 import { mistakes, studyLessons, words } from "../src/db/schema";
 import { checkLesson } from "../src/features/lessons/check";
-import type { Clip } from "../src/features/lessons/types";
 import { checkWords } from "../src/features/words/check";
-import { wordsAudio } from "./recordings";
+import { clipsOf, wordsAudio } from "./recordings";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+/** Keeps a column that the learner has changed, and takes the new one otherwise. */
+export const unlessEdited = (edited: AnyPgColumn, column: AnyPgColumn, name: string) =>
+  sql`case when ${edited} then ${column} else ${sql.raw(`excluded.${name}`)} end`;
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, "utf8")) as T;
 
@@ -23,14 +28,7 @@ export function learningRows() {
   if (problems.length > 0) {
     throw new Error(`The lessons or words have ${problems.length} errors. Run npm run content:check to see them.`);
   }
-  const timings = readJson<Record<string, { clips?: Clip[] }>>("content/audio/timings.json");
   const ipa = readJson<Record<string, string>>("content/audio/ipa.json");
-
-  const clipsOf = (audio: string, count: number): Clip[] => {
-    const clips = timings[audio]?.clips;
-    if (clips?.length !== count) throw new Error(`${audio} has no recording. Run npm run audio:make`);
-    return clips;
-  };
 
   const lessonRows = LESSONS.map(({ id, kind, dayNo, slot, title, minutes, ...body }, position) => {
     const spoken = body.exercises.filter((exercise) => exercise.say);
@@ -81,10 +79,11 @@ export async function seedLearning(tx: Tx): Promise<string> {
         position: sql`excluded.position`,
         dayNo: sql`excluded.day_no`,
         slot: sql`excluded.slot`,
-        titleEn: sql`excluded.title_en`,
-        titleBn: sql`excluded.title_bn`,
-        minutes: sql`excluded.minutes`,
-        body: sql`excluded.body`,
+        // What was changed in the chat stays as it is.
+        titleEn: unlessEdited(studyLessons.edited, studyLessons.titleEn, "title_en"),
+        titleBn: unlessEdited(studyLessons.edited, studyLessons.titleBn, "title_bn"),
+        minutes: unlessEdited(studyLessons.edited, studyLessons.minutes, "minutes"),
+        body: unlessEdited(studyLessons.edited, studyLessons.body, "body"),
       },
     });
 
@@ -98,11 +97,11 @@ export async function seedLearning(tx: Tx): Promise<string> {
         set: {
           position: sql`excluded.position`,
           en: sql`excluded.en`,
-          bn: sql`excluded.bn`,
-          meaning: sql`excluded.meaning`,
-          example: sql`excluded.example`,
-          exampleBn: sql`excluded.example_bn`,
-          goesWith: sql`excluded.goes_with`,
+          bn: unlessEdited(words.edited, words.bn, "bn"),
+          meaning: unlessEdited(words.edited, words.meaning, "meaning"),
+          example: unlessEdited(words.edited, words.example, "example"),
+          exampleBn: unlessEdited(words.edited, words.exampleBn, "example_bn"),
+          goesWith: unlessEdited(words.edited, words.goesWith, "goes_with"),
           ipa: sql`excluded.ipa`,
           dayNo: sql`excluded.day_no`,
           audio: sql`excluded.audio`,
@@ -115,7 +114,14 @@ export async function seedLearning(tx: Tx): Promise<string> {
   const exercises = LESSONS.flatMap((lesson) => lesson.exercises.map((exercise) => `${lesson.id}/${exercise.no}`));
   await tx
     .delete(mistakes)
-    .where(and(isNotNull(mistakes.exerciseKey), sql`${mistakes.exerciseKey} <> all(${sql.param(exercises)})`));
+    .where(
+      and(
+        isNotNull(mistakes.exerciseKey),
+        // Lessons made in the chat have their own exercises.
+        not(like(mistakes.exerciseKey, "own-%")),
+        sql`${mistakes.exerciseKey} <> all(${sql.param(exercises)})`,
+      ),
+    );
 
   // A word that left the list goes, unless the learner is already learning it.
   await tx

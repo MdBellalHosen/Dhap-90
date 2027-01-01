@@ -15,14 +15,17 @@ export function QuickPractice({
   kind,
   practiceKey,
   exercises,
+  audio = null,
   start,
   back,
   children,
 }: {
   lang: Lang;
-  kind: "collocations" | "slips";
+  kind: "collocations" | "slips" | "paraphrase" | "sounds";
   practiceKey: string;
   exercises: Exercise[];
+  /** The recording that the questions play from. */
+  audio?: string | null;
   start: Text;
   back: { href: string; text: Text };
   children: React.ReactNode;
@@ -43,7 +46,7 @@ export function QuickPractice({
   if (!answers) {
     return (
       <div className="mt-6">
-        <Practice key={round} lang={lang} exercises={exercises} audio={null} onFinish={setAnswers} />
+        <Practice key={round} lang={lang} exercises={exercises} audio={audio} onFinish={setAnswers} />
       </div>
     );
   }

@@ -1,9 +1,15 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 import { TESTS } from "../content/index";
 import { DICTATION, NUMBERS } from "../content/labs/listen";
+import { SHADOWING } from "../content/labs/shadowing";
+import { SOUNDS, STRESS } from "../content/labs/sounds";
 import { LESSONS } from "../content/lessons/index";
+import { EXAMINER_AUDIO, EXAMINER_LINES, EXAMINER_VOICE } from "../content/prompts/examiner";
+import { PROMPTS } from "../content/prompts/index";
 import { WORDS } from "../content/words/index";
+import type { Clip } from "../src/features/lessons/types";
 import { scriptHash, spokenScript } from "./script-hash";
 
 /* Every recording the app needs, and a mark that changes when its words change. */
@@ -33,6 +39,16 @@ function clips(audio: string, kind: "line" | "word", voices: string[], lines: st
   ]);
   const named = Object.fromEntries(voices.map((voice, i) => [String(i), voice]));
   return { audio, hash: hashOf({ voices: named, script }), voices: named, script, clips: true };
+}
+
+let timings: Record<string, { clips?: Clip[] }> | undefined;
+
+/** Where each piece of a recording begins and ends. */
+export function clipsOf(audio: string, count: number): Clip[] {
+  timings ??= JSON.parse(readFileSync("content/audio/timings.json", "utf8")) as NonNullable<typeof timings>;
+  const clips = timings[audio]?.clips;
+  if (clips?.length !== count) throw new Error(`${audio} has no recording. Run npm run audio:make`);
+  return clips;
 }
 
 /** The file that holds the words of one day. */
@@ -80,6 +96,24 @@ export function allRecordings(): Recording[] {
     ),
   );
 
+  const spoken = [
+    ...SHADOWING.map((talk) => clips(`labs/shadow-${talk.id}`, "line", [talk.voice], talk.lines.map(([en]) => en))),
+    // Inside a sentence the voice says short words more clearly than alone.
+    ...SOUNDS.map((set) =>
+      clips(`labs/sounds-${set.id}`, "line", ["bf_emma"], set.pairs.flat().map((word) => `Say ${word} again.`)),
+    ),
+    clips("labs/stress", "word", ["bf_emma"], STRESS.map((one) => one.word)),
+  ];
+
+  const speaking = [
+    clips(EXAMINER_AUDIO, "line", [EXAMINER_VOICE], Object.values(EXAMINER_LINES)),
+    ...PROMPTS.flatMap(({ audio, body }) =>
+      audio && body.kind !== "writing"
+        ? [clips(audio, "line", [EXAMINER_VOICE], body.questions.map((question) => question.en))]
+        : [],
+    ),
+  ];
+
   const days = [...new Set(WORDS.map((word) => word.dayNo))];
   const words = days.map((dayNo) =>
     clips(
@@ -92,5 +126,5 @@ export function allRecordings(): Recording[] {
     ),
   );
 
-  return [...tests, { audio: "sound-check", hash: hashOf(soundCheck), ...soundCheck }, ...lessons, ...labs, ...words];
+  return [...tests, { audio: "sound-check", hash: hashOf(soundCheck), ...soundCheck }, ...lessons, ...labs, ...spoken, ...speaking, ...words];
 }

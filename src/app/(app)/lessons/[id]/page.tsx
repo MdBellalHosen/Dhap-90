@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Bi } from "@/components/bi";
+import { aiReady } from "@/features/ai/routes";
 import { LessonView } from "@/features/lessons/lesson-view";
-import { getLesson, getLessons, getSubmission } from "@/features/lessons/queries";
+import { getLesson, getLessons } from "@/features/lessons/queries";
 import { nextPlace, type Place } from "@/features/plan/places";
 import { getPlan } from "@/features/plan/queries";
+import { getPrompt } from "@/features/prompts/queries";
 import { getResults } from "@/features/results/queries";
+import { getLessonWork } from "@/features/scoring/queries";
 import { requireUser } from "@/lib/auth/session";
 import { num, pick } from "@/lib/i18n";
 import { getLang } from "@/lib/prefs";
@@ -21,15 +24,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LessonPage({ params }: Props) {
   const user = await requireUser();
   const { id } = await params;
-  const [lang, lesson, all, plan, results, submission] = await Promise.all([
+  const [lang, lesson, all, plan, results, { work }] = await Promise.all([
     getLang(),
     getLesson(id),
     getLessons(),
     getPlan(user.id),
     getResults(user.id, "lesson"),
-    getSubmission(user.id, id),
+    getLessonWork(user.id, id),
   ]);
   if (!lesson) notFound();
+  const exam = lesson.prompt ? await getPrompt(lesson.prompt) : null;
   const result = results.get(lesson.id);
   const day = lesson.dayNo !== null ? plan[lesson.dayNo - 1] : undefined;
 
@@ -55,7 +59,24 @@ export default async function LessonPage({ params }: Props) {
           <Bi lang={lang} text={lesson.why} />
         </p>
       )}
-      <LessonView key={lesson.id} lang={lang} lesson={lesson} saved={submission?.text ?? ""} next={next()} />
+      <LessonView
+        key={lesson.id}
+        lang={lang}
+        lesson={lesson}
+        saved={lesson.task?.mode === "write" ? (work?.text ?? "") : ""}
+        work={work}
+        ready={aiReady()}
+        exam={
+          exam && {
+            href: `/${exam.skill}/${exam.id}`,
+            text:
+              exam.skill === "writing"
+                ? { en: `Now an exam task: ${exam.title.en}`, bn: `এবার পরীক্ষার task: ${exam.title.bn}` }
+                : { en: `Now with the examiner: ${exam.title.en}`, bn: `এবার examiner-এর সাথে: ${exam.title.bn}` },
+          }
+        }
+        next={next()}
+      />
     </div>
   );
 

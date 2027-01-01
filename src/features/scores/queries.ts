@@ -33,7 +33,10 @@ export const getScores = cache(async (userId: number): Promise<Score[]> => {
   const zone = process.env.APP_TIMEZONE?.trim() || "Asia/Dhaka";
 
   const app = finished.flatMap((attempt): Score[] =>
-    attempt.mode === "test" && attempt.max === 40 && (attempt.paper === "listening" || attempt.paper === "reading")
+    attempt.mode === "test" &&
+    (((attempt.paper === "listening" || attempt.paper === "reading") && attempt.max === 40) ||
+      // Writing and Speaking have a band only when the whole paper was scored.
+      ((attempt.paper === "writing" || attempt.paper === "speaking") && attempt.band !== null))
       ? [
           {
             key: `app-${attempt.id}`,

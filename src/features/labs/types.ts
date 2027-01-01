@@ -1,3 +1,4 @@
+import type { Exercise } from "@/features/lessons/types";
 import type { Text } from "@/lib/i18n";
 
 /** A short set of recordings to write down. */
@@ -29,3 +30,34 @@ export type SpeedText = {
 /** Words that belong together: "make a decision", never "do a decision". */
 export type Collocation = { text: string; bn: string; gap: string; wrong: string[]; example: string };
 export type CollocationTopic = { id: string; title: Text; items: Collocation[] };
+
+/** One sentence said in other words. */
+export type ParaphraseSet = {
+  id: string;
+  level: string;
+  title: Text;
+  /** What this set teaches, with an example. */
+  rule: Text;
+  exercises: Exercise[];
+  /** Sentences to say again in one's own words, each with one good answer. */
+  free: { from: string; to: string }[];
+};
+
+/** A Bangla sentence, and the way to its English. */
+export type BanglaSentence = { bn: string; steps: Text[]; accepted: string[] };
+export type BanglaSet = { id: string; level: string; title: Text; items: BanglaSentence[] };
+
+/** Two sounds that Bangla speakers mix up. */
+export type SoundSet = {
+  id: string;
+  title: Text;
+  /** How the mouth makes each of them. */
+  how: { sound: string; text: Text }[];
+  pairs: [string, string][];
+};
+export type StressWord = { word: string; /** Syllables, the strong one in capitals: pho TO gra pher */ parts: string[]; strong: number; bn: string };
+
+export type ShadowTalk = { id: string; level: string; title: Text; voice: string; lines: [en: string, bn: string][] };
+
+export type Idea = { point: Text; because: Text; example: Text };
+export type IdeaTopic = { topic: string; question: string; yes: Idea[]; no: Idea[]; words: [en: string, bn: string][] };

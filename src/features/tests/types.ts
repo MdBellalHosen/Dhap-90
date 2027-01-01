@@ -11,7 +11,10 @@ export type ExamSkill = "listening" | "reading" | "writing" | "speaking";
 export type LogSkill = ExamSkill | "grammar";
 
 /** Which questions one sitting covers. */
-export type Paper = "listening" | "reading" | "placement" | "drill";
+export type Paper = ExamSkill | "placement" | "drill";
+
+/** Papers with right and wrong answers. */
+export type QuestionPaper = Exclude<Paper, "writing" | "speaking">;
 
 export type Mode = "test" | "practice";
 
@@ -50,7 +53,7 @@ export type Layout =
   | { kind: "text"; paragraphs: string[] }
   | { kind: "list"; figure?: FigureId };
 
-export type FigureId = "ashmere-park" | "harbour-museum" | "drip-irrigation";
+export type FigureId = "ashmere-park" | "harbour-museum" | "drip-irrigation" | "westbrook-college";
 
 export type Question = {
   number: number;
@@ -95,11 +98,15 @@ export type ListeningSection = SectionBase & {
 export type LanguageSection = SectionBase & { skill: "language" };
 export type TestSection = ReadingSection | ListeningSection | LanguageSection;
 
-export type TestKind = "full" | "weekly" | "placement" | "drill";
+/** "bank" holds single writing and speaking tasks taken on their own. */
+export type TestKind = "full" | "weekly" | "placement" | "drill" | "bank";
 
 export type Test = {
   id: string;
   kind: TestKind;
   title: Text;
   sections: TestSection[];
+  /** Ids of its tasks in content/prompts. */
+  writing?: string[];
+  speaking?: string[];
 };

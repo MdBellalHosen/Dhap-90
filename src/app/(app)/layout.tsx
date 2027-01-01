@@ -1,5 +1,6 @@
 import { LanguageSwitch } from "@/components/language-switch";
 import { Nav } from "@/components/nav";
+import { ChatPanel } from "@/features/chat/panel";
 import { countDue } from "@/features/mistakes/queries";
 import { countWordsDue } from "@/features/words/queries";
 import { requireUser } from "@/lib/auth/session";
@@ -17,7 +18,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       >
         {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
       </a>
-      <Nav lang={lang} due={{ words, mistakes }} />
+      <Nav lang={lang} due={{ words, mistakes }} hidden={user.settings.hidden ?? []} />
       <div className="px-4 pb-28 md:px-0 md:pb-16">
         <header className="flex items-center justify-between gap-4 py-4 md:justify-end">
           <span className="text-xl font-bold md:hidden">{lang === "bn" ? "ধাপ ৯০" : "Dhap 90"}</span>
@@ -27,6 +28,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           {children}
         </main>
       </div>
+      <ChatPanel lang={lang} />
     </div>
   );
 }

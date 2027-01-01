@@ -1,8 +1,6 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
-
-import { and, count, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, count, eq, isNull } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { z } from "zod";
 
@@ -15,9 +13,9 @@ import { appToday } from "@/lib/dates";
 
 import { MOST_ROWS, readWords } from "./csv";
 import { formsOf } from "./forms";
+import { insertOwn, ownInput } from "./own";
 import { getLookupList, getWordsById } from "./queries";
 import { afterWord, firstReview } from "./schedule";
-import { PARTS_OF_SPEECH } from "./types";
 
 const wordIdInput = z.string().min(1).max(80);
 
@@ -112,41 +110,6 @@ export async function setKnown(form: FormData): Promise<void> {
   refresh();
 }
 
-const ownInput = z.object({
-  en: z.string().trim().min(1).max(60).regex(/[a-z]/i),
-  bn: z.string().trim().min(1).max(120),
-  pos: z.enum(PARTS_OF_SPEECH).catch("phr"),
-  meaning: z.string().trim().max(200).catch(""),
-  example: z.string().trim().max(300).catch(""),
-  exampleBn: z.string().trim().max(300).catch(""),
-  source: z.string().trim().max(100).catch(""),
-});
-
-type OwnWord = z.infer<typeof ownInput>;
-
-/** Returns how many were new. The same word with the same meaning is not added twice. */
-async function insertOwn(userId: number, list: OwnWord[]): Promise<number> {
-  const today = appToday();
-  return getDb().transaction(async (tx) => {
-    const there = await tx
-      .select({ en: words.en })
-      .from(words)
-      .where(and(eq(words.userId, userId), inArray(sql`lower(${words.en})`, list.map((one) => one.en.toLowerCase()))));
-    const known = new Set(there.map((one) => one.en.toLowerCase()));
-    const rows = list.filter((one) => {
-      const key = one.en.toLowerCase();
-      if (known.has(key)) return false;
-      known.add(key);
-      return true;
-    });
-    if (rows.length === 0) return 0;
-    const values = rows.map((one) => ({ ...one, id: `own-${randomUUID()}`, userId }));
-    await tx.insert(words).values(values);
-    await tx.insert(wordReviews).values(values.map((one) => ({ userId, wordId: one.id, ...firstReview(today) })));
-    return rows.length;
-  });
-}
-
 export async function addWord(_previous: FormState, form: FormData): Promise<FormState> {
   const user = await requireUser();
   const input = ownInput.safeParse(Object.fromEntries(form));
@@ -158,7 +121,7 @@ export async function addWord(_previous: FormState, form: FormData): Promise<For
       },
     };
   }
-  const added = await insertOwn(user.id, [input.data]);
+  const added = (await getDb().transaction((tx) => insertOwn(tx, user.id, [input.data]))).length;
   refresh();
   return added > 0
     ? { saved: true }
@@ -190,7 +153,8 @@ export async function importWords(_previous: ImportState, form: FormData): Promi
       error: { en: `One file can hold ${MOST_ROWS} words at most.`, bn: "এক file-এ সর্বোচ্চ ৫০০টা শব্দ রাখা যায়।" },
     };
   }
-  const added = await insertOwn(user.id, list.map((one) => ({ ...one, source: "" })));
+  const rows = list.map((one) => ({ ...one, source: "" }));
+  const added = (await getDb().transaction((tx) => insertOwn(tx, user.id, rows))).length;
   refresh();
   return { added, same: list.length - added, skipped };
 }
@@ -238,5 +202,6 @@ const fromText = ownInput.pick({ en: true, bn: true, source: true, example: true
 /** A word from a passage that is not in the list, with the learner's own meaning. */
 export async function addFromText(input: { en: string; bn: string; source: string; example: string }): Promise<void> {
   const user = await requireUser();
-  await insertOwn(user.id, [{ ...fromText.parse(input), pos: "phr", meaning: "", exampleBn: "" }]);
+  const word = { ...fromText.parse(input), pos: "phr" as const, meaning: "", exampleBn: "" };
+  await getDb().transaction((tx) => insertOwn(tx, user.id, [word]));
 }

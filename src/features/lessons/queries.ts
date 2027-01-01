@@ -1,10 +1,10 @@
 import "server-only";
 
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import { cache } from "react";
 
 import { getDb } from "@/db";
-import { studyLessons, submissions } from "@/db/schema";
+import { studyLessons } from "@/db/schema";
 
 import type { Lesson } from "./types";
 
@@ -21,14 +21,15 @@ export const getLessons = cache(async () => {
       minutes: studyLessons.minutes,
     })
     .from(studyLessons)
-    .orderBy(asc(studyLessons.position));
+    .where(isNull(studyLessons.archivedAt))
+    .orderBy(asc(studyLessons.position), asc(studyLessons.id));
   return rows.map(({ titleEn, titleBn, ...row }) => ({ ...row, title: { en: titleEn, bn: titleBn } }));
 });
 
 export type LessonSummary = Awaited<ReturnType<typeof getLessons>>[number];
 
 export const getLesson = cache(async (id: string): Promise<Lesson | null> => {
-  const [row] = await getDb().select().from(studyLessons).where(eq(studyLessons.id, id));
+  const [row] = await getDb().select().from(studyLessons).where(and(eq(studyLessons.id, id), isNull(studyLessons.archivedAt)));
   if (!row) return null;
   const { body, titleEn, titleBn, kind, dayNo, slot, minutes } = row;
   return { ...body, id, kind, dayNo, slot, minutes, title: { en: titleEn, bn: titleBn } };
@@ -44,11 +45,3 @@ export const getSlips = cache(async () => {
     .filter((row) => row.body.slips.length > 0)
     .map((row) => ({ id: row.id, title: { en: row.titleEn, bn: row.titleBn }, slips: row.body.slips }));
 });
-
-export async function getSubmission(userId: number, lessonId: string) {
-  const [row] = await getDb()
-    .select()
-    .from(submissions)
-    .where(and(eq(submissions.userId, userId), eq(submissions.lessonId, lessonId)));
-  return row ?? null;
-}

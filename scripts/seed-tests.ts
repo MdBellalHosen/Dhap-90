@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 
-import { and, eq, inArray, notExists, notInArray, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, like, ne, not, notExists, notInArray, sql } from "drizzle-orm";
 
 import { TESTS } from "../content/index";
 import type { Db } from "../src/db/connect";
 import { answers, attempts, bandTables, mistakes, questionGroups, questions, tests, testSections } from "../src/db/schema";
 import { BAND_ROWS } from "../src/features/tests/bands";
 import { checkTest } from "../src/features/tests/check";
+import { testRows } from "../src/features/tests/rows";
+import { unlessEdited } from "./seed-learning";
+import { checkTestPrompts } from "./seed-prompts";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 
@@ -15,72 +18,20 @@ const timings = JSON.parse(readFileSync("content/audio/timings.json", "utf8")) a
   { seconds: number; starts: (number | null)[] }
 >;
 
-export function testRows() {
-  const problems = TESTS.flatMap(checkTest).filter((problem) => problem.level === "error");
+function allRows() {
+  const problems = [
+    ...TESTS.flatMap(checkTest).filter((problem) => problem.level === "error"),
+    ...checkTestPrompts(TESTS),
+  ];
   if (problems.length > 0) {
     throw new Error(`The tests have ${problems.length} errors. Run npm run content:check to see them.`);
   }
-
-  const sectionRows: (typeof testSections.$inferInsert)[] = [];
-  const groupRows: (typeof questionGroups.$inferInsert)[] = [];
-  const questionRows: (typeof questions.$inferInsert)[] = [];
-
-  for (const test of TESTS) {
-    for (const [i, section] of test.sections.entries()) {
-      const sectionId = `${test.id}/${section.skill}-${section.partNo}`;
-      const listening = section.skill === "listening" ? section : null;
-      const timing = listening ? timings[listening.audio] : undefined;
-      if (listening && !timing) throw new Error(`${listening.audio} has no recording. Run npm run audio:make`);
-      sectionRows.push({
-        id: sectionId,
-        testId: test.id,
-        position: i,
-        skill: section.skill,
-        partNo: section.partNo,
-        title: section.title,
-        passage: section.skill === "reading" ? section.passage : null,
-        audio: listening?.audio ?? null,
-        audioSeconds: timing?.seconds ?? null,
-        speakers: listening
-          ? Object.fromEntries(Object.entries(listening.speakers).map(([key, speaker]) => [key, speaker.name]))
-          : null,
-        script: listening?.script ?? null,
-        starts: timing?.starts ?? null,
-      });
-      for (const [j, group] of section.groups.entries()) {
-        const groupId = `${sectionId}/${j + 1}`;
-        groupRows.push({
-          id: groupId,
-          sectionId,
-          position: j,
-          type: group.type,
-          instruction: group.instruction,
-          wordLimit: group.limit ?? null,
-          title: group.title ?? null,
-          layout: group.layout,
-          options: group.options ?? null,
-        });
-        for (const question of group.questions) {
-          questionRows.push({
-            id: `${test.id}/${section.skill}-${question.number}`,
-            groupId,
-            number: question.number,
-            prompt: question.prompt ?? null,
-            options: question.options ?? null,
-            accepted: question.accepted,
-            evidence: question.evidence,
-            explain: question.explain,
-          });
-        }
-      }
-    }
-  }
-  return { sectionRows, groupRows, questionRows };
+  return testRows(TESTS, timings);
 }
 
 /** Adds the tests, or updates them. Attempts, answers and accepted extras are never touched. */
 export async function seedTests(tx: Tx): Promise<string> {
-  const { sectionRows, groupRows, questionRows } = testRows();
+  const { sectionRows, groupRows, questionRows } = allRows();
 
   await tx
     .insert(tests)
@@ -91,6 +42,8 @@ export async function seedTests(tx: Tx): Promise<string> {
         position,
         titleEn: test.title.en,
         titleBn: test.title.bn,
+        writing: test.writing ?? [],
+        speaking: test.speaking ?? [],
       })),
     )
     .onConflictDoUpdate({
@@ -100,6 +53,8 @@ export async function seedTests(tx: Tx): Promise<string> {
         position: sql`excluded.position`,
         titleEn: sql`excluded.title_en`,
         titleBn: sql`excluded.title_bn`,
+        writing: sql`excluded.writing`,
+        speaking: sql`excluded.speaking`,
       },
     });
 
@@ -144,11 +99,11 @@ export async function seedTests(tx: Tx): Promise<string> {
       set: {
         groupId: sql`excluded.group_id`,
         number: sql`excluded.number`,
-        prompt: sql`excluded.prompt`,
+        prompt: unlessEdited(questions.edited, questions.prompt, "prompt"),
         options: sql`excluded.options`,
-        accepted: sql`excluded.accepted`,
+        accepted: unlessEdited(questions.edited, questions.accepted, "accepted"),
         evidence: sql`excluded.evidence`,
-        explain: sql`excluded.explain`,
+        explain: unlessEdited(questions.edited, questions.explain, "explain"),
       },
     });
 
@@ -160,7 +115,11 @@ export async function seedTests(tx: Tx): Promise<string> {
 
 /** What is no longer in content/ goes, unless the learner has already answered it. */
 async function removeOld(tx: Tx, questionIds: string[], groupIds: string[], sectionIds: string[]) {
-  const old = await tx.select({ id: questions.id }).from(questions).where(notInArray(questions.id, questionIds));
+  // Tests made in the chat have ids that begin with "own-".
+  const old = await tx
+    .select({ id: questions.id })
+    .from(questions)
+    .where(and(notInArray(questions.id, questionIds), not(like(questions.id, "own-%"))));
   if (old.length > 0) {
     const ids = old.map((row) => row.id);
     const [used] = await tx
@@ -177,14 +136,18 @@ async function removeOld(tx: Tx, questionIds: string[], groupIds: string[], sect
     }
     await tx.delete(questions).where(inArray(questions.id, ids));
   }
-  await tx.delete(questionGroups).where(notInArray(questionGroups.id, groupIds));
-  await tx.delete(testSections).where(notInArray(testSections.id, sectionIds));
+  await tx
+    .delete(questionGroups)
+    .where(and(notInArray(questionGroups.id, groupIds), not(like(questionGroups.id, "own-%"))));
+  await tx.delete(testSections).where(and(notInArray(testSections.id, sectionIds), not(like(testSections.id, "own-%"))));
   await tx.delete(tests).where(
     and(
       notInArray(
         tests.id,
         TESTS.map((test) => test.id),
       ),
+      ne(tests.kind, "bank"),
+      isNull(tests.userId),
       notExists(tx.select({ id: attempts.id }).from(attempts).where(eq(attempts.testId, tests.id))),
     ),
   );

@@ -4,9 +4,22 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb } from "@/db";
-import { answers, attempts, bandTables, mistakes, questionGroups, questions, testSections, users } from "@/db/schema";
+import type { Db } from "@/db/connect";
+import {
+  answers,
+  attempts,
+  bandTables,
+  mistakes,
+  questionGroups,
+  questions,
+  submissions,
+  testSections,
+  users,
+} from "@/db/schema";
 import { firstDue } from "@/features/mistakes/schedule";
 import { tickTask } from "@/features/plan/tick";
+import { getPrompts } from "@/features/prompts/queries";
+import { wordsOf } from "@/features/scoring/rules";
 import { appToday } from "@/lib/dates";
 
 import { bandFor, type BandRow, trackFor } from "./bands";
@@ -21,6 +34,20 @@ export const progressInput = z.object({
   revision: z.number().int().min(0).max(2_000_000_000),
 });
 export type Progress = z.infer<typeof progressInput>;
+
+/** The same for Writing: the texts of the two tasks, by task number. */
+export const essayInput = progressInput.extend({
+  responses: z.record(z.string().regex(/^[12]$/), z.string().max(20_000)),
+});
+
+export const inputFor = (paper: Paper) => (paper === "writing" ? essayInput : progressInput);
+
+/** The day of the plan that a whole test belongs to. */
+export function dayOfTest(testId: string): number | null {
+  const weekly = /^weekly-(\d+)$/.exec(testId)?.[1];
+  if (weekly) return Number(weekly) * 7;
+  return { "full-1": 28, "full-2": 56, "full-3": 84, "full-4": 90 }[testId] ?? null;
+}
 
 /** Only a whole paper of 40 questions has a band. */
 function bandOf(rows: BandRow[], paper: Paper, raw: number, max: number): number | null {
@@ -40,6 +67,10 @@ export async function finishAttempt(userId: number, id: number, sent: Progress):
       .for("update");
     if (!attempt) return false;
     if (attempt.submittedAt) return true;
+    if (attempt.paper === "writing" || attempt.paper === "speaking") {
+      await handInWork(tx, attempt, sent);
+      return true;
+    }
 
     // An old tab may hand in less than another one has saved.
     const progress = sent.revision >= attempt.revision ? sent : attempt;
@@ -99,11 +130,7 @@ export async function finishAttempt(userId: number, id: number, sent: Progress):
       return true;
     }
 
-    // A whole paper of Weekly Test 3 is a task of Day 21.
-    const week = /^weekly-(\d+)$/.exec(attempt.testId)?.[1];
-    if (week && attempt.mode === "test" && !attempt.parts) {
-      await tickTask(tx, userId, Number(week) * 7, attempt.paper, true);
-    }
+    await tickTest(tx, attempt);
 
     // A blank is not a mistake to learn from: the result page shows those.
     const wrong = marked.filter((mark) => !mark.correct && mark.reason !== "blank");
@@ -135,6 +162,43 @@ export async function finishAttempt(userId: number, id: number, sent: Progress):
     }
     return true;
   });
+}
+
+type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+type AttemptRow = typeof attempts.$inferSelect;
+
+/** A whole paper under exam conditions is a task of its day: Weekly Test 3 belongs to Day 21. */
+async function tickTest(tx: Tx, attempt: AttemptRow) {
+  const day = dayOfTest(attempt.testId);
+  if (day !== null && attempt.mode === "test" && !attempt.parts) {
+    await tickTask(tx, attempt.userId, day, attempt.paper, true);
+  }
+}
+
+/** Writing and Speaking are kept as they are. The scoring comes afterwards, and may take a minute. */
+async function handInWork(tx: Tx, attempt: AttemptRow, sent: Progress) {
+  const progress = sent.revision >= attempt.revision ? sent : attempt;
+  const list = await getPrompts(tx, attempt.prompts ?? []);
+  const base = { userId: attempt.userId, attemptId: attempt.id, state: "pending" as const };
+  if (attempt.paper === "writing") {
+    const rows = list.map((prompt) => {
+      const text = progress.responses[prompt.part]?.trim() ?? "";
+      return { ...base, skill: "writing" as const, promptId: prompt.id, text, wordCount: wordsOf(text).length };
+    });
+    await tx.insert(submissions).values(rows.map((row) => (row.text ? row : { ...row, state: "none" as const })));
+  } else {
+    await tx.insert(submissions).values({ ...base, skill: "speaking", text: "", wordCount: 0 });
+  }
+  await tx
+    .update(attempts)
+    .set({
+      responses: progress.responses,
+      partSeconds: progress.partSeconds,
+      revision: progress.revision,
+      submittedAt: new Date(),
+    })
+    .where(eq(attempts.id, attempt.id));
+  await tickTest(tx, attempt);
 }
 
 /** "My answer is also right": adds or removes an accepted answer and marks every sitting again. */

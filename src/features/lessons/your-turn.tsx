@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 
 import { Bi } from "@/components/bi";
+import { type Take, useRecorder } from "@/components/use-recorder";
+import type { Work } from "@/features/scoring/queries";
 import { clock } from "@/features/tests/timing";
 import { type Lang, num, pick } from "@/lib/i18n";
 
 import { finishTask, saveText } from "./actions";
+import { TaskFeedback } from "./task-feedback";
 import type { Task } from "./types";
 
 /** Writing or speaking at the end of a lesson. The learner checks it against a list and a model. */
@@ -15,16 +18,23 @@ export function YourTurn({
   lessonId,
   task,
   saved,
+  work,
+  ready,
   onDone,
 }: {
   lang: Lang;
   lessonId: string;
   task: Task;
   saved: string;
+  /** What was handed in for this lesson before, with its feedback. */
+  work: Work | null;
+  /** An AI service is set up. */
+  ready: boolean;
   onDone: () => void;
 }) {
   const [text, setText] = useState(saved);
   const [spoken, setSpoken] = useState(false);
+  const [take, setTake] = useState<Take | null>(null);
   const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -42,6 +52,21 @@ export function YourTurn({
     });
   }
 
+  async function sendTake(one: Take) {
+    const response = await fetch(`/api/lessons/${lessonId}/recording`, {
+      method: "PUT",
+      headers: {
+        "content-type": one.blob.type || "audio/webm",
+        "x-seconds": one.seconds.toFixed(1),
+        "x-pauses": String(one.pauses),
+      },
+      body: one.blob,
+    });
+    if (!response.ok) throw new Error(String(response.status));
+  }
+  const prepare =
+    task.mode === "write" ? (enough ? () => saveText(lessonId, text) : null) : take ? () => sendTake(take) : null;
+
   return (
     <div className="grid max-w-2xl gap-6">
       <p className="text-xl font-semibold">
@@ -51,7 +76,19 @@ export function YourTurn({
       {task.mode === "write" ? (
         <WritingBox lang={lang} lessonId={lessonId} text={text} onText={setText} words={words} fewest={task.words ?? 1} />
       ) : (
-        <SpeakingBox lang={lang} prepare={task.prepare ?? 30} speak={task.speak ?? 60} onSpoken={() => setSpoken(true)} />
+        <SpeakingBox
+          lang={lang}
+          prepare={task.prepare ?? 30}
+          speak={task.speak ?? 60}
+          onSpoken={(one) => {
+            setSpoken(true);
+            setTake(one);
+          }}
+        />
+      )}
+
+      {ready && (
+        <TaskFeedback lang={lang} lessonId={lessonId} work={work} speaking={task.mode === "speak"} prepare={prepare} />
       )}
 
       <section>
@@ -170,7 +207,7 @@ function WritingBox({
 
 type Phase = "ready" | "preparing" | "speaking" | "done";
 
-/** Time to think, then time to talk. The recording stays in this browser tab. */
+/** Time to think, then time to talk. The recording stays in this browser tab until feedback is asked for. */
 function SpeakingBox({
   lang,
   prepare,
@@ -180,21 +217,15 @@ function SpeakingBox({
   lang: Lang;
   prepare: number;
   speak: number;
-  onSpoken: () => void;
+  onSpoken: (take: Take | null) => void;
 }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [left, setLeft] = useState(0);
   const [recording, setRecording] = useState<string | null>(null);
   const [silent, setSilent] = useState(false);
-  const recorder = useRef<MediaRecorder | null>(null);
+  const recorder = useRecorder();
   const ends = useRef(0);
 
-  useEffect(
-    () => () => {
-      recorder.current?.stream.getTracks().forEach((track) => track.stop());
-    },
-    [],
-  );
   useEffect(
     () => () => {
       if (recording) URL.revokeObjectURL(recording);
@@ -204,37 +235,26 @@ function SpeakingBox({
 
   async function talk() {
     setRecording(null);
-    setSilent(false);
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const pieces: Blob[] = [];
-      const machine = new MediaRecorder(stream);
-      machine.ondataavailable = (event) => pieces.push(event.data);
-      machine.onstop = () => {
-        stream.getTracks().forEach((track) => track.stop());
-        setRecording(URL.createObjectURL(new Blob(pieces, { type: machine.mimeType })));
-      };
-      machine.start();
-      recorder.current = machine;
-    } catch {
-      // No microphone, or no permission: speaking aloud with the clock still helps.
-      recorder.current = null;
-      setSilent(true);
-    }
+    // No microphone, or no permission: speaking aloud with the clock still helps.
+    const heard = await recorder.open();
+    setSilent(!heard);
+    recorder.start();
     ends.current = Date.now() + speak * 1000;
     setLeft(speak);
     setPhase("speaking");
   }
 
-  function stop() {
-    if (recorder.current?.state === "recording") recorder.current.stop();
+  async function stop() {
     setPhase("done");
-    onSpoken();
+    const take = await recorder.stop();
+    recorder.close();
+    if (take) setRecording(URL.createObjectURL(take.blob));
+    onSpoken(take);
   }
 
   const onTime = useRef<() => void>(() => undefined);
   useEffect(() => {
-    onTime.current = () => (phase === "preparing" ? void talk() : stop());
+    onTime.current = () => (phase === "preparing" ? void talk() : void stop());
   });
   useEffect(() => {
     if (phase !== "preparing" && phase !== "speaking") return;
@@ -255,8 +275,8 @@ function SpeakingBox({
         <div className="grid justify-items-start gap-3">
           <p>
             {pick(lang, {
-              en: `You have ${prepare} seconds to think and up to ${speak} seconds to speak. The recording stays on this device and is not sent anywhere.`,
-              bn: `ভাবার জন্য ${num("bn", prepare)} সেকেন্ড, বলার জন্য ${num("bn", speak)} সেকেন্ড পর্যন্ত। Recording এই device-এই থাকে, কোথাও পাঠানো হয় না।`,
+              en: `You have ${prepare} seconds to think and up to ${speak} seconds to speak. The recording stays on this device unless you ask for feedback.`,
+              bn: `ভাবার জন্য ${num("bn", prepare)} সেকেন্ড, বলার জন্য ${num("bn", speak)} সেকেন্ড পর্যন্ত। Feedback না চাইলে recording এই device-এই থাকে।`,
             })}
           </p>
           <button
@@ -285,7 +305,7 @@ function SpeakingBox({
               {pick(lang, { en: "I am ready to speak", bn: "আমি বলতে তৈরি" })}
             </button>
           ) : (
-            <button type="button" className="button button-main" onClick={stop}>
+            <button type="button" className="button button-main" onClick={() => void stop()}>
               {pick(lang, { en: "Stop", bn: "থামুন" })}
             </button>
           )}

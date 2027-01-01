@@ -11,26 +11,32 @@
 | 1 | Login, database, ৯০ দিনের plan, Today, Plan ও Settings page | তৈরি |
 | 2 | Test engine, Listening ও Reading score, placement test, Error Log, Progress, band tool | তৈরি |
 | 3 | Module 0, ৭২টা grammar lesson, ১,৪৪০টা শব্দ, প্রথম সপ্তাহের lesson, ছোট practice | তৈরি |
-| 4 | Writing ও Speaking-এর AI score, chat box | বাকি |
-| 5 | বাকি section, General Training, backup | বাকি |
+| 4 | Writing ও Speaking-এর AI score, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, ১১টা নতুন section | তৈরি |
+| 5 | বাকি section, General Training, backup, বাকি test | বাকি |
 
 এখন app-এ যা করা যায়:
 
 - **Today, Plan:** আজ কী পড়বেন, প্রতিটা কাজের lesson বা practice-এ সরাসরি link, দিন বাদ গেলে plan পিছিয়ে নেওয়া
-- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, আর প্রথম সপ্তাহের Listening, Reading, Writing ও Speaking। প্রতিটায় নিয়ম, উদাহরণ, সাধারণ ভুল, প্রশ্ন আর সাথে সাথে ব্যাখ্যা
+- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, আর সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
 - **Words:** দিনে ২০টা করে ১,৪৪০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। নিজের শব্দ যোগ, CSV import ও export
 - **Review:** আজ যেসব শব্দ, ভুল আর দুর্বল lesson আবার দেখা দরকার
 - **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ১৮টা drill
-- **Tests:** ৩০ প্রশ্নের Placement Test, সহজ Weekly Test 1, আর Full Test 1-এর Listening ও Reading। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে, জমা দিলেই score আর আনুমানিক band
+- **Writing:** ৪৯টা প্রশ্ন (chart, table, map, process আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
+- **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৩৬টা cue card আর ১৮টা Part 1 topic
+- **Tests:** ৩০ প্রশ্নের Placement Test, ৯টা Weekly Test, আর চার part-এর Full Test 1। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
+- **Chat:** যেকোনো পাতা থেকে বাংলা, English বা Banglish-এ বলুন: শব্দ যোগ, দিন বদল, নতুন lesson বা test বানানো, theme বা লক্ষ্য বদলানো। প্রতিটা বদল **Undo** করা যায়। প্রশ্নের পাশে **Explain this** চাপলে বুঝিয়ে দেয়
+- **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation, Shadowing, Chart Lab, Idea Bank, Model Answers
+- **AI ও পরিবর্তন:** কোন AI কতটা ব্যবহার হয়েছে, chat-এ কী কী বদলেছে, আর জানা band-এর essay দিয়ে AI-কে মেপে দেখা (Calibration)
 - **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন। যেকোনো শব্দ বেছে নিলে তার অর্থ
 - **Mistakes:** lesson, drill ও test-এর প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
 - **Progress, Bands and target, Book scores:** band-এর হিসাব, লক্ষ্যের হিসাব, নিজের বইয়ের test-এর score
 
 এখনও নেই:
 
-- Writing ও Speaking-এর AI score, আর chat box (Phase 4)। প্রথম সপ্তাহের লেখা আর বলার কাজ নিজে তালিকা ও নমুনা উত্তরের সাথে মেলাতে হয়। বলা কথার recording শুধু আপনার device-এ থাকে।
-- সপ্তাহ ২ থেকে Writing ও Speaking-এর lesson। Grammar, শব্দ, Listening আর Reading-এর কাজ app-এই আছে।
-- Weekly Test 2 থেকে 9, আর Full Test 2 থেকে। Test শেষ হয়ে গেলে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
+- Weekly Test 9, 10 ও 11-এর Listening ও Reading (Writing ও Speaking আছে), আর Full Test 2, 3, 4। ওই দিনগুলোতে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
+- General Training, ২৫ ও ৫০ মিনিটের ছোট mock, backup, আর আরও পাঁচটা ছোট section (Phase 5)।
+
+**AI-এর অংশ আসল key দিয়ে এখনও পরীক্ষা করা হয়নি।** Code পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা ঠিক উত্তর, ভুল উত্তর, ব্যস্ত থাকা আর বন্ধ থাকা সব অভিনয় করে। আসল AI কত ভালো বিচার করে তা আপনার key বসানোর পরই দেখা যাবে। তাই প্রথমে **Calibration** করে নেওয়া ভালো।
 
 **Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে, কিন্তু কোনো শিক্ষক এখনও দেখেননি। কিছু ভুল মনে হলে সেটা হতে পারে। কণ্ঠগুলো computer-এর।
 
@@ -70,13 +76,14 @@
 | Hosting | Vercel Hobby |
 | Listening ও শব্দের audio | Kokoro TTS দিয়ে একবার বানানো MP3, repo-র ভেতরে |
 | উচ্চারণের চিহ্ন (IPA) | eSpeak NG দিয়ে একবার বানানো |
-| পরে যোগ হবে | Gemini ও Groq (AI score, chat), Vercel Blob (নিজের speaking recording) |
+| AI score ও chat | Gemini (free plan), ব্যস্ত থাকলে Groq, তারপর OpenRouter |
+| নিজের speaking recording | Neon database-এ, অন্য কোনো service লাগে না |
 
 ## যা লাগবে
 
 - Node.js 22 বা নতুন
 - Git
-- Free account: [Vercel](https://vercel.com) ও [Neon](https://neon.com)
+- Free account: [Vercel](https://vercel.com), [Neon](https://neon.com) আর AI-এর জন্য [Google AI Studio](https://aistudio.google.com)
 
 ## নিজের PC-তে চালানো
 
@@ -131,15 +138,27 @@ Browser-এ http://localhost:3000 খুলুন।
 | `SESSION_SECRET` | কমপক্ষে ৩২ অক্ষরের random লেখা |
 | `DATABASE_URL` | Neon-এর **Connect** থেকে connection string |
 | `APP_TIMEZONE` | `Asia/Dhaka`, নতুন দিন কখন শুরু হবে তা ঠিক করে |
+| `GEMINI_API_KEY` | Writing ও Speaking-এর score আর chat-এর জন্য। না দিলে app চলে, শুধু AI বন্ধ থাকে |
+| `GROQ_API_KEY` | ইচ্ছা হলে। Gemini ব্যস্ত থাকলে এটা কাজ করে |
+| `OPENROUTER_API_KEY` | ইচ্ছা হলে। সবার শেষে জিজ্ঞেস করা হয় |
+| `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL` | ইচ্ছা হলে। কোনো model বন্ধ হয়ে গেলে নতুন নাম এখানে, comma দিয়ে একাধিক |
 
 `.env.local` কখনও GitHub-এ দেবেন না। `.gitignore`-এ এটা বাদ দেওয়া আছে।
+
+### Free AI key নেওয়া
+
+1. [Google AI Studio](https://aistudio.google.com)-তে Google account দিয়ে ঢুকে **Get API key** থেকে একটা key বানান। Card লাগে না। বয়স ১৮ বা বেশি হতে হয়।
+2. Key-টা `.env.local`-এ `GEMINI_API_KEY=`-এর পরে, আর Vercel-এর **Environment Variables**-এ বসান। তারপর redeploy।
+3. ইচ্ছা হলে [Groq](https://console.groq.com) আর [OpenRouter](https://openrouter.ai) থেকেও একই ভাবে। Groq বাংলাদেশ থেকে চলে কিনা আমরা যাচাই করতে পারিনি।
+
+Key কাউকে দেখাবেন না, chat-এও লিখবেন না। **Free plan-এ Google আপনার লেখা আর কথা নিজের product ভালো করতে ব্যবহার করতে পারে**, তাই essay বা speaking-এ ব্যক্তিগত গোপন কথা রাখবেন না।
 
 ## Vercel-এ live করা
 
 1. Neon-এ নতুন project খুলে connection string নিন।
 2. নিজের PC-র `.env.local`-এ সেই `DATABASE_URL` বসিয়ে `npm run db:migrate` ও `npm run db:seed` চালান।
 3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
-4. **Environment Variables**-এ ওপরের পাঁচটা মান বসান।
+4. **Environment Variables**-এ ওপরের প্রথম পাঁচটা মান আর `GEMINI_API_KEY` বসান।
 5. Deploy করুন, তারপর live link-এ login করুন।
 6. Vercel-এর **Settings → Functions**-এ function-এর region আর Neon project-এর region কাছাকাছি রাখুন (বাংলাদেশ থেকে দুটোই Singapore ভালো)। দূরে থাকলে page আর score আসতে দেরি হয়।
 
@@ -151,13 +170,13 @@ App live থাকলে **আগে database আপডেট করুন, ত�
 
 ```bash
 git fetch
-git checkout phase-3-lessons
+git checkout phase-4-ai
 npm install
 npm run db:migrate
 npm run db:seed
 ```
 
-এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan, lesson, শব্দ আর test নতুন হয়; আপনার progress, উত্তর, score, review আর নিজের শব্দ থেকে যায়।
+এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan, lesson, শব্দ আর test নতুন হয়; আপনার progress, উত্তর, score, recording, review, নিজের শব্দ আর chat-এ বদলানো সবকিছু থেকে যায়।
 
 ### Email বা password বদলানো
 
@@ -178,7 +197,7 @@ npm run db:seed
 |---|---|
 | `npm run dev` | নিজের PC-তে চালানো |
 | `npm run build` | Production build |
-| `npm test` | Login, plan, marking, band, শব্দ ও content-এর test |
+| `npm test` | Login, plan, marking, band, AI-এর নিয়ম, শব্দ ও content-এর test |
 | `npm run typecheck` | TypeScript-এর ভুল ধরা |
 | `npm run lint` | Code-এর নিয়ম দেখা |
 | `npm run admin:hash` | Password-এর hash |
@@ -194,13 +213,14 @@ npm run db:seed
 ```
 Dhap-90/
   content/
-    lessons/          Module 0, ৭২টা grammar lesson, প্রথম সপ্তাহের skill lesson
+    lessons/          Module 0, ৭২টা grammar lesson, ৬৮টা skill lesson
     words/            ১,৪৪০টা শব্দ, সপ্তাহ ধরে
-    labs/             dictation, সংখ্যা, দ্রুত পড়া, collocation
+    labs/             dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, idea
+    prompts/          Writing-এর প্রশ্ন, cue card, নমুনা উত্তর
     tests/, drills/   passage, script, প্রশ্ন, উত্তর, ব্যাখ্যা
     audio/            recording-এর সময় আর IPA
   drizzle/            database migration
-  public/audio/       Listening আর শব্দের MP3
+  public/audio/       Listening, examiner আর শব্দের MP3
   scripts/            migrate, seed, admin-hash, content-check, audio
   src/
     app/              page আর login
@@ -210,7 +230,11 @@ Dhap-90/
       plan/           ৯০ দিনের curriculum, schedule-এর নিয়ম, কোন কাজ কোথায়
       lessons/        lesson-এর পাতা, প্রশ্ন, উত্তর মেলানো
       words/          শেখা, review, CSV, শব্দের অর্থ দেখা
-      labs/           dictation, দ্রুত পড়া, collocation
+      labs/           dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing
+      ai/             কোন AI-কে কখন জিজ্ঞেস করা হয়, ব্যর্থ হলে কী হয়
+      scoring/        Writing ও Speaking-এর band-এর নিয়ম, feedback, calibration
+      prompts/        প্রশ্ন, chart আঁকা, interview-এর ধাপ
+      chat/           chat-এর action, Undo
       results/        practice-এর ফল
       tests/          marking, band, পরীক্ষার পর্দা (player/), ফল (result/)
       mistakes/       Error Log
@@ -226,6 +250,10 @@ Dhap-90/
 - **শব্দ:** `content/words/week-XX.ts`-এ এক লাইনে একটা শব্দ: `word|part of speech|বাংলা|English অর্থ|উদাহরণ|উদাহরণের বাংলা|একসাথে বসা শব্দ`। তারপর `npm run ipa:make`, `npm run audio:make`, `npm run content:check`, `npm run db:seed`।
 - **Grammar lesson:** `content/lessons/grammar-XX.ts`। প্রশ্ন লেখার নিয়ম `content/lessons/format.ts`-এর শুরুতে।
 - App-এর ভেতর থেকে নিজের শব্দ যোগ করতে এসব লাগে না: **Words** পাতাতেই করা যায়।
+
+## Writing-এর প্রশ্ন বা cue card যোগ করা
+
+`content/prompts/`-এ আগেরগুলো দেখে লিখুন। Speaking হলে `npm run audio:make`, তারপর `npm run content:check` আর `npm run db:seed`। AI-কে দেওয়া নির্দেশ আছে `src/features/scoring/instructions.ts`-এ; সেটা বদলালে `RULES`-এর নামও বদলান আর Calibration আবার করুন।
 
 ## নতুন test যোগ করা
 
@@ -244,8 +272,11 @@ Dhap-90/
 |---|---|
 | [Vercel Hobby](https://vercel.com/docs/plans/hobby) | মাসে 100 GB transfer, 1M function call |
 | [Neon](https://neon.com/pricing) | Project প্রতি 1 GB, মাসে 100 CU-hour |
+| [Gemini](https://aistudio.google.com) | `gemini-4-hydrogen` ও `gemini-3.8-flash` free plan-এ আছে। দিনে কতবার, সেটা নিজের AI Studio account-এ দেখা যায় |
+| [Groq](https://console.groq.com/docs/rate-limits) | মিনিটে 10, দিনে 100 request |
+| [OpenRouter](https://openrouter.ai/docs/faq) | মিনিটে 20, দিনে 50 request |
 
-Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণিজ্যিক** ব্যবহারের জন্য।
+Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণিজ্যিক** ব্যবহারের জন্য। AI-এর free plan-এ card যোগ না করলে bill আসার সুযোগ নেই।
 
 ## সমস্যা হলে
 
@@ -257,7 +288,10 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | Listening-এ "The browser paused the sound" | **Continue the recording** চাপুন। Page refresh করলে browser শব্দ আটকায় |
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
 | ঠিক উত্তরকে ভুল ধরেছে | **My answer is also right** চাপুন (test-এ Result page-এ, lesson-এ প্রশ্নের নিচে) |
-| Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
+| Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। Lesson-এ অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
+| Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় দেখুন কী হয়েছে, একটু পরে আবার score চান |
+| "There is no such model any more" | `GEMINI_MODEL`-এ AI Studio-তে দেখানো নতুন free model-এর নাম বসিয়ে redeploy |
+| Database-এর জায়গা ফুরাচ্ছে | **Speaking** পাতা থেকে পুরোনো sound মুছুন, লেখা আর score থেকে যাবে |
 | "Too many wrong tries" | ৫ বার ভুল হলে ১৫ মিনিট বন্ধ থাকে, অপেক্ষা করুন |
 | প্রথম page খুলতে দেরি | Neon ঘুম থেকে জাগছে, আবার চেষ্টা করুন |
 
