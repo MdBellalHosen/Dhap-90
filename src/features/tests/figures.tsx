@@ -10,7 +10,7 @@ const TITLES: Record<FigureId, string> = {
   "westbrook-college":
     "Map of Westbrook College. The main gate is at the bottom, in the middle. From the gate a path runs north to a fountain. At the fountain one path goes west and one goes east. The main building stands north of the fountain. A is on the west side of the first path, between the gate and the fountain. B is on the east side of the first path, between the gate and the fountain. C is at the far end of the west path. D is on the north side of the west path, half way along. E is north of the main building. F is on the north side of the east path. The sports field is on the south side of the east path. G is at the far end of the east path.",
   "kingsmoor-farm":
-    "Plan of Kingsmoor Farm. The gate is at the bottom, in the middle. From the gate a path runs north to a pond in the centre. A is a small building on the left of this path. B is a building on the right of it, opposite A. C is a long building on the west side of the pond, close to the water. D is in the corner at the top on the left, with a garden. E is a large building behind the pond, at the top in the middle. F is on the east side of the pond, close to the water. G is in the corner at the top on the right. A fence with a small gate in it runs down the east side, and H is behind this fence.",
+    "Plan of Kingsmoor Farm. The gate is at the bottom, in the middle. From the gate a path runs north to a pond in the centre. C is a small building on the left of this path. F is a building on the right of it, opposite C. A is a long building on the west side of the pond, close to the water. G is in the corner at the top on the left, with a garden. B is a large building behind the pond, at the top in the middle. D is on the east side of the pond, close to the water. E is in the corner at the top on the right. A fence with a small gate in it runs down the east side, and H is behind this fence.",
   "drip-irrigation":
     "Diagram of a drip system. 1 is a container on a platform about two metres high. Water leaves it through 2, a small box on the pipe. 3 is the pipe that runs along the edge of the field. Narrow tubes lead off it between the plants. 4 is a small hole in a tube beside a plant, with a drop of water coming out.",
 };
@@ -166,13 +166,13 @@ function Farm() {
       <Label x={524} y={386} anchor="start">Fence</Label>
       <path d="M262 410 H286 M314 410 H338" className="stroke-ink" strokeWidth="6" strokeLinecap="round" />
       <Label x={300} y={432}>Gate</Label>
-      <Spot x={233} y={345}>A</Spot>
-      <Spot x={367} y={345}>B</Spot>
-      <Spot x={167} y={224}>C</Spot>
-      <Spot x={92} y={70}>D</Spot>
-      <Spot x={300} y={89}>E</Spot>
-      <Spot x={431} y={193}>F</Spot>
-      <Spot x={466} y={68}>G</Spot>
+      <Spot x={233} y={345}>C</Spot>
+      <Spot x={367} y={345}>F</Spot>
+      <Spot x={167} y={224}>A</Spot>
+      <Spot x={92} y={70}>G</Spot>
+      <Spot x={300} y={89}>B</Spot>
+      <Spot x={431} y={193}>D</Spot>
+      <Spot x={466} y={68}>E</Spot>
       <Spot x={566} y={232}>H</Spot>
     </svg>
   );

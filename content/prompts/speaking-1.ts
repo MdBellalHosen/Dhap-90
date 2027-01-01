@@ -129,7 +129,7 @@ Let's talk about helping. Who helps you when you have a problem? | সাহা�
 What did you do to help at home as a child? | ছোটবেলায় বাড়িতে কী সাহায্য করতেন?
 Is it easy for you to ask for help? | সাহায্য চাওয়া কি আপনার পক্ষে সহজ?
 Have you helped anybody this week? | এই সপ্তাহে কাউকে সাহায্য করেছেন?`),
-  topic("computers", "technology", ["Computers", "Computer"], `
+  topic("computers", "technology", ["Computers", "কম্পিউটার"], `
 Let's talk about computers. What was the first computer that you used? | Computer নিয়ে কথা বলি। প্রথম কোন computer ব্যবহার করেছিলেন?
 What do you mostly do on a computer now? | এখন computer-এ বেশির ভাগ কী করেন?
 Do you get tired when you look at a screen for a long time? | অনেকক্ষণ screen-এ তাকালে কি ক্লান্ত লাগে?

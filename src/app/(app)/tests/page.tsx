@@ -9,7 +9,7 @@ import { StartWork } from "@/features/prompts/start";
 import { bandRange } from "@/features/scoring/feedback-view";
 import { discardAttempt } from "@/features/tests/actions";
 import { paperName, partsName, SKILL_NAMES, TRACK_NAMES } from "@/features/tests/labels";
-import { lastOf, mockBand, nextPaper, PAPERS, versionOf } from "@/features/tests/mock";
+import { isShown, lastOf, mockBand, nextPaper, PAPERS, versionOf } from "@/features/tests/mock";
 import { type FinishedAttempt, getFinished, getTests, getUnfinished, type TestSummary } from "@/features/tests/queries";
 import { StartButton } from "@/features/tests/start-button";
 import { secondsAllowed } from "@/features/tests/timing";
@@ -357,7 +357,7 @@ function Paper({
   const work = paper === "writing" || paper === "speaking";
   const version = versionOf(test, paper, exam);
   const general = version === "general";
-  const sections = test.sections.filter((section) => section.skill === paper && (section.exam === "general") === general);
+  const sections = test.sections.filter((section) => section.skill === paper && isShown(test, section, exam));
   const tasks = general ? test.writingGeneral : test.writing;
   const questions = sections.reduce((sum, section) => sum + section.questions, 0);
   const minutes = Math.round((secondsAllowed(paper, "test", sections) ?? 0) / 60);

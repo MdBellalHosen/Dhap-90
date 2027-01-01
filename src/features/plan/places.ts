@@ -9,9 +9,6 @@ import type { PlanTask } from "./types";
 
 export type Place = { href: string; text: Text };
 
-/** Test days from Day 14 on whose four papers are all in the app. A unit test compares this with content/. */
-export const WITH_ALL_PAPERS = [14, 21, 28, 35, 42, 49];
-
 /** Titles in the plan that name a question type lead to its page with drills. */
 const TYPES: [RegExp, QuestionType][] = [
   [/several answers/i, "mcq_multi"],

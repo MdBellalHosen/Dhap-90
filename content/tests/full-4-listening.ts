@@ -212,14 +212,14 @@ P 30
         "Which TWO statements about measuring sleep are true?",
         `
 Daniel wants to use a spoon and a plate in the end.
+It is easy to see who is asleep.
 The machines of the department cost too much.
 Aisha is worried about the noise of the watches.
 The students can borrow some watches.
-It is easy to see who is asleep.
 `,
         `
-24 | B | The machines in the laboratory are far too expensive to borrow. | Too expensive means that they cost too much. | Too expensive মানে দাম বেশি।
-25 | D | the sports department will lend us five more | To lend is to let somebody borrow. | Lend মানে ধার দেওয়া।
+24 | C | The machines in the laboratory are far too expensive to borrow. | Too expensive means that they cost too much. | Too expensive মানে দাম বেশি।
+25 | E | the sports department will lend us five more | To lend is to let somebody borrow. | Lend মানে ধার দেওয়া।
 `,
       ),
       sentences(

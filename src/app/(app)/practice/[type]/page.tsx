@@ -8,6 +8,8 @@ import { strategyFor } from "@/features/practice/strategies";
 import { SKILL_NAMES, TYPE_NAMES } from "@/features/tests/labels";
 import { getAccuracy, getFinished, getTests } from "@/features/tests/queries";
 import { StartButton } from "@/features/tests/start-button";
+import { examOf } from "@/features/settings/types";
+import { isShown } from "@/features/tests/mock";
 import { requireUser } from "@/lib/auth/session";
 import { num, pick } from "@/lib/i18n";
 import { getLang } from "@/lib/prefs";
@@ -31,9 +33,15 @@ export default async function TypePage({ params }: Props) {
 
   const has = (types: string[]) => types.some((type) => (strategy.types as string[]).includes(type));
   const drills = tests.filter((test) => test.kind === "drill" && test.sections.some((section) => has(section.types)));
+  // Only full tests that were taken already: the others should stay new until their day.
+  const exam = examOf(user.settings);
   const inFull = tests
-    .filter((test) => test.kind === "full")
-    .flatMap((test) => test.sections.filter((section) => has(section.types)).map((section) => ({ test, section })));
+    .filter((test) => test.kind === "full" && finished.some((one) => one.testId === test.id))
+    .flatMap((test) =>
+      test.sections
+        .filter((section) => has(section.types) && isShown(test, section, exam))
+        .map((section) => ({ test, section })),
+    );
   const mine = accuracy.filter((row) => strategy.types.includes(row.type));
 
   return (

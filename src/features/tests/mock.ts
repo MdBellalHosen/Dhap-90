@@ -19,6 +19,11 @@ export function versionOf(test: Versions, paper: string, exam: Exam): Exam {
   return has ? "general" : "academic";
 }
 
+/** Whether this learner sees a section: a test may have Reading sections for both versions. */
+export function isShown(test: Versions, section: { skill: string; exam: Exam | null }, exam: Exam): boolean {
+  return (section.exam === "general") === (versionOf(test, section.skill, exam) === "general");
+}
+
 type Wanted = { test: { id: string } & Versions; exam: Exam };
 
 /** The newest whole paper under exam conditions. `finished` has the newest first. */

@@ -123,12 +123,12 @@ P 30
         "kingsmoor-farm",
         "H",
         `
-15 place for bags | A | there's a small building on the left of the path | It comes before the pond, on the left. | পুকুরের আগে, বাঁ দিকে।
-16 bakery | B | opposite it, on the right-hand side of the path, is the bakery | Opposite the place for bags. | ব্যাগ রাখার জায়গার উল্টো দিকে।
-17 horses | C | The horses live on the west side of the pond, in the long building. | West is on the left of the plan. | Plan-এ পশ্চিম মানে বাঁ দিক।
-18 old cottage | D | to the corner at the top on the left, you come to an old cottage with a garden | Go past the horses to the top corner. | ঘোড়াদের পার হয়ে ওপরের কোণ।
-19 film | E | We use it for the film about the year on the farm | The big barn is straight ahead, behind the pond. | বড় গোলাঘর সোজা সামনে, পুকুরের পেছনে।
-20 young animals | H | go through the little gate in the fence, and they're behind it | F and G are before the fence, H is behind it. | F আর G বেড়ার আগে, H পেছনে।
+15 place for bags | C | there's a small building on the left of the path | It comes before the pond, on the left. | পুকুরের আগে, বাঁ দিকে।
+16 bakery | F | opposite it, on the right-hand side of the path, is the bakery | Opposite the place for bags. | ব্যাগ রাখার জায়গার উল্টো দিকে।
+17 horses | A | The horses live on the west side of the pond, in the long building. | West is on the left of the plan. | Plan-এ পশ্চিম মানে বাঁ দিক।
+18 old cottage | G | to the corner at the top on the left, you come to an old cottage with a garden | Go past the horses to the top corner. | ঘোড়াদের পার হয়ে ওপরের কোণ।
+19 film | B | We use it for the film about the year on the farm | The big barn is straight ahead, behind the pond. | বড় গোলাঘর সোজা সামনে, পুকুরের পেছনে।
+20 young animals | H | go through the little gate in the fence, and they're behind it | D and E are before the fence, H is behind it. | D আর E বেড়ার আগে, H পেছনে।
 `,
       ),
     ],
@@ -191,15 +191,15 @@ P 30
       two(
         "Which TWO things does Dr Reid want the students to do in the report?",
         `
-write more about history
-begin with the school
-use as many photographs as possible
 add a map
+write more about history
+use as many photographs as possible
 leave out the second chapter
+begin with the school
 `,
         `
-24 | B | Put it at the beginning of your report. | "It" is the example of the school with fewer and fewer children. | "It" মানে স্কুলের উদাহরণ, যেখানে বাচ্চা কমছে।
-25 | D | But you really must include a map. | Only five or six photographs, and half a page of history. | ছবি মাত্র পাঁচ-ছয়টা, ইতিহাস আধা পৃষ্ঠা।
+24 | A | But you really must include a map. | Only five or six photographs, and half a page of history. | ছবি মাত্র পাঁচ-ছয়টা, ইতিহাস আধা পৃষ্ঠা।
+25 | E | Put it at the beginning of your report. | "It" is the example of the school with fewer and fewer children. | "It" মানে স্কুলের উদাহরণ, যেখানে বাচ্চা কমছে।
 `,
       ),
       matching(

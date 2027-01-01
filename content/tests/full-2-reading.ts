@@ -86,15 +86,15 @@ Effects on animals that we rarely think of
     two(
       "Which TWO facts about the quiet days in 2001 are given in the passage?",
       `
-The researchers had been sent there because of the attacks.
-The whales were less stressed.
-More whales came to the coast.
 The effect ended when the traffic came back.
+The researchers had been sent there because of the attacks.
+More whales came to the coast.
+The whales were less stressed.
 The ships were told to go more slowly.
 `,
       `
-20 | B | During those quiet days the level of stress hormones in the whales fell. | A lower level of stress hormones means less stress. | চাপের hormone কম মানে চাপ কম।
-21 | D | When the ships returned, it went up again. | The level went up again: the effect was over. | মাত্রা আবার বাড়ে: প্রভাব শেষ।
+20 | A | When the ships returned, it went up again. | The level went up again: the effect was over. | মাত্রা আবার বাড়ে: প্রভাব শেষ।
+21 | D | During those quiet days the level of stress hormones in the whales fell. | A lower level of stress hormones means less stress. | চাপের hormone কম মানে চাপ কম।
 `,
     ),
     summary(
