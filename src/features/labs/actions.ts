@@ -10,7 +10,18 @@ import { appToday } from "@/lib/dates";
 
 const resultInput = z
   .object({
-    kind: z.enum(["dictation", "numbers", "speed", "collocations", "slips"]),
+    kind: z.enum([
+      "dictation",
+      "numbers",
+      "speed",
+      "collocations",
+      "slips",
+      "paraphrase",
+      "bangla",
+      "sounds",
+      "shadowing",
+      "chart",
+    ]),
     key: z.string().min(1).max(40),
     score: z.number().int().min(0).max(500),
     total: z.number().int().min(1).max(500),

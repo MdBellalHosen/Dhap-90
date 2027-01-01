@@ -22,7 +22,9 @@ const columns = {
   source: words.source,
 };
 
-const mine = (userId: number) => or(isNull(words.userId), eq(words.userId, userId));
+/** The words of the app and the learner's own, without what was put away. */
+const mine = (userId: number) =>
+  and(or(isNull(words.userId), eq(words.userId, userId)), isNull(words.archivedAt));
 const reviewOf = (userId: number) => and(eq(wordReviews.wordId, words.id), eq(wordReviews.userId, userId));
 
 /** The words of one plan day, and which of them were learnt already. */
@@ -85,7 +87,7 @@ export const getWordCounts = cache(async (userId: number) => {
     })
     .from(wordReviews)
     .where(eq(wordReviews.userId, userId));
-  const [own] = await getDb().select({ total: count() }).from(words).where(eq(words.userId, userId));
+  const [own] = await getDb().select({ total: count() }).from(words).where(and(eq(words.userId, userId), isNull(words.archivedAt)));
   return { learning: row?.learning ?? 0, known: row?.known ?? 0, own: own?.total ?? 0 };
 });
 
@@ -139,7 +141,7 @@ export async function findWords(userId: number, search: string, show: Show, page
 export type FoundWord = Awaited<ReturnType<typeof findWords>>["rows"][number];
 
 export async function getOwnWords(userId: number) {
-  return getDb().select(columns).from(words).where(eq(words.userId, userId)).orderBy(asc(words.createdAt), asc(words.en));
+  return getDb().select(columns).from(words).where(and(eq(words.userId, userId), isNull(words.archivedAt))).orderBy(asc(words.createdAt), asc(words.en));
 }
 
 /** Every word the learner may look up, small enough to search in memory. */

@@ -10,6 +10,13 @@
   --on-petrol: #ffffff;
   --petrol-wash: #e0eef0;
   --brick: #b23a3a;
+  /* Charts, in this fixed order. Checked for colour-blind readers on both backgrounds. */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --grass: #d6ead2;
   /* The same in both themes: the target mark and the current day. */
   --marigold: #f2b01e;
   --on-marigold: #17324d;
@@ -27,6 +34,18 @@
     --on-petrol: #10212f;
     --petrol-wash: #1d4353;
     --brick: #f2938f;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --grass: #2c5240;
+    --chart-1: #338ced;
+    --chart-2: #e76624;
+    --chart-3: #00a888;
+    --chart-4: #d28e05;
+    --chart-5: #e24d8b;
+    --grass: #2c5240;
     color-scheme: dark;
   }
 }

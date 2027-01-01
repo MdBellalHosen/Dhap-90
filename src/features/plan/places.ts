@@ -43,11 +43,18 @@ export function taskPlace(
   if (task.skill === "mistakes") {
     return { href: "/mistakes", text: { en: "Open your mistakes", bn: "ভুলগুলো খুলুন" } };
   }
-  if (task.skill !== "listening" && task.skill !== "reading") return null;
-
   const title = task.title.en;
   const tests: Place = { href: "/tests", text: { en: "Open the tests", bn: "Test খুলুন" } };
-  if (day.kind !== "lesson" && day.kind !== "review") return tests;
+  const isTest = day.kind !== "lesson" && day.kind !== "review";
+  // On test days and in the last weeks the learner writes and speaks without a new lesson.
+  if (task.skill === "writing") {
+    return isTest ? tests : { href: "/writing", text: { en: "Choose a question and write", bn: "প্রশ্ন বেছে লিখুন" } };
+  }
+  if (task.skill === "speaking") {
+    return isTest ? tests : { href: "/speaking", text: { en: "Open Speaking", bn: "Speaking খুলুন" } };
+  }
+  if (task.skill !== "listening" && task.skill !== "reading") return null;
+  if (isTest) return tests;
   if (/past mistakes/i.test(title)) return { href: "/mistakes", text: { en: "Open your mistakes", bn: "ভুলগুলো খুলুন" } };
   if (/full test|40 questions/i.test(title)) return tests;
   if (/spelling|numbers/i.test(title)) {

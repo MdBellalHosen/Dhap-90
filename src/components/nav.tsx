@@ -15,6 +15,14 @@ const HOME: [string, string][] = [
   ["/speed-reading", "/practice"],
   ["/collocations", "/practice"],
   ["/common-mistakes", "/practice"],
+  ["/essays", "/writing"],
+  ["/chart-lab", "/writing"],
+  ["/ideas", "/writing"],
+  ["/models", "/writing"],
+  ["/paraphrase", "/writing"],
+  ["/bangla-to-english", "/writing"],
+  ["/pronunciation", "/speaking"],
+  ["/shadowing", "/speaking"],
 ];
 
 function isInside(path: string, href: string): boolean {
@@ -22,7 +30,16 @@ function isInside(path: string, href: string): boolean {
 }
 
 /** A column on wide screens, five tabs at the bottom on a phone. */
-export function Nav({ lang, due }: { lang: Lang; due: { words: number; mistakes: number } }) {
+export function Nav({
+  lang,
+  due,
+  hidden,
+}: {
+  lang: Lang;
+  due: { words: number; mistakes: number };
+  /** Places the learner does not want to see. */
+  hidden: string[];
+}) {
   const path = usePathname();
   const here = HOME.find(([start]) => path.startsWith(start))?.[1] ?? path;
   const inMore = here === "/more" || MORE.some((item) => isInside(here, item.href));
@@ -66,7 +83,7 @@ export function Nav({ lang, due }: { lang: Lang; due: { words: number; mistakes:
       <ul className="grid grid-cols-5 md:grid-cols-1 md:gap-1">
         {TABS.map((item) => link(item, isInside(here, item.href)))}
         {link(MORE_TAB, inMore, "md:hidden")}
-        {MORE.map((item) => link(item, isInside(here, item.href), "hidden md:block"))}
+        {MORE.filter((item) => !hidden.includes(item.href)).map((item) => link(item, isInside(here, item.href), "hidden md:block"))}
       </ul>
     </nav>
   );

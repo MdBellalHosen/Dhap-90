@@ -2,7 +2,8 @@ import type { Text } from "@/lib/i18n";
 
 /* One lesson: why, the rule, one solved together, practice, and its use in IELTS (PRD 4.2). */
 
-export type LessonKind = "intro" | "grammar" | "skill";
+/** "own" lessons were made in the chat. */
+export type LessonKind = "intro" | "grammar" | "skill" | "own";
 export type Slot = "grammar" | "main" | "second" | "writing" | "speaking";
 
 /** An English sentence with its Bangla translation. */

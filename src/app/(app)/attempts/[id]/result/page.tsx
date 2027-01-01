@@ -6,6 +6,7 @@ import { BandRail } from "@/components/band-rail";
 import { Bi } from "@/components/bi";
 import { ShareBar } from "@/components/share-bar";
 import { getDb } from "@/db";
+import { WorkResult } from "@/features/scoring/work-result";
 import { trackFor } from "@/features/tests/bands";
 import { paperName, partsName, percent, SKILL_NAMES, TRACK_NAMES, TYPE_NAMES } from "@/features/tests/labels";
 import { type Attempt, getAnswers, getAttempt, getFinished, getPaper } from "@/features/tests/queries";
@@ -26,6 +27,20 @@ export default async function ResultPage({ params }: Props) {
   const attempt = await getAttempt(user.id, Number((await params).id));
   if (!attempt) notFound();
   if (!attempt.submittedAt) redirect(`/attempts/${attempt.id}`);
+
+  if (attempt.paper === "writing" || attempt.paper === "speaking") {
+    const earlier = (await getFinished(user.id)).find(
+      (other) => other.paper === attempt.paper && other.band !== null && other.submittedAt < attempt.submittedAt!,
+    );
+    return (
+      <WorkResult
+        lang={await getLang()}
+        attempt={attempt}
+        target={user.settings.targetBand}
+        previous={earlier?.band ?? null}
+      />
+    );
+  }
 
   const [lang, sections, answers, finished] = await Promise.all([
     getLang(),

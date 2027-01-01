@@ -13,6 +13,18 @@ export const TABS: MenuItem[] = [
 
 export const MORE: (MenuItem & { about: Text })[] = [
   {
+    href: "/writing",
+    text: { en: "Writing", bn: "Writing" },
+    icon: "M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19zM13 20h7",
+    about: { en: "Essays and reports, with feedback, and your own versions side by side.", bn: "Essay আর report, feedback সহ, আর নিজের version পাশাপাশি।" },
+  },
+  {
+    href: "/speaking",
+    text: { en: "Speaking", bn: "Speaking" },
+    icon: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6",
+    about: { en: "An examiner who asks, listens and helps.", bn: "প্রশ্ন করেন, শোনেন আর সাহায্য করেন এমন examiner।" },
+  },
+  {
     href: "/plan",
     text: { en: "Plan", bn: "Plan" },
     icon: "M4 5h16v15H4zM4 10h16M9 10v10M15 10v10",
@@ -47,6 +59,12 @@ export const MORE: (MenuItem & { about: Text })[] = [
     text: { en: "Book scores", bn: "বইয়ের score" },
     icon: "M5 4h6v16H5zM13 4h6v16h-6",
     about: { en: "Results of tests from your own books.", bn: "নিজের বই থেকে দেওয়া test-এর ফল।" },
+  },
+  {
+    href: "/ai",
+    text: { en: "AI and changes", bn: "AI ও পরিবর্তন" },
+    icon: "M12 4v3M12 17v3M4 12h3M17 12h3M8 8h8v8H8z",
+    about: { en: "Which services are set up, how much is used, and what the chat changed.", bn: "কোন service বসানো, কতটা ব্যবহার হয়েছে, আর chat কী বদলেছে।" },
   },
   {
     href: "/settings",

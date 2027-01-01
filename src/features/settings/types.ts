@@ -10,6 +10,10 @@ export type UserSettings = {
   /** From the Placement Test. Missing until it is taken. */
   track?: Track;
   placementRaw?: number;
+  /** From the Calibrate page: what to add to the AI's bands for Writing. */
+  calibration?: { model: string; rules: string; offset: number; missed: number; count: number };
+  /** Places in the menu that the learner has hidden. */
+  hidden?: string[];
 };
 
 /** What the settings form holds. */

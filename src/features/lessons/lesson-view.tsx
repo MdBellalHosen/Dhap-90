@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Bi } from "@/components/bi";
+import { AskButton } from "@/features/chat/ask-button";
 import { Tick } from "@/features/tests/result/part-review";
+import type { Work } from "@/features/scoring/queries";
 import { WordLookup } from "@/features/words/lookup";
 import { type Lang, num, pick, type Text } from "@/lib/i18n";
 
@@ -22,6 +24,8 @@ export function LessonView({
   lang,
   lesson,
   saved,
+  work = null,
+  ready = false,
   next,
   start = "learn",
 }: {
@@ -29,6 +33,10 @@ export function LessonView({
   lesson: Lesson;
   /** Text the learner wrote for this lesson before. */
   saved: string;
+  /** The same text, or the recording, with its feedback. */
+  work?: Work | null;
+  /** An AI service is set up. */
+  ready?: boolean;
   next: Next;
   start?: Step;
 }) {
@@ -133,7 +141,15 @@ export function LessonView({
       )}
 
       {step === "turn" && lesson.task && (
-        <YourTurn lang={lang} lessonId={lesson.id} task={lesson.task} saved={saved} onDone={() => setStep("done")} />
+        <YourTurn
+          lang={lang}
+          lessonId={lesson.id}
+          task={lesson.task}
+          saved={saved}
+          work={work}
+          ready={ready}
+          onDone={() => setStep("done")}
+        />
       )}
 
       {step === "done" && (
@@ -377,6 +393,7 @@ function Result({
               <p>
                 <Bi lang={lang} text={exercise.explain} />
               </p>
+              <AskButton lang={lang} about={{ kind: "exercise", id: `${lesson.id}/${exercise.no}`, answer: value }} />
             </li>
           ))}
         </ul>
