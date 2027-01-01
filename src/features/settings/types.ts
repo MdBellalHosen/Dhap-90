@@ -1,3 +1,4 @@
+import type { Track } from "@/features/tests/bands";
 import type { DateString } from "@/lib/dates";
 
 export type UserSettings = {
@@ -6,7 +7,13 @@ export type UserSettings = {
   /** Full days take about 3 hours, short days about 90 minutes. */
   dayLength: "full" | "short";
   examDate: DateString | null;
+  /** From the Placement Test. Missing until it is taken. */
+  track?: Track;
+  placementRaw?: number;
 };
+
+/** What the settings form holds. */
+export type SettingsInput = Pick<UserSettings, "targetBand" | "dayLength" | "examDate">;
 
 export const DEFAULT_SETTINGS: UserSettings = {
   targetBand: 8,

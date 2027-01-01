@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 
@@ -30,7 +30,10 @@ export async function saveSettings(_previous: FormState, form: FormData): Promis
   const user = await requireUser();
   const settings = readSettings(form);
   if ("error" in settings) return settings;
-  await getDb().update(users).set({ settings: settings.value }).where(eq(users.id, user.id));
+  await getDb()
+    .update(users)
+    .set({ settings: sql`${users.settings} || ${JSON.stringify(settings.value)}::jsonb` })
+    .where(eq(users.id, user.id));
   refresh();
   return { saved: true };
 }

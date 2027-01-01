@@ -1,0 +1,25 @@
+import { and, eq, isNull, sql } from "drizzle-orm";
+
+import { getDb } from "@/db";
+import { attempts } from "@/db/schema";
+import { attemptState, ownAttempt } from "@/features/tests/api";
+import { getAttempt, getPaper } from "@/features/tests/queries";
+import { secondsAllowed } from "@/features/tests/timing";
+
+/** Starts the clock. A second call finds it running and changes nothing. */
+export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const own = await ownAttempt(params);
+  if ("response" in own) return own.response;
+  const { attempt, userId } = own;
+
+  const sections = await getPaper(getDb(), attempt.testId, attempt.paper, attempt.parts);
+  const seconds = secondsAllowed(attempt.paper, attempt.mode, sections);
+  await getDb()
+    .update(attempts)
+    .set({
+      startedAt: sql`now()`,
+      deadlineAt: seconds === null ? null : sql`now() + make_interval(secs => ${seconds})`,
+    })
+    .where(and(eq(attempts.id, attempt.id), isNull(attempts.startedAt)));
+  return Response.json(attemptState((await getAttempt(userId, attempt.id))!));
+}
