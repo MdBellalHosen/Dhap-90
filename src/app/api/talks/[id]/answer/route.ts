@@ -5,7 +5,7 @@ import { answerTurn, type Said } from "@/features/talk/talk";
 import { getUser } from "@/lib/auth/session";
 
 /** The examiner waits for the newest answer, hears it, and asks on. */
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 const written = z.object({ text: z.string().trim().min(1).max(4000) });
 

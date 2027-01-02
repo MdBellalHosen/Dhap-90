@@ -16,19 +16,21 @@
 | 4 | Writing ও Speaking-এর AI score, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, ১১টা নতুন section | তৈরি |
 | 5 | General Training, backup, Content Manager, home screen, বাকি ৫টা section, Full Test 2, 3, 4, Weekly Test 9, 10, 11, ছোট mock | তৈরি |
 | 6 | আরও ২৪টা Listening ও Reading drill, AI key পরীক্ষার বোতাম, শিক্ষকের যাচাইয়ের sheet, প্রশ্নগুলো নতুন করে মেলানো | তৈরি |
+| 7 | AI-এর সাথে কথা বলে Speaking অনুশীলন, phone-এ reminder, সাপ্তাহিক রিপোর্ট, Band 7 থেকে 8-এর ১২টা lesson, Full Test 5, 6, 7, 8 | তৈরি |
 
 এখন app-এ যা করা যায়:
 
 - **Today, Plan:** আজ কী পড়বেন, প্রতিটা কাজের lesson বা practice-এ সরাসরি link, দিন বাদ গেলে plan পিছিয়ে নেওয়া
-- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson, আর General Training-এর চিঠির ৯টা lesson। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
+- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson, আর General Training-এর চিঠির ৯টা lesson। এর বাইরে **Band 7 থেকে 8**-এর ১২টা lesson, প্রতি skill-এ তিনটা। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
 - **Words:** দিনে ২০টা করে ১,৪৪০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। নিজের শব্দ যোগ, CSV import ও export
 - **Review:** আজ যেসব শব্দ, ভুল আর দুর্বল lesson আবার দেখা দরকার
 - **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ৪২টা drill, প্রতিটা ধরনের অন্তত দুটো
-- **Writing:** ৬৯টা প্রশ্ন (chart, table, map, process, চিঠি আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
-- **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৩৬টা cue card আর ২৬টা Part 1 topic
-- **Tests:** ৩০ প্রশ্নের Placement Test, চার part-এর ৪টা Full Test, ৯টা Weekly Test, আর ব্যস্ত দিনের জন্য ২৫ ও ৫০ মিনিটের দুটো ছোট test। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
+- **Writing:** ৮১টা প্রশ্ন (chart, table, map, process, চিঠি আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
+- **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৪০টা cue card আর ৩৮টা Part 1 topic
+- **Examiner-এর সাথে কথা:** একটা বিষয় বাছুন। AI প্রশ্ন করে, আপনার উত্তর শোনে, আর আপনি যা বললেন তা নিয়েই পরের প্রশ্ন করে। মাঝে ভুল ধরে না; শেষে সংশোধন, আরও ঠিকঠাক শব্দ, আর আপনার উত্তরই এক band ওপরে। Microphone না থাকলে লিখেও উত্তর দেওয়া যায়। Recording রাখা হয় না, এতে band-ও নেই
+- **Tests:** ৩০ প্রশ্নের Placement Test, চার part-এর ৮টা Full Test (১ থেকে ৪ plan-এ আসে, ৫ থেকে ৮ বাড়তি), ৯টা Weekly Test, আর ব্যস্ত দিনের জন্য ২৫ ও ৫০ মিনিটের দুটো ছোট test। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
 - **Chat:** যেকোনো পাতা থেকে বাংলা, English বা Banglish-এ বলুন: শব্দ যোগ, দিন বদল, নতুন lesson বা test বানানো, theme বা লক্ষ্য বদলানো। প্রতিটা বদল **Undo** করা যায়। প্রশ্নের পাশে **Explain this** চাপলে বুঝিয়ে দেয়
-- **Academic বা General Training:** **Settings**-এ বেছে নিন, যেকোনো সময় বদলানো যায়। General Training-এ Full Test-এর Reading, Writing Task 1 (চিঠি), চিঠির lesson আর band-এর হিসাব সেই মতো হয়
+- **Academic বা General Training:** **Settings**-এ বেছে নিন, যেকোনো সময় বদলানো যায়। General Training-এ Full Test 1 থেকে 4-এর Reading, সব Full Test-এর Writing Task 1 (চিঠি), চিঠির lesson আর band-এর হিসাব সেই মতো হয়
 - **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation, Shadowing, Chart Lab, Letter Lab, Idea Bank, Model Answers, Typing Trainer
 - **Daily Challenge:** দিনে ৫টা প্রশ্ন, প্রায় ৫ মিনিট, আর টানা কত দিন হলো
 - **Exam day, Free resources:** Bangladesh-এ booking থেকে ফল পর্যন্ত কী করবেন, টিক দেওয়ার তালিকা সহ; আর অফিসিয়াল practice page-এর link
@@ -38,14 +40,18 @@
 - **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন। যেকোনো শব্দ বেছে নিলে তার অর্থ
 - **Mistakes:** lesson, drill ও test-এর প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
 - **Progress, Bands and target, Book scores:** band-এর হিসাব, লক্ষ্যের হিসাব, নিজের বইয়ের test-এর score
+- **সাপ্তাহিক রিপোর্ট:** শেষ সাত দিনে কী করেছেন, আগের সপ্তাহের সাথে তুলনা, কোন ধরনের প্রশ্নে নম্বর গেছে, আর এবার কী করবেন। আগের সপ্তাহগুলোও দেখা যায়, print বা PDF করা যায়
+- **Reminder:** phone বা computer-এ দিনে এক বা দুবার, আপনার বাছা সময়ে। আজ কী বাকি সেটা লেখা থাকে, কাজ শেষ হলে আসে না
 
 যা জেনে রাখা দরকার:
 
 - কণ্ঠগুলো British আর American। Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা **Free resources**-এ আছে।
+- Full Test 5 থেকে 8-এর Reading শুধু Academic। General Training বাছলে চিঠিটা পাবেন, Reading Academic-ই থাকবে।
+- **Examiner-এর সাথে কথা**-য় প্রশ্ন শোনায় আপনার device-এর নিজের কণ্ঠ। কোনো device-এ English কণ্ঠ না থাকলে প্রশ্নটা লেখা দেখায়।
 
 **AI-এর score এখনও মেপে দেখা হয়নি।** 2 January 2027-এ আসল key দিয়ে প্রথম চালানোর সময় `gemini-4-hydrogen` উত্তর দেয়নি আর `gemini-3.8-flash` ব্যস্ত ছিল। তাই app এখন চারটা model ব্যবহার করে, আর কেউ আটকালে সাথে সাথে অন্যটাকে জিজ্ঞেস করে। এই নিয়মটা পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা আটকে থাকা, ব্যস্ত থাকা আর ভুল উত্তর অভিনয় করে। AI কত ভালো বিচার করে তা জানতে একটা essay score করান, তারপর **AI ও পরিবর্তন → Calibration**।
 
-**Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে। সব Full, Weekly, ছোট ও Placement Test-এর ৮০১টা প্রশ্ন AI উত্তর না দেখে আবার সমাধান করেছে: ৭৯৬টা মিলেছে, বাকি ৫টার কথা অস্পষ্ট ছিল, সেগুলো ঠিক করা হয়েছে। কিন্তু যে AI লিখেছে সে-ই মিলিয়েছে, **কোনো শিক্ষক এখনও দেখেননি**। কণ্ঠগুলো computer-এর।
+**Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে। সব Full, Weekly, ছোট ও Placement Test-এর ১,১২১টা প্রশ্ন AI উত্তর না দেখে আবার সমাধান করেছে: ১,১১৫টা মিলেছে, বাকি ৬টার কথা অস্পষ্ট ছিল, সেগুলো ঠিক করা হয়েছে। কিন্তু যে AI লিখেছে সে-ই মিলিয়েছে, **কোনো শিক্ষক এখনও দেখেননি**। কণ্ঠগুলো computer-এর।
 
 ### শিক্ষক দিয়ে মিলিয়ে নেওয়া
 
@@ -59,12 +65,12 @@
 - **৯০ দিনের plan:** ৭২টা lesson, ১২টা সাপ্তাহিক test (এর ৩টা Full Mock), শেষে final mock
 - **চার skill:** Listening, Reading, Writing, Speaking
 - **১৬টা প্রশ্নের ধরনের কৌশল:** কীভাবে করবেন, কোথায় ফাঁদ
-- **Mock Test:** ৪টা পূর্ণ test, চার part একসাথে বা আলাদা, সাথে 25 ও 50 মিনিটের ছোট mock। গঠন ঠিক হয়েছে Cambridge 11-19-এর ৩৬টা test মেপে
+- **Mock Test:** ৮টা পূর্ণ test, চার part একসাথে বা আলাদা, সাথে 25 ও 50 মিনিটের ছোট mock। গঠন ঠিক হয়েছে Cambridge 11-19-এর ৩৬টা test মেপে
 - **Score:** Listening ও Reading সাথে সাথে, Writing ও Speaking AI estimate হিসেবে
 - **Grammar:** A1 থেকে C1/C2, ৭২টা topic
 - **Vocabulary:** English-বাংলা, নিয়মিত review সহ
 - **Chat Box:** lesson, শব্দ, plan, test ও setting বদলানো, Undo সহ
-- **আরও ৩০টা section:** Error Log, Dictation, Shadowing, Bangla to English Writer, Readiness Meter, Book Score Log ইত্যাদি
+- **আরও ৩৪টা section:** Error Log, Dictation, Shadowing, Bangla to English Writer, Readiness Meter, Book Score Log, Examiner-এর সাথে কথা, সাপ্তাহিক রিপোর্ট ইত্যাদি
 
 ## কোন পথে এগোবেন
 
@@ -91,6 +97,7 @@
 | উচ্চারণের চিহ্ন (IPA) | eSpeak NG দিয়ে একবার বানানো |
 | AI score ও chat | চারটা free Gemini model, ব্যস্ত থাকলে Groq, তারপর OpenRouter |
 | নিজের speaking recording | Neon database-এ, অন্য কোনো service লাগে না |
+| Reminder | Browser-এর নিজের push service (Web Push), ঘণ্টা মাপে Vercel Schedules |
 
 ## যা লাগবে
 
@@ -154,6 +161,7 @@ Browser-এ http://localhost:3000 খুলুন।
 | `GEMINI_API_KEY` | Writing ও Speaking-এর score আর chat-এর জন্য। না দিলে app চলে, শুধু AI বন্ধ থাকে |
 | `GROQ_API_KEY` | ইচ্ছা হলে। Gemini ব্যস্ত থাকলে এটা কাজ করে |
 | `OPENROUTER_API_KEY` | ইচ্ছা হলে। সবার শেষে জিজ্ঞেস করা হয় |
+| `CRON_SECRET` | ইচ্ছা হলে। কমপক্ষে ১৬ অক্ষরের random লেখা। বসালে reminder-এর ঠিকানা শুধু Vercel ডাকতে পারে। না বসালেও ক্ষতি নেই: কেউ ডাকলে যে reminder-এর সময় হয়েছে সেটাই একবার যায় |
 | `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL` | ইচ্ছা হলে। কোনো model বন্ধ হয়ে গেলে নতুন নাম এখানে, comma দিয়ে একাধিক। যে ক্রমে লিখবেন সেই ক্রমে জিজ্ঞেস করা হবে |
 
 `.env.local` কখনও GitHub-এ দেবেন না। `.gitignore`-এ এটা বাদ দেওয়া আছে।
@@ -184,7 +192,7 @@ Key কাউকে দেখাবেন না, chat-এও লিখবেন
 
 - Setting বদলালে প্রতিবার redeploy লাগে।
 - Function চলে Singapore-এ (`vercel.json`)। Database অন্য region-এ বানালে সেটাও বদলান, নইলে page আসতে দেরি হয়।
-- GitHub থেকেই deploy করুন। Audio প্রায় 95 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমায় আটকে যেতে পারে।
+- GitHub থেকেই deploy করুন। Audio প্রায় 125 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমায় আটকাবে।
 - Menu-র নাম Vercel বা Neon বদলাতে পারে।
 
 ### নতুন phase merge করার সময়
@@ -207,6 +215,15 @@ Branch-এর preview build database ছোঁয় না। তাই নত�
 - Android: Chrome → menu → Add to Home screen
 
 এতে app-টা নিজের icon নিয়ে, browser-এর bar ছাড়া খোলে। Internet লাগে।
+
+### Reminder চালু করা
+
+1. **iPhone হলে আগে** app-টা home screen-এ রাখুন, আর সেখান থেকে খুলুন। iPhone শুধু home screen-এর app-কে notification দিতে দেয় (iOS 16.4 বা নতুন)। Android ও computer-এ এটা লাগে না।
+2. **Settings → Reminder**-এ সময় বাছুন, **এই device-এ চালু করুন** চাপুন, browser অনুমতি চাইলে দিন। সাথে সাথে একটা পরীক্ষার message আসবে। প্রতিটা device-এ আলাদা করে চালু করতে হয়।
+3. Vercel-এ কিছু বসাতে হয় না। `vercel.json`-এ লেখা আছে Dhaka-র সময় ভোর ৫টা থেকে রাত ১০টা পর্যন্ত ঘণ্টায় একবার দেখতে। Free plan-এ message ১৫ মিনিট পর্যন্ত দেরিতে আসতে পারে।
+4. Notification না চললে একই জায়গা থেকে **calendar-এ বসান**: phone-এর calendar-এ প্রতিদিনের alarm।
+
+বাংলাদেশের বাইরে থাকলে `APP_TIMEZONE`-এর সাথে `vercel.json`-এর `timezone`-ও বদলান।
 
 ## Backup ও ফেরানো
 
@@ -238,7 +255,7 @@ Branch-এর preview build database ছোঁয় না। তাই নত�
 ```
 Dhap-90/
   content/
-    lessons/          Module 0, ৭২টা grammar lesson, ৭৭টা skill lesson
+    lessons/          Module 0, ৭২টা grammar lesson, ৭৭টা skill lesson, Band 7 থেকে 8-এর ১২টা
     words/            ১,৪৪০টা শব্দ, সপ্তাহ ধরে
     labs/             dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, idea, চিঠি, typing
     prompts/          Writing-এর প্রশ্ন, চিঠি, cue card, নমুনা উত্তর
@@ -247,6 +264,7 @@ Dhap-90/
     audio/            recording-এর সময় আর IPA
   drizzle/            database migration
   public/audio/       Listening, examiner আর শব্দের MP3
+  public/sw.js        reminder দেখায়, আর কিছু করে না
   scripts/            prepare (Vercel build-এর শুরুতে), migrate, seed, admin-hash, content-check, audio
   src/
     app/              page আর login
@@ -265,6 +283,9 @@ Dhap-90/
       ai/             কোন AI-কে কখন জিজ্ঞেস করা হয়, ব্যর্থ হলে কী হয়, key পরীক্ষা
       scoring/        Writing ও Speaking-এর band-এর নিয়ম, feedback, calibration
       prompts/        প্রশ্ন, chart আঁকা, interview-এর ধাপ
+      talk/           AI examiner-এর সাথে কথা: নির্দেশ, প্রতিটা উত্তর, শেষের feedback
+      reminders/      কখন, কোন device-এ, কী লেখা যাবে; calendar file
+      report/         সাপ্তাহিক রিপোর্ট আর পরামর্শের নিয়ম
       chat/           chat-এর action, Undo
       results/        practice-এর ফল
       tests/          marking, band, পরীক্ষার পর্দা (player/), ফল (result/)
@@ -302,6 +323,7 @@ Dhap-90/
 | Service | Free limit |
 |---|---|
 | [Vercel Hobby](https://vercel.com/docs/plans/hobby) | মাসে 100 GB transfer, 1M function call |
+| [Vercel Schedules](https://vercel.com/docs/schedules/limits) | মাসে 5,000 বার। App-এর লাগে প্রায় 560। এখন beta, নিয়ম বদলাতে পারে |
 | [Neon](https://neon.com/pricing) | Project প্রতি 1 GB, মাসে 100 CU-hour |
 | [Gemini](https://aistudio.google.com/docs/pricing) | `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.6-flash` ও `gemini-3.5-flash-lite` free plan-এ আছে, প্রতিটার আলাদা সীমা। দিনে কতবার, সেটা নিজের AI Studio account-এ দেখা যায় |
 | [Groq](https://console.groq.com/docs/rate-limits) | মিনিটে 10, দিনে 100 request |
@@ -321,6 +343,8 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
 | ঠিক উত্তরকে ভুল ধরেছে | **My answer is also right** চাপুন (test-এ Result page-এ, lesson-এ প্রশ্নের নিচে) |
 | Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। Lesson-এ অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
+| Reminder আসছে না | **Settings → Reminder**-এ **পরীক্ষা করে দেখুন** চাপুন। পরীক্ষা এলে কিন্তু ঠিক সময়ে না এলে Vercel-এ **Observability → Schedules**-এ `reminders` চালু আছে কিনা দেখুন। iPhone-এ home screen-এর icon থেকে খুলে চালু করতে হয়। Phone-এর battery saver-ও আটকাতে পারে |
+| "Examiner-এর সাথে কথা"-য় প্রশ্ন শোনা যায় না | Phone-এর শব্দ বাড়ান, silent বন্ধ করুন। Device-এ English কণ্ঠ না থাকলে প্রশ্নটা পড়ে নিন |
 | Chat বা score আসতে দেরি | **AI ও পরিবর্তন** পাতায় নিচের table-এ দেখুন কোন model ব্যস্ত বা চুপ। ইচ্ছা হলে একটা free `GROQ_API_KEY` যোগ করুন, তাতে Google ব্যস্ত থাকলেও কাজ চলে |
 | Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় **Key-গুলো পরীক্ষা করুন** চাপলে কারণ দেখাবে। তারপর আবার score চান |
 | "The key was refused" | Key আবার copy করুন, আগে-পরে ফাঁকা জায়গা ছাড়া, Vercel-এ বসিয়ে redeploy |

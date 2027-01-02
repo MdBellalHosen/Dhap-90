@@ -131,6 +131,8 @@ describe("reminders", () => {
 
   it("call back to a day that was missed", () => {
     expect(dayMessage("bn", [day(2, "2027-01-08"), day(3, "2027-01-09")], today, false, none)?.title).toBe("দিন ২ বাকি আছে");
+    // Not on a day whose own work is finished.
+    expect(dayMessage("bn", [day(2, "2027-01-08"), day(3, today, ["a", "b"], true)], today, false, none)).toBeNull();
   });
 
   it("bring the week, unless nothing was planned or done", () => {

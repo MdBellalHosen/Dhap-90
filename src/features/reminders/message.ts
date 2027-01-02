@@ -64,7 +64,9 @@ export function dayMessage(lang: Lang, plan: Day[], today: DateString, short: bo
     };
   }
 
-  if (situation.kind === "missed") {
+  // Whoever has finished today's work has done enough, even when an older day is still open.
+  const finishedToday = plan.some((day) => day.date === today && day.done);
+  if (situation.kind === "missed" && !finishedToday) {
     const [first] = situation.missed;
     return {
       tag,
