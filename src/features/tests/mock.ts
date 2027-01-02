@@ -26,6 +26,9 @@ export function isShown(test: Versions, section: { skill: string; exam: Exam | n
 
 type Wanted = { test: { id: string } & Versions; exam: Exam };
 
+/** The day of the plan a full test belongs to. The others are extra, for after the plan or for more practice. */
+export const FULL_TEST_DAYS: Partial<Record<string, number>> = { "full-1": 28, "full-2": 56, "full-3": 84, "full-4": 90 };
+
 /** The newest whole paper under exam conditions. `finished` has the newest first. */
 export function lastOf<T extends Sitting>(finished: T[], { test, exam }: Wanted, paper: ExamSkill): T | undefined {
   const version = versionOf(test, paper, exam);
