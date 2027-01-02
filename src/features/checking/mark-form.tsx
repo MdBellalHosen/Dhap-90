@@ -24,11 +24,3 @@ export function MarkForm({ lang, id }: { lang: Lang; id: string }) {
     </form>
   );
 }
-
-export function PrintButton({ lang }: { lang: Lang }) {
-  return (
-    <button type="button" className="button button-main" onClick={() => window.print()}>
-      {pick(lang, { en: "Print, or save as PDF", bn: "Print করুন, বা PDF রাখুন" })}
-    </button>
-  );
-}

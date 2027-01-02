@@ -15,6 +15,14 @@ import { listening3 } from "./tests/full-3-listening";
 import { general3, reading3 } from "./tests/full-3-reading";
 import { listening4 } from "./tests/full-4-listening";
 import { general4, reading4 } from "./tests/full-4-reading";
+import { listening5 } from "./tests/full-5-listening";
+import { reading5 } from "./tests/full-5-reading";
+import { listening6 } from "./tests/full-6-listening";
+import { reading6 } from "./tests/full-6-reading";
+import { listening7 } from "./tests/full-7-listening";
+import { reading7 } from "./tests/full-7-reading";
+import { listening8 } from "./tests/full-8-listening";
+import { reading8 } from "./tests/full-8-reading";
 import { placement } from "./tests/placement";
 import { express, mini } from "./tests/short";
 import { weekly1 } from "./tests/weekly-1";
@@ -79,6 +87,42 @@ export const TESTS: Test[] = [
     writing: ["w1-solar-water", "w2-phone-translators"],
     speaking: ["s1-buses", "s1-reading", "s1-sleep", "s2-old-building"],
     general: { sections: general4, writing: ["gt1-airline-delay", "w2-phone-translators"] },
+  },
+  {
+    id: "full-5",
+    kind: "full",
+    title: { en: "Full Test 5", bn: "Full Test 5" },
+    sections: [...listening5, ...reading5],
+    writing: ["w1-energy-home", "w2-experts-decide"],
+    speaking: ["s1-maps", "s1-patience", "s1-stories", "s2-mind-change"],
+    general: { writing: ["gt1-course-refund", "w2-experts-decide"] },
+  },
+  {
+    id: "full-6",
+    kind: "full",
+    title: { en: "Full Test 6", bn: "Full Test 6" },
+    sections: [...listening6, ...reading6],
+    writing: ["w1-island-maps", "w2-old-buildings"],
+    speaking: ["s1-bags", "s1-mornings", "s1-museums-visit", "s2-quiet-place"],
+    general: { writing: ["gt1-colleague-cover", "w2-old-buildings"] },
+  },
+  {
+    id: "full-7",
+    kind: "full",
+    title: { en: "Full Test 7", bn: "Full Test 7" },
+    sections: [...listening7, ...reading7],
+    writing: ["w1-bottle-cycle", "w2-volunteer-compulsory"],
+    speaking: ["s1-noise-quiet", "s1-gifts-giving", "s1-handmade", "s2-work-with-others"],
+    general: { writing: ["gt1-old-friend-news", "w2-volunteer-compulsory"] },
+  },
+  {
+    id: "full-8",
+    kind: "full",
+    title: { en: "Full Test 8", bn: "Full Test 8" },
+    sections: [...listening8, ...reading8],
+    writing: ["w1-remote-work", "w2-screens-alone"],
+    speaking: ["s1-trees-plants", "s1-small-shops", "s1-learning-new", "s2-old-object"],
+    general: { writing: ["gt1-road-safety", "w2-screens-alone"] },
   },
   weekly1,
   weekly(2, "w1-courses", "s2-first-day", weekly2, "gt1-library-hours"),

@@ -11,7 +11,7 @@ import { StartWork } from "@/features/prompts/start";
 import { bandRange } from "@/features/scoring/feedback-view";
 import { discardAttempt } from "@/features/tests/actions";
 import { paperName, partsName, SKILL_NAMES, TRACK_NAMES } from "@/features/tests/labels";
-import { isShown, lastOf, mockBand, nextPaper, PAPERS, versionOf } from "@/features/tests/mock";
+import { FULL_TEST_DAYS, isShown, lastOf, mockBand, nextPaper, PAPERS, versionOf } from "@/features/tests/mock";
 import { type FinishedAttempt, getFinished, getTests, getUnfinished, type TestSummary } from "@/features/tests/queries";
 import { StartButton } from "@/features/tests/start-button";
 import { secondsAllowed } from "@/features/tests/timing";
@@ -24,19 +24,35 @@ import { getLang } from "@/lib/prefs";
 export const metadata: Metadata = { title: "Tests" };
 
 const FULL_NOTE: Text = {
-  en: "The exam, 2 hours and 45 minutes. Take the papers one after the other, or on two days. Keep each test for its day in the plan: it is only new once.",
-  bn: "পুরো পরীক্ষা, ২ ঘণ্টা ৪৫ মিনিট। Paper-গুলো পরপর দিন, বা দুই দিনে। প্রতিটা test plan-এর নিজের দিনের জন্য রাখুন: নতুন থাকে একবারই।",
+  en: "The exam, 2 hours and 45 minutes. Take the papers one after the other, or on two days.",
+  bn: "পুরো পরীক্ষা, ২ ঘণ্টা ৪৫ মিনিট। Paper-গুলো পরপর দিন, বা দুই দিনে।",
 };
-
+const FOR_ITS_DAY: Text = {
+  en: "Keep this test for its day in the plan: it is only new once.",
+  bn: "এই test plan-এর নিজের দিনের জন্য রাখুন: নতুন থাকে একবারই।",
+};
+const EXTRA: Text = {
+  en: "No day of the plan needs this one. Take it in the last weeks before your exam, or whenever you want a fresh measure.",
+  bn: "Plan-এর কোনো দিনে এটা লাগে না। পরীক্ষার আগের শেষ কয়েক সপ্তাহে দিন, বা যখন নতুন করে মান দেখতে চান।",
+};
+const ACADEMIC_READING: Text = {
+  en: "Its Reading is Academic, also for General Training. The letter in Writing is there.",
+  bn: "এর Reading General Training-এর জন্যও Academic। Writing-এ চিঠি আছে।",
+};
 const ACADEMIC_ONLY: Text = {
   en: "This test has no General Training version yet, so Reading and Writing Task 1 are Academic.",
   bn: "এই test-এর General Training version এখনও নেই, তাই Reading আর Writing Task 1 এখানে Academic।",
 };
 
+const together = (...texts: Text[]): Text => ({ en: texts.map((text) => text.en).join(" "), bn: texts.map((text) => text.bn).join(" ") });
+
 function noteOf(test: TestSummary, exam: Exam): Text {
   if (test.kind === "full") {
-    const academic = exam === "general" && versionOf(test, "reading", exam) === "academic";
-    return academic ? { en: `${FULL_NOTE.en} ${ACADEMIC_ONLY.en}`, bn: `${FULL_NOTE.bn} ${ACADEMIC_ONLY.bn}` } : FULL_NOTE;
+    const notes = [FULL_NOTE, FULL_TEST_DAYS[test.id] ? FOR_ITS_DAY : EXTRA];
+    if (exam === "general" && versionOf(test, "reading", exam) === "academic") {
+      notes.push(versionOf(test, "writing", exam) === "general" ? ACADEMIC_READING : ACADEMIC_ONLY);
+    }
+    return together(...notes);
   }
   if (test.kind === "short") {
     return test.writing.length > 0
@@ -164,8 +180,8 @@ export default async function TestsPage() {
             <Bi
               lang={lang}
               text={{
-                en: "Four papers, then an overall band. In the plan they come on Days 28, 56, 84 and 90.",
-                bn: "চারটা paper, তারপর overall band। Plan-এ আসে দিন ২৮, ৫৬, ৮৪ আর ৯০-এ।",
+                en: "Four papers, then an overall band. Tests 1 to 4 come in the plan on Days 28, 56, 84 and 90. The others are extra.",
+                bn: "চারটা paper, তারপর overall band। ১ থেকে ৪ plan-এ আসে দিন ২৮, ৫৬, ৮৪ আর ৯০-এ। বাকিগুলো বাড়তি।",
               }}
             />
           </p>

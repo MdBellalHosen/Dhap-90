@@ -91,6 +91,12 @@ export default async function LessonPage({ params }: Props) {
           }
         : { href: "/tests", text: { en: "Now the Placement Test", bn: "এবার Placement Test" } };
     }
+    if (lesson!.kind === "advanced") {
+      const after = all[all.findIndex((one) => one.id === id) + 1];
+      if (after?.kind === "advanced") {
+        return { href: `/lessons/${after.id}`, text: { en: `Next: ${after.title.en}`, bn: `এরপর: ${after.title.bn}` } };
+      }
+    }
     return day && lesson!.slot
       ? nextPlace(day, lesson!.slot, all)
       : { href: "/lessons", text: { en: "All lessons", bn: "সব lesson" } };

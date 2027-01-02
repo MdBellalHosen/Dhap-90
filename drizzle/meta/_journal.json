@@ -36,6 +36,13 @@
       "when": 1798832920675,
       "tag": "0004_general",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798883711048,
+      "tag": "0005_talks_reminders",
+      "breakpoints": true
     }
   ]
 }

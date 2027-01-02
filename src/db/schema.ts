@@ -21,6 +21,7 @@ import type { DayKind, PlanTask } from "@/features/plan/types";
 import type { PromptBody, WritingForm } from "@/features/prompts/types";
 import type { Criterion, Feedback, Fluency, ScoreState } from "@/features/scoring/types";
 import type { UserSettings } from "@/features/settings/types";
+import type { TalkFeedback, TalkTurn } from "@/features/talk/types";
 import type { BandRow } from "@/features/tests/bands";
 import type { Reason, Responses } from "@/features/tests/marking";
 import type {
@@ -39,7 +40,7 @@ import type {
   TestKind,
 } from "@/features/tests/types";
 import type { PartOfSpeech } from "@/features/words/types";
-import type { Text } from "@/lib/i18n";
+import type { Lang, Text } from "@/lib/i18n";
 
 const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 
@@ -411,7 +412,8 @@ export type PracticeKind =
   | "chart"
   | "tone"
   | "typing"
-  | "challenge";
+  | "challenge"
+  | "talk";
 
 /** Every finished lesson and short practice, one row each time. */
 export const practiceResults = pgTable(
@@ -512,6 +514,74 @@ export const aiScores = pgTable(
   },
   (t) => [index().on(t.submissionId)],
 );
+
+/** A conversation with the AI examiner. The sound is never kept, only the words. */
+export const talks = pgTable(
+  "talks",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** The topic or the cue card the theme comes from. */
+    promptId: text("prompt_id").notNull(),
+    theme: jsonb().$type<Text>().notNull(),
+    /** Part 1 is about the learner, Part 3 about the world. */
+    part: integer().$type<1 | 3>().notNull(),
+    /** How many questions the learner asked for. */
+    wanted: integer().notNull(),
+    /** Questions with an answer. Goes up by one each time, so an answer that is sent twice counts once. */
+    answered: integer().notNull().default(0),
+    turns: jsonb().$type<TalkTurn[]>().notNull(),
+    feedback: jsonb().$type<TalkFeedback>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index().on(t.userId, t.id)],
+);
+
+/** A browser that may show reminders. */
+export const pushDevices = pgTable(
+  "push_devices",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** Where the browser's own service takes messages for it. */
+    endpoint: text().notNull().unique(),
+    p256dh: text().notNull(),
+    auth: text().notNull(),
+    /** "Chrome on Android", so the learner knows which one it is. */
+    name: text().notNull(),
+    lang: text().$type<Lang>().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId)],
+);
+
+/** Messages that were sent, so that none is sent twice. */
+export const notices = pgTable(
+  "notices",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: text().$type<"day" | "week">().notNull(),
+    day: date({ mode: "string" }).notNull(),
+    /** The time the learner chose, as an hour from 0 to 23. */
+    hour: integer().notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique().on(t.userId, t.kind, t.day, t.hour)],
+);
+
+/** What the app makes for itself once and then needs again: the keys that sign reminders. */
+export const appKeys = pgTable("app_keys", {
+  name: text().primaryKey(),
+  value: jsonb().$type<unknown>().notNull(),
+});
 
 /** An essay whose band is known from an examiner, to measure the AI against. */
 export const calibrationEssays = pgTable("calibration_essays", {

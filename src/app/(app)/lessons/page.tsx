@@ -29,6 +29,7 @@ export default async function LessonsPage() {
   const intro = lessons.filter((lesson) => lesson.kind === "intro");
   const grammar = lessons.filter((lesson) => lesson.kind === "grammar");
   const skills = lessons.filter((lesson) => lesson.kind === "skill");
+  const advanced = lessons.filter((lesson) => lesson.kind === "advanced");
   const own = lessons.filter((lesson) => lesson.kind === "own");
   const introLeft = intro.find((lesson) => !results.has(lesson.id));
   const situation = situationOn(plan, appToday());
@@ -105,6 +106,22 @@ export default async function LessonsPage() {
             />
           </p>
           <Weeks lang={lang} lessons={skills} results={results} openWeek={openWeek} />
+        </section>
+      )}
+
+      {advanced.length > 0 && (
+        <section id="advanced">
+          <h2 className="text-2xl font-bold">{pick(lang, { en: "From band 7 to 8", bn: "Band 7 থেকে 8" })}</h2>
+          <p className="mt-2 max-w-prose">
+            <Bi
+              lang={lang}
+              text={{
+                en: `${advanced.length} lessons on what still costs marks when the rest goes well, three for each skill. They are not in the 90-day plan: open them when your tests say 6.5 or more in that skill.`,
+                bn: `${num("bn", advanced.length)}টা lesson, প্রতি skill-এ তিনটা: বাকি সব ভালো হলেও যেখানে নম্বর কাটে। এগুলো ৯০ দিনের plan-এ নেই। কোনো skill-এ test-এ 6.5 বা বেশি এলে সেটারগুলো খুলুন।`,
+              }}
+            />
+          </p>
+          <List lang={lang} lessons={advanced} results={results} />
         </section>
       )}
 

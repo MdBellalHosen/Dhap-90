@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import type { Db } from "@/db/connect";
 import { aiScores, attempts, recordings, studyLessons, submissions, users } from "@/db/schema";
 import { AiError, askJson, type Result, transcribe } from "@/features/ai/ask";
+import type { LessonKind } from "@/features/lessons/types";
 import { getPrompts } from "@/features/prompts/queries";
 import { questionOf } from "@/features/prompts/types";
 import { isWholeInterview, stepsFor } from "@/features/prompts/steps";
@@ -197,6 +198,10 @@ async function judgeSpeaking(list: Recording[]): Promise<{ score: NewScore; tran
   };
 }
 
+/** What the teacher may expect. Lessons from band 7 to 8 have no day in the plan. */
+const lessonLevel = (kind: LessonKind, dayNo: number | null) =>
+  kind === "advanced" ? "C1, working towards C2" : dayNo === null || dayNo <= 14 ? "A1 to A2" : dayNo <= 42 ? "A2 to B1" : "B2 to C1";
+
 async function judgeLesson(row: Submission): Promise<{ score: NewScore; transcript: string | null }> {
   const db = getDb();
   const [lesson] = await db.select().from(studyLessons).where(eq(studyLessons.id, row.lessonId!));
@@ -208,7 +213,7 @@ async function judgeLesson(row: Submission): Promise<{ score: NewScore; transcri
           .from(recordings)
           .where(and(eq(recordings.userId, row.userId), eq(recordings.lessonId, row.lessonId!)))
       : [];
-  const level = lesson!.dayNo === null || lesson!.dayNo <= 14 ? "A1 to A2" : lesson!.dayNo <= 42 ? "A2 to B1" : "B2 to C1";
+  const level = lessonLevel(lesson!.kind, lesson!.dayNo);
   const head = `The task:\n${task.prompt.en}`;
 
   let text = row.text;

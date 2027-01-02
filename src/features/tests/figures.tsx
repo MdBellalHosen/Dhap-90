@@ -13,6 +13,10 @@ const TITLES: Record<FigureId, string> = {
     "Plan of Kingsmoor Farm. The gate is at the bottom, in the middle. From the gate a path runs north to a pond in the centre. C is a small building on the left of this path. F is a building on the right of it, opposite C. A is a long building on the west side of the pond, close to the water. G is in the corner at the top on the left, with a garden. B is a large building behind the pond, at the top in the middle. D is on the east side of the pond, close to the water. E is in the corner at the top on the right. A fence with a small gate in it runs down the east side, and H is behind this fence.",
   "linford-station":
     "Plan of Linford Station. The main entrance is at the bottom, in the middle, and the street runs along the bottom. Inside is a large hall with a clock in the centre. At the top the hall ends at the platform gates, and behind them the platform runs from left to right. C is a room on the left of the hall, beside the entrance. E is a room on the left, nearer to the platform. G is a room on the right, beside the entrance. A is a room on the right, nearer to the platform. F is in the middle of the hall, half way between the clock and the gates. D is at the left end of the platform, and H is at the right end. B is outside the building, on the left, next to the street.",
+  "marlow-wetlands":
+    "Plan of Marlow Wetlands. The Visitor Centre is at the bottom, in the middle, and the car park is at the bottom on the left. From the Visitor Centre a path runs north over a bridge to a place where it divides into three. A large lake with an island in it fills the top on the left, and a wood covers the right side. A is a small building between the car park and the Visitor Centre. B is on the right of the path, before the bridge. C is on the left of the path, before the bridge. D is at the far end of the west path, south of the lake. E is on the island. F is on the east path, where the wood begins. G is at the far end of the east path, in the middle of the wood. H is on the east shore of the lake, straight on from the place where the path divides.",
+  "harbour-tram":
+    "Map of the area around a new tram stop. The tram line runs from left to right across the middle, and the stop, Harbour Square, is in the centre, with a square north of it. The water is at the bottom. From the stop a street runs north to a roundabout, and another street runs south to the water. A is on the west side of the square, next to the stop. B is on the east side of the square, next to the stop. C is on the roundabout, at the top in the middle. D is in the corner at the top on the left. E is in the corner at the top on the right. F is south of the line, on the corner of the street to the water, on the west side. G is at the water, at the end of the street. H is south of the line, at the right edge of the map.",
   "drip-irrigation":
     "Diagram of a drip system. 1 is a container on a platform about two metres high. Water leaves it through 2, a small box on the pipe. 3 is the pipe that runs along the edge of the field. Narrow tubes lead off it between the plants. 4 is a small hole in a tube beside a plant, with a drop of water coming out.",
 };
@@ -220,6 +224,75 @@ function Station() {
   );
 }
 
+function Wetlands() {
+  const trees = [[455, 90], [505, 70], [560, 95], [470, 150], [575, 170], [460, 290], [510, 320], [565, 290], [540, 370], [480, 375]] as const;
+  return (
+    <svg viewBox="0 0 600 440" role="img" aria-label={TITLES["marlow-wetlands"]} className="w-full">
+      <rect x="1" y="1" width="598" height="438" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* lake, island, channel */}
+      <ellipse cx="195" cy="110" rx="165" ry="82" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <ellipse cx="185" cy="112" rx="46" ry="26" className="fill-sheet stroke-petrol" strokeWidth="2" />
+      <Label x={90} y={108}>Lake</Label>
+      <path d="M8 292 H408 C440 292 430 420 470 432" className="fill-none stroke-petrol" strokeWidth="9" opacity="0.45" />
+      {/* wood */}
+      {trees.map(([x, y]) => (
+        <path key={`${x} ${y}`} d={`M${x} ${y - 20} l15 28 h-30 z M${x} ${y + 8} v9`} className="fill-petrol-wash stroke-soft" strokeWidth="2" />
+      ))}
+      <Label x={520} y={262}>Wood</Label>
+      {/* paths */}
+      <path d="M300 372 V232 M300 232 H62 M300 232 H540 M300 232 C330 200 372 190 384 148" className="fill-none stroke-soft" strokeWidth="9" strokeLinecap="round" opacity="0.6" />
+      <path d="M284 276 v32 M316 276 v32" className="stroke-ink" strokeWidth="4" />
+      <Label x={326} y={280} anchor="start">Bridge</Label>
+      {/* buildings */}
+      <rect x="230" y="374" width="140" height="46" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <Label x={300} y={403}>Visitor Centre</Label>
+      <rect x="18" y="374" width="100" height="46" rx="3" className="fill-none stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <Label x={68} y={403}>Car park</Label>
+      <Spot x={174} y={397}>A</Spot>
+      <Spot x={346} y={338}>B</Spot>
+      <Spot x={254} y={338}>C</Spot>
+      <Spot x={48} y={232}>D</Spot>
+      <Spot x={185} y={112}>E</Spot>
+      <Spot x={418} y={232}>F</Spot>
+      <Spot x={556} y={232}>G</Spot>
+      <Spot x={388} y={130}>H</Spot>
+    </svg>
+  );
+}
+
+function Tram() {
+  return (
+    <svg viewBox="0 0 600 440" role="img" aria-label={TITLES["harbour-tram"]} className="w-full">
+      <rect x="1" y="1" width="598" height="438" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* water */}
+      <path d="M2 396 C100 380 200 408 300 394 S500 384 598 398 V438 H2 Z" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <Label x={90} y={424}>Water</Label>
+      {/* streets */}
+      <path d="M300 212 V96 M300 236 V372 M300 76 H40 M300 76 H560" className="fill-none stroke-soft" strokeWidth="9" strokeLinecap="round" opacity="0.6" />
+      <circle cx="300" cy="76" r="30" className="fill-sheet stroke-soft" strokeWidth="9" opacity="0.9" />
+      {/* square */}
+      <rect x="216" y="146" width="168" height="62" rx="3" className="fill-none stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      {/* line and stop */}
+      <path d="M8 218 H592 M8 230 H592" className="stroke-ink" strokeWidth="3" />
+      {Array.from({ length: 29 }, (_, i) => (
+        <path key={i} d={`M${18 + i * 20} 213 V235`} className="stroke-ink" strokeWidth="2" opacity="0.5" />
+      ))}
+      <rect x="248" y="212" width="104" height="24" rx="4" className="fill-mist stroke-ink" strokeWidth="2" />
+      <Label x={300} y={230}>Stop</Label>
+      <Label x={300} y={166}>Square</Label>
+      <Label x={60} y={204}>Tram line</Label>
+      <Spot x={192} y={178}>A</Spot>
+      <Spot x={408} y={178}>B</Spot>
+      <Spot x={300} y={76}>C</Spot>
+      <Spot x={48} y={112}>D</Spot>
+      <Spot x={552} y={112}>E</Spot>
+      <Spot x={256} y={270}>F</Spot>
+      <Spot x={300} y={376}>G</Spot>
+      <Spot x={556} y={270}>H</Spot>
+    </svg>
+  );
+}
+
 function Drip() {
   const plants = [250, 350, 450, 550];
   return (
@@ -263,7 +336,7 @@ function Drip() {
 }
 
 export function Figure({ id }: { id: FigureId }) {
-  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "kingsmoor-farm": Farm, "linford-station": Station, "drip-irrigation": Drip }[id];
+  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "kingsmoor-farm": Farm, "linford-station": Station, "marlow-wetlands": Wetlands, "harbour-tram": Tram, "drip-irrigation": Drip }[id];
   return (
     <figure className="max-w-2xl">
       <Drawing />

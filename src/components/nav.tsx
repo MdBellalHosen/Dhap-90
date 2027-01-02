@@ -26,6 +26,8 @@ const HOME: [string, string][] = [
   ["/bangla-to-english", "/writing"],
   ["/pronunciation", "/speaking"],
   ["/shadowing", "/speaking"],
+  ["/talk", "/speaking"],
+  ["/report", "/progress"],
 ];
 
 function isInside(path: string, href: string): boolean {
@@ -67,7 +69,7 @@ export function Nav({
         <span>
           {pick(lang, item.text)}
           {(counts[item.href] ?? 0) > 0 && (
-            <span className="ml-1.5 rounded-full bg-petrol px-1.5 text-sm font-semibold text-on-petrol">
+            <span className="ml-1.5 inline-block rounded-full bg-petrol px-1.5 text-sm font-semibold text-on-petrol">
               {num(lang, counts[item.href]!)}
               <span className="sr-only">{pick(lang, { en: " to do today", bn: "টা আজ করার" })}</span>
             </span>

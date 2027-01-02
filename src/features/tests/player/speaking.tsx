@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { MicLevel } from "@/components/mic-level";
 import { useRecorder } from "@/components/use-recorder";
 import type { Clip } from "@/features/lessons/types";
 import { PREPARE, type Step } from "@/features/prompts/steps";
@@ -351,7 +352,7 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
           {(phase === "preparing" || phase === "answering") && (
             <p className={`text-4xl font-bold tabular-nums ${phase === "answering" && left <= 10 ? "text-brick" : ""}`}>{show(left)}</p>
           )}
-          {phase === "answering" && <Level value={recorder.level} ui={ui} />}
+          {phase === "answering" && <MicLevel value={recorder.level} lang={ui} />}
           {phase === "preparing" && (
             <button type="button" className="button button-main" onClick={() => void talk()}>
               {pick(ui, { en: "I am ready to speak", bn: "আমি বলতে তৈরি" })}
@@ -364,21 +365,6 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
           )}
         </div>
       </main>
-    </div>
-  );
-}
-
-/** Shows that the microphone hears something. */
-function Level({ value, ui }: { value: number; ui: Lang }) {
-  return (
-    <div
-      role="img"
-      aria-label={pick(ui, { en: "Microphone is on", bn: "Microphone চালু" })}
-      className="flex h-8 items-center gap-1"
-    >
-      {[0.35, 0.6, 0.85, 1, 0.85, 0.6, 0.35].map((share, i) => (
-        <span key={i} className="w-1.5 rounded-full bg-petrol" style={{ height: `${Math.max(12, Math.min(1, value * share * 1.6) * 100)}%` }} />
-      ))}
     </div>
   );
 }

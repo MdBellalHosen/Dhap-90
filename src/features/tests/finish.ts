@@ -24,6 +24,7 @@ import { appToday } from "@/lib/dates";
 
 import { bandFor, type BandRow, trackFor } from "./bands";
 import { canonical, isWritten, markGroup, markWritten } from "./marking";
+import { FULL_TEST_DAYS } from "./mock";
 import { getPaper } from "./queries";
 import type { Exam, Paper } from "./types";
 
@@ -46,7 +47,7 @@ export const inputFor = (paper: Paper) => (paper === "writing" ? essayInput : pr
 export function dayOfTest(testId: string): number | null {
   const weekly = /^weekly-(\d+)$/.exec(testId)?.[1];
   if (weekly) return Number(weekly) * 7;
-  return { "full-1": 28, "full-2": 56, "full-3": 84, "full-4": 90 }[testId] ?? null;
+  return FULL_TEST_DAYS[testId] ?? null;
 }
 
 /** Only a whole paper of 40 questions has a band. */

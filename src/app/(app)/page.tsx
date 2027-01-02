@@ -310,6 +310,11 @@ function Aside({
           />
         )}
       </dl>
+      <p className="border-t border-line pt-3">
+        <Link href="/report" className="link inline-block py-1">
+          {pick(lang, { en: "Report on your week", bn: "আপনার সপ্তাহের রিপোর্ট" })}
+        </Link>
+      </p>
       <section className="border-t border-line pt-4">
         <h2 className="font-semibold">
           <Link href="/challenge" className="link">
