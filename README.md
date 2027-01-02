@@ -13,6 +13,7 @@
 | 3 | Module 0, ৭২টা grammar lesson, ১,৪৪০টা শব্দ, প্রথম সপ্তাহের lesson, ছোট practice | তৈরি |
 | 4 | Writing ও Speaking-এর AI score, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, ১১টা নতুন section | তৈরি |
 | 5 | General Training, backup, Content Manager, home screen, বাকি ৫টা section, Full Test 2, 3, 4, Weekly Test 9, 10, 11, ছোট mock | তৈরি |
+| 6 | আরও ২৪টা Listening ও Reading drill, AI key পরীক্ষার বোতাম, শিক্ষকের যাচাইয়ের sheet, প্রশ্নগুলো নতুন করে মেলানো | তৈরি |
 
 এখন app-এ যা করা যায়:
 
@@ -20,7 +21,7 @@
 - **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson, আর General Training-এর চিঠির ৯টা lesson। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
 - **Words:** দিনে ২০টা করে ১,৪৪০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। নিজের শব্দ যোগ, CSV import ও export
 - **Review:** আজ যেসব শব্দ, ভুল আর দুর্বল lesson আবার দেখা দরকার
-- **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ১৮টা drill
+- **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ৪২টা drill, প্রতিটা ধরনের অন্তত দুটো
 - **Writing:** ৬৯টা প্রশ্ন (chart, table, map, process, চিঠি আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
 - **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৩৬টা cue card আর ২৬টা Part 1 topic
 - **Tests:** ৩০ প্রশ্নের Placement Test, চার part-এর ৪টা Full Test, ৯টা Weekly Test, আর ব্যস্ত দিনের জন্য ২৫ ও ৫০ মিনিটের দুটো ছোট test। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
@@ -29,21 +30,26 @@
 - **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation, Shadowing, Chart Lab, Letter Lab, Idea Bank, Model Answers, Typing Trainer
 - **Daily Challenge:** দিনে ৫টা প্রশ্ন, প্রায় ৫ মিনিট, আর টানা কত দিন হলো
 - **Exam day, Free resources:** Bangladesh-এ booking থেকে ফল পর্যন্ত কী করবেন, টিক দেওয়ার তালিকা সহ; আর অফিসিয়াল practice page-এর link
-- **Content:** app-এ কী আছে, নিজে কী বানিয়েছেন, কী বদলেছেন। সরিয়ে রাখা, ফেরানো আর আগের মতো করা যায়
+- **Content:** app-এ কী আছে, নিজে কী বানিয়েছেন, কী বদলেছেন। সরিয়ে রাখা, ফেরানো আর আগের মতো করা যায়। প্রতিটা test ও drill-এর একটা sheet, print বা PDF করে শিক্ষককে দেওয়ার জন্য
 - **Backup:** সব কিছু এক file-এ নামানো আর ফেরানো
-- **AI ও পরিবর্তন:** কোন AI কতটা ব্যবহার হয়েছে, chat-এ কী কী বদলেছে, আর জানা band-এর essay দিয়ে AI-কে মেপে দেখা (Calibration)
+- **AI ও পরিবর্তন:** এক চাপে সব key পরীক্ষা, কোন AI কতটা ব্যবহার হয়েছে, chat-এ কী কী বদলেছে, আর জানা band-এর essay দিয়ে AI-কে মেপে দেখা (Calibration)
 - **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন। যেকোনো শব্দ বেছে নিলে তার অর্থ
 - **Mistakes:** lesson, drill ও test-এর প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
 - **Progress, Bands and target, Book scores:** band-এর হিসাব, লক্ষ্যের হিসাব, নিজের বইয়ের test-এর score
 
 যা জেনে রাখা দরকার:
 
-- Listening ও Reading-এর practice set ৩০টা, লক্ষ্য ছিল ৪৮টা। আরও লাগলে chat-এ বলে নিজে বানানো যায়।
 - কণ্ঠগুলো British আর American। Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা **Free resources**-এ আছে।
 
-**AI-এর অংশ আসল key দিয়ে এখনও পরীক্ষা করা হয়নি।** Code পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা ঠিক উত্তর, ভুল উত্তর, ব্যস্ত থাকা আর বন্ধ থাকা সব অভিনয় করে। আসল AI কত ভালো বিচার করে তা আপনার key বসানোর পরই দেখা যাবে। তাই প্রথমে **Calibration** করে নেওয়া ভালো।
+**AI-এর অংশ আসল key দিয়ে এখনও পরীক্ষা করা হয়নি।** Code পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা ঠিক উত্তর, ভুল উত্তর, ব্যস্ত থাকা আর বন্ধ থাকা সব অভিনয় করে। আসল AI কত ভালো বিচার করে তা আপনার key বসানোর পরই দেখা যাবে। Key বসিয়ে এই ক্রমে এগোন: **AI ও পরিবর্তন → Key-গুলো পরীক্ষা করুন**, তারপর একটা essay score করান, তারপর **Calibration**।
 
-**Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে, কিন্তু কোনো শিক্ষক এখনও দেখেননি। কিছু ভুল মনে হলে সেটা হতে পারে। কণ্ঠগুলো computer-এর।
+**Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে। সব Full, Weekly, ছোট ও Placement Test-এর ৮০১টা প্রশ্ন AI উত্তর না দেখে আবার সমাধান করেছে: ৭৯৬টা মিলেছে, বাকি ৫টার কথা অস্পষ্ট ছিল, সেগুলো ঠিক করা হয়েছে। কিন্তু যে AI লিখেছে সে-ই মিলিয়েছে, **কোনো শিক্ষক এখনও দেখেননি**। কণ্ঠগুলো computer-এর।
+
+### শিক্ষক দিয়ে মিলিয়ে নেওয়া
+
+1. **Content → উত্তর মিলিয়ে দেখা** থেকে একটা test খুলুন, **Print করুন, বা PDF রাখুন** চাপুন।
+2. Sheet-টা শিক্ষককে দিন। আগে লেখা আর প্রশ্ন, উত্তর শেষে আলাদা পাতায়, তাই app-এ তাঁর account লাগে না।
+3. কোনো উত্তর ভুল হলে chat-এ বলে ঠিক করুন, তারপর sheet-এর নিচে তাঁর নাম লিখে **মেলানো হয়েছে** চাপুন। পরে প্রশ্ন বদলালে app নিজে থেকে জানায় যে আবার মেলাতে হবে।
 
 ## এক নজরে
 
@@ -154,7 +160,8 @@ Browser-এ http://localhost:3000 খুলুন।
 
 1. [Google AI Studio](https://aistudio.google.com)-তে Google account দিয়ে ঢুকে **Get API key** থেকে একটা key বানান। Card লাগে না। বয়স ১৮ বা বেশি হতে হয়।
 2. Key-টা `.env.local`-এ `GEMINI_API_KEY=`-এর পরে, আর Vercel-এর **Environment Variables**-এ বসান। তারপর redeploy।
-3. ইচ্ছা হলে [Groq](https://console.groq.com) আর [OpenRouter](https://openrouter.ai) থেকেও একই ভাবে। Groq বাংলাদেশ থেকে চলে কিনা আমরা যাচাই করতে পারিনি।
+3. App-এ **AI ও পরিবর্তন** খুলে **Key-গুলো পরীক্ষা করুন** চাপুন। প্রতিটা service-কে ছোট একটা প্রশ্ন আর তিন সেকেন্ডের একটা recording পাঠায়, আর কিছু না চললে কেন চলছে না তা সহজ কথায় বলে।
+4. ইচ্ছা হলে [Groq](https://console.groq.com) আর [OpenRouter](https://openrouter.ai) থেকেও একই ভাবে। Groq বাংলাদেশ থেকে চলে কিনা আমরা যাচাই করতে পারিনি।
 
 Key কাউকে দেখাবেন না, chat-এও লিখবেন না। **Free plan-এ Google আপনার লেখা আর কথা নিজের product ভালো করতে ব্যবহার করতে পারে**, তাই essay বা speaking-এ ব্যক্তিগত গোপন কথা রাখবেন না।
 
@@ -164,7 +171,7 @@ Key কাউকে দেখাবেন না, chat-এও লিখবেন
 2. নিজের PC-র `.env.local`-এ সেই `DATABASE_URL` বসিয়ে `npm run db:migrate` ও `npm run db:seed` চালান।
 3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
 4. **Environment Variables**-এ ওপরের প্রথম পাঁচটা মান আর `GEMINI_API_KEY` বসান।
-5. Deploy করুন, তারপর live link-এ login করুন। এভাবে GitHub থেকেই deploy করুন: audio প্রায় 87 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমার কাছাকাছি চলে যায়।
+5. Deploy করুন, তারপর live link-এ login করুন। এভাবে GitHub থেকেই deploy করুন: audio প্রায় 95 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমায় আটকে যেতে পারে।
 6. Vercel-এর **Settings → Functions**-এ function-এর region আর Neon project-এর region কাছাকাছি রাখুন (বাংলাদেশ থেকে দুটোই Singapore ভালো)। দূরে থাকলে page আর score আসতে দেরি হয়।
 
 কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
@@ -175,7 +182,7 @@ App live থাকলে **আগে database আপডেট করুন, ত�
 
 ```bash
 git fetch
-git checkout phase-5-complete
+git checkout phase-6-practice
 npm install
 npm run db:migrate
 npm run db:seed
@@ -250,7 +257,8 @@ Dhap-90/
       guide/          পরীক্ষার দিনের তালিকা
       backup/         backup বানানো ও ফেরানো
       content/        Content পাতা
-      ai/             কোন AI-কে কখন জিজ্ঞেস করা হয়, ব্যর্থ হলে কী হয়
+      checking/       শিক্ষকের যাচাইয়ের sheet
+      ai/             কোন AI-কে কখন জিজ্ঞেস করা হয়, ব্যর্থ হলে কী হয়, key পরীক্ষা
       scoring/        Writing ও Speaking-এর band-এর নিয়ম, feedback, calibration
       prompts/        প্রশ্ন, chart আঁকা, interview-এর ধাপ
       chat/           chat-এর action, Undo
@@ -308,7 +316,8 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
 | ঠিক উত্তরকে ভুল ধরেছে | **My answer is also right** চাপুন (test-এ Result page-এ, lesson-এ প্রশ্নের নিচে) |
 | Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। Lesson-এ অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
-| Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় দেখুন কী হয়েছে, একটু পরে আবার score চান |
+| Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় **Key-গুলো পরীক্ষা করুন** চাপলে কারণ দেখাবে। তারপর আবার score চান |
+| "The key was refused" | Key আবার copy করুন, আগে-পরে ফাঁকা জায়গা ছাড়া, Vercel-এ বসিয়ে redeploy |
 | "There is no such model any more" | `GEMINI_MODEL`-এ AI Studio-তে দেখানো নতুন free model-এর নাম বসিয়ে redeploy |
 | "The file could not be read to the end" (backup ফেরানোর সময়) | কিছুই বদলায়নি। File-টা পুরো নেমেছে কিনা দেখুন, আর app নতুন version হলে আগে `npm run db:migrate` চালান |
 | Database-এর জায়গা ফুরাচ্ছে | **Speaking** পাতা থেকে পুরোনো sound মুছুন, লেখা আর score থেকে যাবে |

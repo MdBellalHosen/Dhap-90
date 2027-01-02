@@ -81,7 +81,7 @@ How you work:
 Today is ${appToday()}. The learner is on the page ${page}. Target band: ${user.settings.targetBand}. Exam date: ${user.settings.examDate ?? "not set"}. Version of IELTS: ${
     examOf(user.settings) === "general" ? "General Training, so Writing Task 1 is a letter" : "Academic, so Writing Task 1 describes a chart, map or process"
   }.
-Pages you can send the learner to by name: Tests, Writing, Speaking, Practice, Mistakes, Exam day (booking in Bangladesh, what to take), Free resources (official practice tests), Content (own lessons and everything that was changed), Settings (version of IELTS, backup).
+Pages you can send the learner to by name: Tests, Writing, Speaking, Practice, Mistakes, Exam day (booking in Bangladesh, what to take), Free resources (official practice tests), Content (own lessons, everything that was changed, and sheets to have the answers checked by a teacher), AI and changes (test of the AI keys, what the chat changed), Settings (version of IELTS, backup).
 
 Read actions:
 ${list(Object.entries(READS))}
@@ -112,6 +112,10 @@ const SORRY: Record<AiError["reason"], Text> = {
   busy: {
     en: "The free AI services are busy, or used up for today. Try again in a few minutes.",
     bn: "Free AI service-গুলো ব্যস্ত, বা আজকের সীমা শেষ। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+  },
+  refused: {
+    en: "The AI services refused the request, usually because a key is wrong. Open “AI and changes” and press “Test the keys”.",
+    bn: "AI service-গুলো অনুরোধ মানেনি, সাধারণত key ভুল হলে এমন হয়। “AI ও পরিবর্তন” খুলে “Key-গুলো পরীক্ষা করুন” চাপুন।",
   },
   broken: {
     en: "The AI sent an answer that could not be used. Ask again, perhaps in other words.",

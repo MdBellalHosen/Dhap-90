@@ -55,6 +55,22 @@ export default async function ContentPage() {
       </div>
 
       <section>
+        <h2 className="text-2xl font-bold">{pick(lang, { en: "Check the answers", bn: "উত্তর মিলিয়ে দেখা" })}</h2>
+        <p className="mt-2 max-w-prose">
+          <Bi
+            lang={lang}
+            text={{
+              en: "A sheet for every test that a teacher can solve on paper, and a place to note what has been checked.",
+              bn: "প্রতিটা test-এর একটা sheet, যা একজন শিক্ষক কাগজে সমাধান করতে পারেন, আর কোনটা মেলানো হয়েছে তা লিখে রাখার জায়গা।",
+            }}
+          />
+        </p>
+        <Link href="/content/check" className="button button-plain mt-4">
+          {pick(lang, { en: "Open the sheets", bn: "Sheet-গুলো খুলুন" })}
+        </Link>
+      </section>
+
+      <section>
         <h2 className="text-2xl font-bold">{pick(lang, { en: "Made by you", bn: "আপনার তৈরি" })}</h2>
         {here.length === 0 ? (
           <p className="mt-2">{pick(lang, { en: "No lessons or tests of your own yet.", bn: "এখনও নিজের কোনো lesson বা test নেই।" })}</p>

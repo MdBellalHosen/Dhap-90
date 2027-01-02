@@ -4,9 +4,9 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.4 |
+| Version | 2.5 |
 | তারিখ | 2 January 2027 |
-| অবস্থা | ৫টা phase-এরই code তৈরি। দুটো কাজ বাকি: AI-এর অংশ আসল key দিয়ে দেখা (এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15) |
+| অবস্থা | ৬টা phase-এরই code তৈরি। দুটো কাজ বাকি, যা Admin-কে করতে হবে: আসল AI key বসিয়ে দেখা (code এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
 | মাসিক খরচ | $0, যতক্ষণ free limit-এর ভেতরে এবং ব্যক্তিগত ব্যবহারে থাকে |
@@ -692,7 +692,7 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 3 | Error Log | সব ভুল এক জায়গায়, 2, 7, 21 দিন পর আবার। ফাঁকা উত্তর জমা হয় না। নিজেও লেখা যায় | 2, তৈরি |
 | 4 | Target Planner | কোন skill-এ কত পেলে 8.0 হয় | 2, তৈরি |
 | 5 | Band Calculator | Raw score থেকে band | 2, তৈরি |
-| 6 | Question Type Drills | ১৬ ধরনের কৌশল, প্রতিটার drill। এখন ১৮টা drill, পরে আরও | 2, তৈরি |
+| 6 | Question Type Drills | ১৬ ধরনের কৌশল, প্রতিটার drill। এখন ৪২টা drill, প্রতিটা ধরনের অন্তত দুটো, প্রথমটা সহজ | 2 ও 6, তৈরি |
 | 7 | Dictation Lab | শুনে লেখা, শব্দে শব্দে মেলানো। ৮টা set, A1 থেকে C1 | 3, তৈরি |
 | 8 | Spelling and Numbers | নাম, নম্বর, তারিখ, বানান। ৬টা set, Dictation পাতায় | 3, তৈরি |
 | 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা। এখন ৬টা talk, বাক্য ধরে বা একটানা | 4, তৈরি |
@@ -719,6 +719,8 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 30 | AI Tutor | যেকোনো প্রশ্নের পাশে "এটা বোঝাও" বোতাম | 4, তৈরি |
 
 **Admin tools (আলাদা, সব তৈরি):** AI Calibrate, AI Usage ও Change Log, Settings, Backup (Settings-এর ভেতরে), আর Content Manager। Content Manager-এ দেখা যায় app-এ কী কত আছে, নিজের বানানো lesson ও test (সরিয়ে রাখা, ফেরানো), আর কী কী বদলানো হয়েছে (আগের মতো করা, "এটাও ঠিক" বলা উত্তর ফিরিয়ে নেওয়া)। নতুন কিছু বানানো হয় chat থেকে।
+
+**Check sheet (Phase 6, তৈরি):** প্রতিটা test ও drill-এর একটা পাতা যা print বা PDF করে শিক্ষককে দেওয়া যায়। আগে passage বা script আর প্রশ্ন, শেষে আলাদা পাতায় উত্তর, প্রমাণ আর কারণ। মেলানো হলে কে, কবে তা লেখা থাকে। পরে ওই test-এর লেখা, প্রশ্ন বা উত্তর বদলালে চিহ্নটা আর গোনা হয় না। Tests পাতায় কতগুলো মেলানো হয়েছে তা দেখা যায়।
 
 Section 10-এর শব্দগুলো সাধারণ ধারণা থেকে নেওয়া, গবেষণায় যাচাই করা নয়। ব্যবহারের সময় নিজের recording দেখে তালিকা ঠিক করতে হবে।
 
@@ -837,6 +839,8 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 3. সব ব্যর্থ হলে উত্তর save থাকে, কারণটা দেখায়, সাথে আবার score চাওয়ার বোতাম।
 4. কোন model score দিয়েছে তা result-এ লেখা থাকে।
 5. Key না বসালেও app চলে: লেখা, বলা, নমুনা উত্তর আর নিজে মেলানোর তালিকা থাকে, শুধু AI-এর score আর chat বন্ধ থাকে।
+6. "ব্যস্ত" আর "মানেনি" আলাদা করে বলে। Key ভুল হলে অপেক্ষা করে লাভ নেই, তাই তখন key পরীক্ষা করতে পাঠায়।
+7. **Key পরীক্ষা (AI ও পরিবর্তন পাতায়):** প্রতিটা service ও model-কে ছোট একটা প্রশ্ন, আর যারা শোনে তাদের তিন সেকেন্ডের একটা recording পাঠায়। কিছু না চললে কারণ আর করণীয় দুই ভাষায়: key ভুল, জায়গা থেকে চলে না, সীমা শেষ, model নেই, privacy setting, টাকা চাইছে, উত্তর আসেনি।
 
 ### 14.4 Database
 
@@ -959,19 +963,20 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 | Full Mock | ৪টা, চার part, Academic ও General Training | পূরণ |
 | Weekly Test | ৯টা, চার skill | পূরণ |
 | ছোট mock | Express ১টা, Mini ১টা | |
-| Practice set | ১৮টা drill, Dictation ও Numbers ১৪টা, Speed Reading ৬টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ৬টা, Shadowing ৬টা, Typing ৬টা, চিঠির practice ৩টা, Idea Bank ১২টা topic | **বাকি:** Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৩০টা। চাইলে chat থেকে নিজেও বানানো যায় |
+| Practice set | ৪২টা drill (১৮টা Listening, ২৪টা Reading), Dictation ও Numbers ১৪টা, Speed Reading ৬টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ৬টা, Shadowing ৬টা, Typing ৬টা, চিঠির practice ৩টা, Idea Bank ১২টা topic | পূরণ: Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৫৪টা। চাইলে chat থেকে নিজেও বানানো যায় |
 | Placement test | ১টা | পূরণ |
 
-সব মিলিয়ে ৩৪টা test ও drill, ৯৪১টা প্রশ্ন। General Training-এর Section 3-এর প্রশ্নগুলো Academic passage 2-এরই, তাই আলাদা করে গুনলে ৭৮১টা।
+সব মিলিয়ে ৫৮টা test ও drill, ১,০৮০টা প্রশ্ন। এর ১৬০টা General Training-এর। বাকি ৯২০টা।
 
 Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার চেয়ে সহজ আর ছোট (Listening ২০, Reading ১৩ প্রশ্ন), কারণ সেটা প্রথম সপ্তাহের পড়া দেখে।
 
 **তৈরির নিয়ম**
 1. AI দিয়ে নতুন খসড়া, অথবা public domain উৎস থেকে। VOA Learning English-এর text ও MP3 public domain, credit দিতে হয়; AP, Reuters ও AFP-র অংশ বাদ [30]।
 2. `content:check` চালানো।
-3. মানুষ প্রতিটা উত্তর নিজে সমাধান করে মেলাবে। **এখন পর্যন্ত কোনো content-এ এই ধাপ হয়নি** (test, lesson, শব্দ), তাই Tests ও Lessons page-এ সেটা লেখা আছে।
-4. বাংলা অনুবাদ review।
-5. Publish।
+3. উত্তর না দেখে আবার সমাধান। January 2027-এ সব Full (Academic ও General Training), Weekly, ছোট ও Placement Test-এর ৮০১টা প্রশ্নে এটা AI দিয়ে করা হয়েছে: ৭৯৬টা মিলেছে, ৫টায় আরেকটা উত্তরও ঠিক মনে হতে পারত। ওই ৫টা, আর পড়ার সময় চোখে পড়া আরও ২টা প্রশ্ন ও ২টা বাক্য, ঠিক করা হয়েছে। Drill-এ এই ধাপ হয়নি।
+4. মানুষ প্রতিটা উত্তর নিজে সমাধান করে মেলাবে। ৩ নম্বর ধাপ এর বদলি নয়, কারণ যে AI লিখেছে সে-ই মিলিয়েছে। **এখন পর্যন্ত কোনো content-এ মানুষের এই ধাপ হয়নি** (test, lesson, শব্দ), তাই Tests ও Lessons page-এ সেটা লেখা আছে। Check sheet দিয়ে করা যায় (অংশ 11)।
+5. বাংলা অনুবাদ review।
+6. Publish।
 
 **Audio:** Kokoro-র licence Apache 2.0, American ও British voice আছে [31]। আসল test-এ Australian ও New Zealand accent-ও থাকে [5], যার জন্য পরিষ্কার licence-এর free voice পাওয়া যায়নি। তাই এই accent-এর practice অফিসিয়াল page-এর link দিয়ে হবে।
 
@@ -986,13 +991,14 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | 3. শেখার অংশ (তৈরি) | Module 0, 72 grammar lesson, ১,৪৪০ শব্দ ও review, সপ্তাহ ১-এর skill lesson, Weekly Test 1, ছোট practice | Module 0 থেকে Day 7 একটানা করা যায় |
 | 4. AI (তৈরি) | Writing ও Speaking score, calibration, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, Weekly Test 2, 3, 5, 6, 7, Full Mock 1-এর চার part, ১১টা নতুন section | চার part-এর Full Mock-এর overall band আসে, chat-এর বদল Undo করা যায় |
 | 5. পূর্ণতা (তৈরি) | বাকি ৫টা section, Content Manager, GT mode, Express ও Mini mock, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
+| 6. মজবুত করা (তৈরি) | ২৪টা নতুন Listening ও Reading drill, AI key পরীক্ষা, শিক্ষকের যাচাইয়ের sheet, test-গুলো নতুন করে মেলানো | প্রতিটা প্রশ্নের ধরনে অন্তত দুটো drill, ভুল key-র কারণ app নিজে বলে, যেকোনো test কাগজে যাচাই করানো যায় |
 
 প্রতিটা phase-এ deploy হবে, তাই শুরু থেকেই ব্যবহার করা যাবে।
 
 **এরপর যা করা ভালো, এই ক্রমে:**
-1. আসল AI key বসিয়ে একটা essay আর একটা Speaking score করানো, তারপর Calibration।
-2. একজন শিক্ষক বা ভালো English জানা কারও কাছে অন্তত Full Test-গুলোর উত্তর মিলিয়ে নেওয়া।
-3. বাকি ১৮টা Listening ও Reading practice set।
+1. আসল AI key বসিয়ে **Key-গুলো পরীক্ষা করুন** চাপা, একটা essay আর একটা Speaking score করানো, তারপর Calibration।
+2. Check sheet দিয়ে একজন শিক্ষক বা ভালো English জানা কারও কাছে অন্তত প্রথম কয়েকটা Weekly Test আর Full Test 1 মিলিয়ে নেওয়া।
+3. পড়া শুরু করা। কোথায় আটকাচ্ছেন সেটাই বলে দেবে এরপর কী বানানো দরকার।
 
 ---
 

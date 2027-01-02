@@ -41,8 +41,8 @@ The shops in Market Square stay open during the work, and the Saturday market mo
 9 The bus will leave at the same times as before. | TRUE | The timetable does not change | Only the journey may take longer. | শুধু যাত্রায় বেশি সময় লাগতে পারে।
 10 People who find walking difficult can travel in a taxi without paying. | TRUE | may order a taxi from the town council free of charge | They have to ring a day before. | একদিন আগে ফোন করতে হয়।
 11 A monthly ticket can be bought on the bus. | FALSE | Monthly tickets, however, are now sold only at the post office and on our website | Only weekly tickets are sold by the driver. | চালকের কাছে শুধু সাপ্তাহিকটা মেলে।
-12 Dogs of every kind travel free. | FALSE | Children under five travel free, as before, and so do guide dogs. | Only guide dogs are named. | শুধু guide dog-এর কথা আছে।
-13 Cyclists sometimes have to wait for the next bus. | NOT GIVEN | Bicycles may be taken on board after nine o'clock if there is enough room | The driver decides. We do not read how often there is no room. | চালক ঠিক করেন। কতবার জায়গা থাকে না, লেখা নেই।
+12 Passengers have to pay for a guide dog. | FALSE | Children under five travel free, as before, and so do guide dogs. | "So do" means that guide dogs travel free as well. | "So do" মানে guide dog-ও বিনা ভাড়ায় যায়।
+13 There is an extra charge for a bicycle. | NOT GIVEN | Bicycles may be taken on board after nine o'clock if there is enough room | We read when a bicycle may travel and who decides, but nothing about a price. | কখন সাইকেল নেওয়া যায় আর কে ঠিক করে সেটা আছে, দামের কথা নেই।
 14 The Saturday market will take place somewhere else for some weeks. | TRUE | the Saturday market moves to the car park behind the town hall | It moves while the work lasts. | কাজ চলা পর্যন্ত সরবে।
 `),
     ],

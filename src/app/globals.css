@@ -34,12 +34,6 @@
     --on-petrol: #10212f;
     --petrol-wash: #1d4353;
     --brick: #f2938f;
-  --chart-1: #338ced;
-  --chart-2: #e76624;
-  --chart-3: #00a888;
-  --chart-4: #d28e05;
-  --chart-5: #e24d8b;
-  --grass: #2c5240;
     --chart-1: #338ced;
     --chart-2: #e76624;
     --chart-3: #00a888;
@@ -60,7 +54,40 @@
   --on-petrol: #10212f;
   --petrol-wash: #1d4353;
   --brick: #f2938f;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --grass: #2c5240;
   color-scheme: dark;
+}
+
+/* Paper is white, whatever the screen looks like. */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --mist: #ffffff;
+    --sheet: #ffffff;
+    --ink: #17324d;
+    --soft: #4a6076;
+    --line: #c8d4de;
+    --petrol: #0a6070;
+    --on-petrol: #ffffff;
+    --petrol-wash: #e0eef0;
+    --brick: #b23a3a;
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm;
 }
 
 @theme inline {

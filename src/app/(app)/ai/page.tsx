@@ -6,6 +6,7 @@ import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
 import { getDb } from "@/db";
 import { changeLog } from "@/db/schema";
+import { KeyTest } from "@/features/ai/key-test";
 import { aiRoutes, type Provider } from "@/features/ai/routes";
 import { getUsage } from "@/features/ai/usage";
 import { undoFromList } from "@/features/chat/server-actions";
@@ -15,6 +16,9 @@ import { type Lang, num, pick, singleLang, type Text } from "@/lib/i18n";
 import { getLang } from "@/lib/prefs";
 
 export const metadata: Metadata = { title: "AI and changes" };
+
+/** The test of the keys waits for the slowest service. */
+export const maxDuration = 120;
 
 const SERVICES: Record<Provider, { name: string; key: string; does: Text }> = {
   gemini: {
@@ -43,6 +47,7 @@ const SERVICES: Record<Provider, { name: string; key: string; does: Text }> = {
 const LAST: Record<string, Text> = {
   "200": { en: "Working", bn: "কাজ করছে" },
   "429": { en: "The limit of the free plan is reached", bn: "Free plan-এর সীমা শেষ" },
+  "400": { en: "The request was refused. Test the keys.", bn: "অনুরোধ মানেনি। Key পরীক্ষা করুন।" },
   "401": { en: "The key was refused", bn: "Key মানেনি" },
   "403": { en: "The key was refused", bn: "Key মানেনি" },
   "404": { en: "There is no such model any more", bn: "এই নামের model আর নেই" },
@@ -106,6 +111,7 @@ export default async function AiPage() {
             );
           })}
         </ul>
+        {routes.length > 0 && <KeyTest lang={lang} />}
         {routes.length === 0 && (
           <p className="mt-4 max-w-prose">
             {pick(lang, {

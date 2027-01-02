@@ -119,7 +119,7 @@ async function judgeSpeaking(list: Recording[]): Promise<{ score: NewScore; tran
       // Nobody is free who can listen. Then a transcript has to do, without Pronunciation.
       if (!(error instanceof AiError)) throw error;
       console.error("No service could listen:", error.reason);
-      listenersBusy = error.reason === "busy";
+      listenersBusy = error.reason === "busy" || error.reason === "refused";
     }
   }
 
@@ -302,6 +302,10 @@ const PROBLEMS: Record<AiError["reason"] | "nothing", Text> = {
   busy: {
     en: "The free AI services are busy, or used up for today. Your work is saved. Try again in a few minutes.",
     bn: "Free AI service-গুলো ব্যস্ত, বা আজকের সীমা শেষ। আপনার কাজ save আছে। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+  },
+  refused: {
+    en: "The AI services refused the request, usually because a key is wrong. Your work is saved. Open “AI and changes” and press “Test the keys”.",
+    bn: "AI service-গুলো অনুরোধ মানেনি, সাধারণত key ভুল হলে এমন হয়। আপনার কাজ save আছে। “AI ও পরিবর্তন” খুলে “Key-গুলো পরীক্ষা করুন” চাপুন।",
   },
   broken: {
     en: "The AI sent an answer that could not be used. Your work is saved. Try again.",

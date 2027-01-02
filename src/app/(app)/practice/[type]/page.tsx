@@ -70,6 +70,9 @@ export default async function TypePage({ params }: Props) {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">{pick(lang, { en: "Drills", bn: "Drill" })}</h2>
+        {drills.length > 1 && (
+          <p className="mt-1 text-soft">{pick(lang, { en: "The first one is the easiest.", bn: "প্রথমটা সবচেয়ে সহজ।" })}</p>
+        )}
         <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-sheet">
           {drills.map((drill) => {
             const last = finished.find((one) => one.testId === drill.id);
