@@ -31,22 +31,22 @@ Fashion followed slowly. In the thirties the zip was advertised for children's c
 # Before the zip
 Ladies closed the buttons of their boots with a {7}
 Judson's invention was bought for bags of {8}
-It was unreliable: it became rusty and could suddenly {9}
+It was unreliable: it became rusty and had a habit of {9} open
 # Sundback's answer
 Hooks were replaced by metal {10}
-These fit together like {11}
+Each one fits into the next like a {11}
 # Later success
 In the 1930s advertisements said that the zip would help {12} to dress alone
-The company YKK produces even its own thread and {13}
+The company YKK produces even its own thread, machines and {13}
 `,
       `
 7 | hook | closed one by one with a small hook | One by one means every single button. | One by one মানে প্রতিটা বোতাম আলাদা।
 8 | mail | wanted them for its mail bags | Mail is the American word for post. | Mail হলো post-এর American শব্দ।
-9 | burst;open | it had an unpleasant habit of bursting open without warning | After could comes the plain form: burst. | Could-এর পরে মূল রূপ: burst।
+9 | bursting | it had an unpleasant habit of bursting open without warning | To burst open is to open suddenly, by force. | Burst open মানে চাপে হঠাৎ খুলে যাওয়া।
 10 | teeth | he put rows of small metal teeth | One tooth, many teeth. | একটা tooth, অনেক teeth।
-11 | spoons;spoon | every tooth fitted into the next like one spoon into another | Each has a hollow and a bump. | প্রতিটায় গর্ত আর উঁচু অংশ।
+11 | spoon | every tooth fitted into the next like one spoon into another | Each has a hollow and a bump. | প্রতিটায় গর্ত আর উঁচু অংশ।
 12 | children | the zip was advertised for children's clothes | "The little ones" are the children. | "The little ones" মানে বাচ্চারা।
-13 | brass;machines | It makes its own brass, its own thread and its own machines | Two answers are possible here. | এখানে দুটো উত্তর হতে পারে।
+13 | brass | It makes its own brass, its own thread and its own machines | The notes name the other two, so only the metal is left. | বাকি দুটো note-এ আছে, তাই বাকি থাকে শুধু ধাতুটা।
 `,
     ),
   ],
