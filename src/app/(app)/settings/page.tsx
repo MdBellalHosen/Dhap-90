@@ -7,9 +7,11 @@ import { signOut } from "@/app/login/actions";
 import { MoveForm } from "@/features/plan/move-form";
 import { getPlan } from "@/features/plan/queries";
 import { setTheme } from "@/features/settings/actions";
+import { BackupButton } from "@/features/backup/backup-button";
+import { RestoreForm } from "@/features/backup/restore-form";
 import { SettingsForm } from "@/features/settings/settings-form";
 import { requireUser } from "@/lib/auth/session";
-import { appToday } from "@/lib/dates";
+import { appToday, formatDate } from "@/lib/dates";
 import { pick } from "@/lib/i18n";
 import { getLang, getTheme } from "@/lib/prefs";
 
@@ -54,6 +56,44 @@ export default async function SettingsPage() {
             { value: "dark", label: pick(lang, { en: "Dark", bn: "গাঢ়" }) },
           ]}
         />
+      </section>
+
+      <section id="backup" className="border-t border-line pt-6">
+        <h2 className="text-xl font-bold">Backup</h2>
+        <p className="mt-1">
+          <Bi
+            lang={lang}
+            text={{
+              en: "One file with everything that is yours: plan, scores, essays, mistakes, words and chat. The sound of your recordings is not in it, only the words.",
+              bn: "আপনার সবকিছু এক file-এ: plan, score, essay, ভুল, শব্দ আর chat। Recording-এর audio থাকে না, শুধু কী বলেছিলেন তা লেখা থাকে।",
+            }}
+          />
+        </p>
+        <p className="mt-2 mb-4 text-soft">
+          {user.settings.backupOn
+            ? pick(lang, {
+                en: `Last backup: ${formatDate(user.settings.backupOn, "en")}`,
+                bn: `শেষ backup: ${formatDate(user.settings.backupOn, "bn")}`,
+              })
+            : pick(lang, { en: "No backup yet. Save one every month.", bn: "এখনও backup নেই। মাসে একটা নামিয়ে রাখুন।" })}
+        </p>
+        <BackupButton lang={lang} today={appToday()} />
+        <div className="mt-6">
+          <RestoreForm lang={lang} today={appToday()} />
+        </div>
+      </section>
+
+      <section className="border-t border-line pt-6">
+        <h2 className="text-xl font-bold">{pick(lang, { en: "On your phone", bn: "Phone-এ" })}</h2>
+        <p className="mt-1">
+          <Bi
+            lang={lang}
+            text={{
+              en: "Put Dhap 90 on the home screen and it opens like an app. iPhone: in Safari, Share, then Add to Home Screen. Android: in Chrome, the menu, then Add to Home screen.",
+              bn: "Dhap 90 home screen-এ রাখলে app-এর মতো খোলে। iPhone: Safari-তে Share, তারপর Add to Home Screen। Android: Chrome-এর menu থেকে Add to Home screen।",
+            }}
+          />
+        </p>
       </section>
 
       <section className="border-t border-line pt-6">

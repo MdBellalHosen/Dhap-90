@@ -17,6 +17,8 @@ export type PlanTask = {
   key: string;
   skill: Skill;
   title: Text;
+  /** What General Training does instead, when Writing Task 1 is about a picture. */
+  general?: Text;
   minutes: number;
   shortMinutes: number;
   /** The day counts as done when every required task is ticked. */

@@ -6,6 +6,7 @@ import { Bi } from "@/components/bi";
 import { ShareBar } from "@/components/share-bar";
 import { isPassed } from "@/features/lessons/marking";
 import { getLessons } from "@/features/lessons/queries";
+import { examOf } from "@/features/settings/types";
 import { getPlan } from "@/features/plan/queries";
 import { studyTotals } from "@/features/plan/totals";
 import { getResults } from "@/features/results/queries";
@@ -33,7 +34,7 @@ export default async function ProgressPage() {
     getScores(user.id),
     getAccuracy(user.id),
     getPlan(user.id),
-    getLessons(),
+    getLessons(examOf(user.settings)),
     getResults(user.id, "lesson"),
     getWordDays(user.id),
   ]);

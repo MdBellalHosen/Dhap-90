@@ -7,6 +7,9 @@ export type Skill = "listening" | "reading" | "language";
 /** The four parts of the exam. */
 export type ExamSkill = "listening" | "reading" | "writing" | "speaking";
 
+/** The two versions of IELTS. Listening and Speaking are the same in both. */
+export type Exam = "academic" | "general";
+
 /** What a mistake in the Error Log is about. */
 export type LogSkill = ExamSkill | "grammar";
 
@@ -53,7 +56,7 @@ export type Layout =
   | { kind: "text"; paragraphs: string[] }
   | { kind: "list"; figure?: FigureId };
 
-export type FigureId = "ashmere-park" | "harbour-museum" | "drip-irrigation" | "westbrook-college";
+export type FigureId = "ashmere-park" | "harbour-museum" | "drip-irrigation" | "westbrook-college" | "kingsmoor-farm";
 
 export type Question = {
   number: number;
@@ -98,8 +101,8 @@ export type ListeningSection = SectionBase & {
 export type LanguageSection = SectionBase & { skill: "language" };
 export type TestSection = ReadingSection | ListeningSection | LanguageSection;
 
-/** "bank" holds single writing and speaking tasks taken on their own. */
-export type TestKind = "full" | "weekly" | "placement" | "drill" | "bank";
+/** "short" tests take 25 or 50 minutes. "bank" holds single writing and speaking tasks taken on their own. */
+export type TestKind = "full" | "weekly" | "short" | "placement" | "drill" | "bank";
 
 export type Test = {
   id: string;
@@ -109,4 +112,6 @@ export type Test = {
   /** Ids of its tasks in content/prompts. */
   writing?: string[];
   speaking?: string[];
+  /** What General Training has instead: the Reading sections, and the Writing tasks. */
+  general?: { sections?: ReadingSection[]; writing?: string[] };
 };

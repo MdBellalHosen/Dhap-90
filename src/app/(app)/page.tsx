@@ -4,6 +4,9 @@ import Link from "next/link";
 import { BandRail } from "@/components/band-rail";
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
+import { getStreak } from "@/features/challenge/queries";
+import { BackupButton } from "@/features/backup/backup-button";
+import { backupAge } from "@/features/backup/file";
 import { getLessons, type LessonSummary } from "@/features/lessons/queries";
 import { countDue } from "@/features/mistakes/queries";
 import { doBothToday, movePlanToToday } from "@/features/plan/actions";
@@ -13,7 +16,7 @@ import { canCatchUp, type Situation, situationOn } from "@/features/plan/schedul
 import { StartForm } from "@/features/plan/start-form";
 import { getResults } from "@/features/results/queries";
 import { getScores, latestBand } from "@/features/scores/queries";
-import type { UserSettings } from "@/features/settings/types";
+import { examOf, type UserSettings } from "@/features/settings/types";
 import { countWordsDue } from "@/features/words/queries";
 import { requireUser } from "@/lib/auth/session";
 import { appToday, daysBetween, formatDate } from "@/lib/dates";
@@ -27,7 +30,7 @@ export default async function TodayPage() {
   const [lang, plan, lessons, results] = await Promise.all([
     getLang(),
     getPlan(user.id),
-    getLessons(),
+    getLessons(examOf(user.settings)),
     getResults(user.id, "lesson"),
   ]);
   const intro = lessons.filter((lesson) => lesson.kind === "intro");
@@ -61,10 +64,11 @@ export default async function TodayPage() {
     );
   }
 
-  const [scores, mistakesDue, wordsDue] = await Promise.all([
+  const [scores, mistakesDue, wordsDue, streak] = await Promise.all([
     getScores(user.id),
     countDue(user.id),
     countWordsDue(user.id),
+    getStreak(user.id),
   ]);
   const bands = {
     listening: latestBand(scores, "listening"),
@@ -126,6 +130,7 @@ export default async function TodayPage() {
       </div>
 
       <Aside
+        streak={streak}
         lang={lang}
         plan={plan}
         settings={user.settings}
@@ -235,6 +240,7 @@ function Aside({
   bands,
   mistakesDue,
   wordsDue,
+  streak,
 }: {
   lang: Lang;
   plan: PlanEntry[];
@@ -243,10 +249,12 @@ function Aside({
   bands: { listening: number | null; reading: number | null };
   mistakesDue: number;
   wordsDue: number;
+  streak: { done: boolean; days: number };
 }) {
   const hasBand = bands.listening !== null || bands.reading !== null;
   const mock = plan.find((day) => (day.kind === "full_mock" || day.kind === "final_mock") && !day.done);
   const finished = plan.filter((day) => day.done).length;
+  const backupSince = backupAge(settings.backupOn, plan[0]?.date, today);
   const daysLeft = (date: string) => {
     const days = daysBetween(today, date);
     if (days <= 0) return pick(lang, { en: "today", bn: "আজ" });
@@ -302,6 +310,31 @@ function Aside({
           />
         )}
       </dl>
+      <section className="border-t border-line pt-4">
+        <h2 className="font-semibold">
+          <Link href="/challenge" className="link">
+            Daily Challenge
+          </Link>
+        </h2>
+        <p className="mt-1 text-soft">
+          {streak.done
+            ? pick(lang, { en: "Done for today.", bn: "আজকেরটা হয়ে গেছে।" })
+            : pick(lang, { en: "Five questions, five minutes.", bn: "পাঁচটা প্রশ্ন, পাঁচ মিনিট।" })}
+          {streak.days > 0 &&
+            ` ${pick(lang, { en: `${streak.days} ${streak.days === 1 ? "day" : "days"} in a row.`, bn: `টানা ${num("bn", streak.days)} দিন।` })}`}
+        </p>
+      </section>
+      {backupSince !== null && (
+        <section className="border-t border-line pt-4">
+          <h2 className="font-semibold">Backup</h2>
+          <p className="mt-1 mb-3 text-soft">
+            {settings.backupOn
+              ? pick(lang, { en: `The last one is ${backupSince} days old.`, bn: `শেষটা ${num("bn", backupSince)} দিন আগের।` })
+              : pick(lang, { en: "You have none yet. One file keeps all your work safe.", bn: "এখনও একটাও নেই। এক file-এ আপনার সব কাজ নিরাপদ থাকে।" })}
+          </p>
+          <BackupButton lang={lang} today={today} plain />
+        </section>
+      )}
     </aside>
   );
 }

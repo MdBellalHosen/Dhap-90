@@ -1,4 +1,5 @@
 import type { Track } from "@/features/tests/bands";
+import type { Exam } from "@/features/tests/types";
 import type { DateString } from "@/lib/dates";
 
 export type UserSettings = {
@@ -7,6 +8,8 @@ export type UserSettings = {
   /** Full days take about 3 hours, short days about 90 minutes. */
   dayLength: "full" | "short";
   examDate: DateString | null;
+  /** Which version of IELTS the learner takes. Missing means Academic. */
+  exam?: Exam;
   /** From the Placement Test. Missing until it is taken. */
   track?: Track;
   placementRaw?: number;
@@ -14,10 +17,16 @@ export type UserSettings = {
   calibration?: { model: string; rules: string; offset: number; missed: number; count: number };
   /** Places in the menu that the learner has hidden. */
   hidden?: string[];
+  /** Lines of the exam-day list that are ticked, such as "bag/id". */
+  ready?: string[];
+  /** The day of the last backup file. */
+  backupOn?: DateString;
 };
 
+export const examOf = (settings: Partial<UserSettings>): Exam => settings.exam ?? "academic";
+
 /** What the settings form holds. */
-export type SettingsInput = Pick<UserSettings, "targetBand" | "dayLength" | "examDate">;
+export type SettingsInput = Pick<UserSettings, "targetBand" | "dayLength" | "examDate"> & { exam: Exam };
 
 export const DEFAULT_SETTINGS: UserSettings = {
   targetBand: 8,

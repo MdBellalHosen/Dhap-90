@@ -32,6 +32,36 @@ export function task1(
   };
 }
 
+/** General Training Task 1: who to write to and why, the three points, and the first line. */
+export function letter(
+  id: string,
+  form: WritingForm,
+  topic: string,
+  title: [string, string],
+  question: [string, string],
+  points: [string, string, string],
+  opening: string,
+  samples: Sample[] = [],
+): Prompt {
+  return {
+    id: `gt1-${id}`,
+    skill: "writing",
+    part: 1,
+    form,
+    topic,
+    title: t(...title),
+    body: {
+      kind: "writing",
+      question: t(...question),
+      figures: [],
+      letter: { points, opening },
+      overview: null,
+      models: models(samples),
+    },
+    audio: null,
+  };
+}
+
 export function task2(
   id: string,
   form: WritingForm,

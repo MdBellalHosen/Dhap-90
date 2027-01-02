@@ -22,7 +22,13 @@ export function checkPrompt(prompt: Prompt): Problem[] {
   if (body.kind === "writing") {
     both("Question", body.question);
     if (!prompt.form) report("No form");
-    if (prompt.part === 1) {
+    if (body.letter) {
+      const { opening, points } = body.letter;
+      if (!/^Dear .+,$/.test(opening)) report("The letter does not begin with Dear ...,");
+      if (points.some((point) => !/^[a-z]/.test(point))) report("A point begins with a small letter: explain ...");
+      if (!/Write a letter to .+ In your letter$/.test(body.question.en.replace(/\n/g, " "))) report("The question does not lead to the points");
+      for (const model of body.models) if (!model.text.startsWith(opening)) report(`The band ${model.band} letter has another first line`);
+    } else if (prompt.part === 1) {
       if (body.figures.length === 0) report("No picture");
       if (!body.overview) report("No overview");
     }

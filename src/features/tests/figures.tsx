@@ -9,6 +9,8 @@ const TITLES: Record<FigureId, string> = {
     "Plan of a museum. The entrance is at the bottom, in the middle, and a round hall is in the centre. A is the room to the left of the entrance. B is the room to the right of the entrance. The ship gallery is on the left of the hall. C is on the right of the hall. The stairs are at the back, in the middle. D is the back corner to the left of the stairs. E is the back corner to the right of the stairs.",
   "westbrook-college":
     "Map of Westbrook College. The main gate is at the bottom, in the middle. From the gate a path runs north to a fountain. At the fountain one path goes west and one goes east. The main building stands north of the fountain. A is on the west side of the first path, between the gate and the fountain. B is on the east side of the first path, between the gate and the fountain. C is at the far end of the west path. D is on the north side of the west path, half way along. E is north of the main building. F is on the north side of the east path. The sports field is on the south side of the east path. G is at the far end of the east path.",
+  "kingsmoor-farm":
+    "Plan of Kingsmoor Farm. The gate is at the bottom, in the middle. From the gate a path runs north to a pond in the centre. C is a small building on the left of this path. F is a building on the right of it, opposite C. A is a long building on the west side of the pond, close to the water. G is in the corner at the top on the left, with a garden. B is a large building behind the pond, at the top in the middle. D is on the east side of the pond, close to the water. E is in the corner at the top on the right. A fence with a small gate in it runs down the east side, and H is behind this fence.",
   "drip-irrigation":
     "Diagram of a drip system. 1 is a container on a platform about two metres high. Water leaves it through 2, a small box on the pipe. 3 is the pipe that runs along the edge of the field. Narrow tubes lead off it between the plants. 4 is a small hole in a tube beside a plant, with a drop of water coming out.",
 };
@@ -135,6 +137,47 @@ function College() {
   );
 }
 
+function Farm() {
+  return (
+    <svg viewBox="0 0 600 440" role="img" aria-label={TITLES["kingsmoor-farm"]} className="w-full">
+      <rect x="1" y="1" width="598" height="438" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* paths */}
+      <path
+        d="M300 405 V292 M218 292 H382 C418 292 440 262 440 232 H560 M218 292 C176 292 92 300 92 250 V120 M300 292 H218"
+        className="fill-none stroke-soft"
+        strokeWidth="9"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+      <ellipse cx="300" cy="226" rx="82" ry="46" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <Label x={300} y={232}>Pond</Label>
+      {/* buildings */}
+      <rect x="196" y="322" width="74" height="46" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="330" y="322" width="74" height="46" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="140" y="166" width="54" height="116" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="28" y="28" width="128" height="88" rx="3" className="fill-none stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <rect x="58" y="44" width="68" height="52" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="212" y="40" width="176" height="98" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="402" y="172" width="58" height="42" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="432" y="40" width="68" height="56" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      {/* fence with a small gate */}
+      <path d="M512 120 V214 M512 250 V392" className="stroke-ink" strokeWidth="4" strokeDasharray="3 7" />
+      <path d="M512 214 L530 202" className="stroke-ink" strokeWidth="4" strokeLinecap="round" />
+      <Label x={524} y={386} anchor="start">Fence</Label>
+      <path d="M262 410 H286 M314 410 H338" className="stroke-ink" strokeWidth="6" strokeLinecap="round" />
+      <Label x={300} y={432}>Gate</Label>
+      <Spot x={233} y={345}>C</Spot>
+      <Spot x={367} y={345}>F</Spot>
+      <Spot x={167} y={224}>A</Spot>
+      <Spot x={92} y={70}>G</Spot>
+      <Spot x={300} y={89}>B</Spot>
+      <Spot x={431} y={193}>D</Spot>
+      <Spot x={466} y={68}>E</Spot>
+      <Spot x={566} y={232}>H</Spot>
+    </svg>
+  );
+}
+
 function Drip() {
   const plants = [250, 350, 450, 550];
   return (
@@ -178,7 +221,7 @@ function Drip() {
 }
 
 export function Figure({ id }: { id: FigureId }) {
-  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "drip-irrigation": Drip }[id];
+  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "kingsmoor-farm": Farm, "drip-irrigation": Drip }[id];
   return (
     <figure className="max-w-2xl">
       <Drawing />

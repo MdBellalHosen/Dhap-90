@@ -95,7 +95,7 @@ async function setDates(tx: Tx, user: User, list: DayDate[]) {
 
 /* Settings */
 
-type Patch = Partial<Pick<User["settings"], "targetBand" | "dayLength" | "examDate" | "hidden">>;
+type Patch = Partial<Pick<User["settings"], "targetBand" | "dayLength" | "examDate" | "exam" | "hidden">>;
 
 /** Read again, because one message can change two things. */
 async function settingsNow(tx: Tx, user: User): Promise<User["settings"]> {
@@ -430,6 +430,19 @@ export const CHANGES = {
       after: { targetBand: band },
       label: { en: `Target band ${band.toFixed(1)}`, bn: `লক্ষ্য band ${num("bn", band)}` },
       href: "/bands",
+    }),
+    undo: undoSettings,
+  }),
+
+  switch_mode: direct({
+    about:
+      'Chooses the version of IELTS. Reading and Writing Task 1 differ, and nothing is lost. args: {"exam": "academic" | "general"}',
+    args: z.object({ exam: z.enum(["academic", "general"]) }),
+    apply: async (tx, user, { exam }) => ({
+      before: await patchSettings(tx, user, { exam }),
+      after: { exam },
+      label: exam === "general" ? { en: "General Training", bn: "General Training" } : { en: "Academic", bn: "Academic" },
+      href: "/settings",
     }),
     undo: undoSettings,
   }),

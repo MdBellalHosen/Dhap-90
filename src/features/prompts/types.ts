@@ -4,8 +4,10 @@ import type { Text } from "@/lib/i18n";
 /* What the learner writes or talks about. Written in content/prompts, stored in the database. */
 
 export const TASK1_FORMS = ["bar", "line", "pie", "table", "mixed", "process", "map"] as const;
+/** General Training: the three tones of a letter. */
+export const LETTER_FORMS = ["formal", "semi_formal", "personal"] as const;
 export const TASK2_FORMS = ["opinion", "discussion", "two_questions", "advantages", "development"] as const;
-export type WritingForm = (typeof TASK1_FORMS)[number] | (typeof TASK2_FORMS)[number];
+export type WritingForm = (typeof TASK1_FORMS)[number] | (typeof LETTER_FORMS)[number] | (typeof TASK2_FORMS)[number];
 
 type Series = { name: string; values: number[] };
 
@@ -25,6 +27,9 @@ export type Place = {
   at: [number, number, number, number];
 };
 
+/** What a General Training letter has to cover, and the line it begins with. */
+export type Letter = { points: [string, string, string]; opening: string };
+
 /** An answer of a known level, with what makes it that level. */
 export type Model = { band: number; text: string; note: Text };
 
@@ -32,6 +37,7 @@ export type WritingBody = {
   kind: "writing";
   question: Text;
   figures: Chart[];
+  letter?: Letter;
   /** Task 1: what a good overview says. */
   overview: Text | null;
   models: Model[];
@@ -92,6 +98,9 @@ export const FORM_NAMES: Record<WritingForm, Text> = {
   mixed: { en: "Two charts", bn: "দুটো chart" },
   process: { en: "Process", bn: "Process" },
   map: { en: "Map or plan", bn: "Map বা নকশা" },
+  formal: { en: "Formal letter", bn: "Formal চিঠি" },
+  semi_formal: { en: "Semi-formal letter", bn: "Semi-formal চিঠি" },
+  personal: { en: "Personal letter", bn: "ব্যক্তিগত চিঠি" },
   opinion: { en: "Agree or disagree", bn: "একমত নাকি না" },
   discussion: { en: "Discuss both views", bn: "দুই মত আলোচনা" },
   two_questions: { en: "Two questions", bn: "দুটো প্রশ্ন" },
@@ -112,3 +121,8 @@ export const TASK_RULES: Record<1 | 2, { rule: string; words: number; minutes: n
     minutes: 40,
   },
 };
+
+/** The whole question as one text: for the AI, and for pages that show it in short. */
+export function questionOf({ question, letter }: Pick<WritingBody, "question" | "letter">): string {
+  return letter ? `${question.en}\n${letter.points.map((point) => `- ${point}`).join("\n")}` : question.en;
+}

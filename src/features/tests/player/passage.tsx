@@ -99,7 +99,7 @@ export function Passage({ section, title, paragraphs, highlights, onChange }: Pr
     <article ref={root} lang="en" className="reading relative max-w-[72ch]">
       <h2 className="mb-4 font-sans text-[1.4em] leading-tight font-bold">{title}</h2>
       {paragraphs.map((paragraph, i) => (
-        <div key={i} className={paragraph.label && paragraph.label.length > 2 ? "mb-6" : "mb-4 flex gap-4"}>
+        <div key={i} className={paragraph.label && paragraph.label.length > 2 ? `mb-4 ${i > 0 ? "mt-9" : ""}` : "mb-4 flex gap-4"}>
           {paragraph.label && <span className="block min-w-5 font-sans font-bold">{paragraph.label}</span>}
           <p data-paragraph={i}>
             {pieces(

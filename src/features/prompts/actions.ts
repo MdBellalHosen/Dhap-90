@@ -6,6 +6,8 @@ import { z } from "zod";
 
 import { getDb } from "@/db";
 import { attempts, tests } from "@/db/schema";
+import { examOf } from "@/features/settings/types";
+import type { Exam } from "@/features/tests/types";
 import { requireUser } from "@/lib/auth/session";
 
 import { getBank, getPrompts } from "./queries";
@@ -34,9 +36,14 @@ export async function startWork(form: FormData): Promise<void> {
   });
   const db = getDb();
   let ids = input.prompt;
+  let exam: Exam = "academic";
   if (input.testId) {
     const [test] = await db.select().from(tests).where(eq(tests.id, input.testId));
     ids = test?.[input.paper] ?? [];
+    if (test && input.paper === "writing" && test.writingGeneral.length > 0 && examOf(user.settings) === "general") {
+      ids = test.writingGeneral;
+      exam = "general";
+    }
   }
   const list = (await getPrompts(db, ids)).filter((prompt) => prompt.skill === input.paper);
   if (list.length === 0) redirect(input.testId ? "/tests" : `/${input.paper}`);
@@ -47,6 +54,7 @@ export async function startWork(form: FormData): Promise<void> {
       userId: user.id,
       testId: input.testId ?? BANK,
       paper: input.paper,
+      exam,
       mode: input.mode,
       parts: input.part.length > 0 ? [...new Set(input.part)].sort() : null,
       prompts: list.map((prompt) => prompt.id),

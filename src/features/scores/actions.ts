@@ -7,6 +7,7 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { bookScores } from "@/db/schema";
 import type { FormState } from "@/features/plan/actions";
+import { examOf } from "@/features/settings/types";
 import { bandFor } from "@/features/tests/bands";
 import { getBandRows } from "@/features/tests/queries";
 import { requireUser } from "@/lib/auth/session";
@@ -47,7 +48,11 @@ export async function addBookScore(_previous: FormState, form: FormData): Promis
       userId: user.id,
       raw: counted ? result : null,
       band: counted
-        ? bandFor(await getBandRows(), skill === "listening" ? "listening" : "reading_academic", result)
+        ? bandFor(
+            await getBandRows(),
+            skill === "listening" ? "listening" : examOf(user.settings) === "general" ? "reading_general" : "reading_academic",
+            result,
+          )
         : result,
     });
   refresh();

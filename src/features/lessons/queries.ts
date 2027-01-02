@@ -1,15 +1,17 @@
 import "server-only";
 
-import { and, asc, eq, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull, or } from "drizzle-orm";
 import { cache } from "react";
 
 import { getDb } from "@/db";
 import { studyLessons } from "@/db/schema";
 
+import type { Exam } from "@/features/tests/types";
+
 import type { Lesson } from "./types";
 
-/** Every lesson without its text. */
-export const getLessons = cache(async () => {
+/** Every lesson of this version of the exam, without its text. */
+export const getLessons = cache(async (exam: Exam) => {
   const rows = await getDb()
     .select({
       id: studyLessons.id,
@@ -21,7 +23,7 @@ export const getLessons = cache(async () => {
       minutes: studyLessons.minutes,
     })
     .from(studyLessons)
-    .where(isNull(studyLessons.archivedAt))
+    .where(and(isNull(studyLessons.archivedAt), or(isNull(studyLessons.exam), eq(studyLessons.exam, exam))))
     .orderBy(asc(studyLessons.position), asc(studyLessons.id));
   return rows.map(({ titleEn, titleBn, ...row }) => ({ ...row, title: { en: titleEn, bn: titleBn } }));
 });

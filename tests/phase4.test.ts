@@ -15,7 +15,7 @@ import { checkOverview } from "@/features/labs/overview";
 import { checkLesson } from "@/features/lessons/check";
 import { markExercise } from "@/features/lessons/marking";
 import { CURRICULUM } from "@/features/plan/curriculum";
-import { taskPlace, WITH_ALL_PAPERS } from "@/features/plan/places";
+import { taskPlace } from "@/features/plan/places";
 import { checkPrompt } from "@/features/prompts/check";
 import { ticksFor } from "@/features/prompts/charts";
 import { describeChart } from "@/features/prompts/describe";
@@ -29,15 +29,17 @@ import { writingSeconds } from "@/features/tests/timing";
 const prompt = (id: string) => PROMPTS.find((one) => one.id === id)!;
 
 describe("the plan and what is in the app", () => {
-  it("knows which test days have all four papers", () => {
+  it("has all four papers for every test day from Day 14 on", () => {
     const full = { "full-1": 28, "full-2": 56, "full-3": 84, "full-4": 90 } as Record<string, number>;
     const complete = TESTS.filter((test) => {
       const count = (skill: string) =>
         test.sections.filter((one) => one.skill === skill).flatMap((one) => one.groups.flatMap((group) => group.questions)).length;
       const [listening, reading] = test.kind === "full" ? [40, 40] : [20, 13];
       return count("listening") === listening && count("reading") === reading && test.writing?.length && test.speaking?.length;
-    }).map((test) => full[test.id] ?? Number(test.id.replace("weekly-", "")) * 7);
-    expect(complete.sort((a, b) => a - b)).toEqual(WITH_ALL_PAPERS);
+    })
+      .filter((test) => test.kind !== "short")
+      .map((test) => full[test.id] ?? Number(test.id.replace("weekly-", "")) * 7);
+    expect(complete.sort((a, b) => a - b)).toEqual([14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 90]);
   });
 
   it("leads every task of every study day to a page", () => {
@@ -78,6 +80,7 @@ describe("an interview", () => {
 });
 
 describe("a full test", () => {
+  const full = { test: { id: "full-1", writingGeneral: [], sections: [] }, exam: "academic" as const };
   const sitting = (paper: "listening" | "reading" | "writing" | "speaking", band: number | null, more = {}) => ({
     testId: "full-1",
     paper,
@@ -88,14 +91,14 @@ describe("a full test", () => {
   });
   it("has an overall band only when all four papers have one", () => {
     const three = [sitting("writing", 7), sitting("reading", 8.5), sitting("listening", 8.5)];
-    expect(mockBand(three, "full-1")).toBeNull();
-    expect(nextPaper(three, "full-1")).toBe("speaking");
-    expect(mockBand([sitting("speaking", 7), ...three], "full-1")).toBe(8);
-    expect(mockBand([sitting("speaking", null), ...three], "full-1")).toBeNull();
+    expect(mockBand(three, full)).toBeNull();
+    expect(nextPaper(three, full)).toBe("speaking");
+    expect(mockBand([sitting("speaking", 7), ...three], full)).toBe(8);
+    expect(mockBand([sitting("speaking", null), ...three], full)).toBeNull();
   });
   it("takes the newest try, and no practice or single part", () => {
     const list = [sitting("speaking", 9, { mode: "practice" }), sitting("speaking", 5, { parts: [2] }), sitting("speaking", 7), sitting("speaking", 6)];
-    expect(lastOf(list, "full-1", "speaking")?.band).toBe(7);
+    expect(lastOf(list, full, "speaking")?.band).toBe(7);
   });
 });
 

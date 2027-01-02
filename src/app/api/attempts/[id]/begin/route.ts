@@ -19,7 +19,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
       : secondsAllowed(
           attempt.paper,
           attempt.mode,
-          await getPaper(getDb(), attempt.testId, attempt.paper, attempt.parts),
+          await getPaper(getDb(), attempt),
         );
   await getDb()
     .update(attempts)

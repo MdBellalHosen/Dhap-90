@@ -1,4 +1,5 @@
 import type { Exercise } from "@/features/lessons/types";
+import type { WritingForm } from "@/features/prompts/types";
 import type { Text } from "@/lib/i18n";
 
 /** A short set of recordings to write down. */
@@ -61,3 +62,12 @@ export type ShadowTalk = { id: string; level: string; title: Text; voice: string
 
 export type Idea = { point: Text; because: Text; example: Text };
 export type IdeaTopic = { topic: string; question: string; yes: Idea[]; no: Idea[]; words: [en: string, bn: string][] };
+
+/** One way to write a letter, and who it is for. */
+export type Tone = { form: WritingForm; reader: Text; opening: string; ending: string; name: string; rules: Text[] };
+/** The same thing said in the three tones, formal first. */
+export type LetterPhrases = { id: string; title: Text; lines: [formal: string, semiFormal: string, personal: string][] };
+export type LetterSet = { id: string; title: Text; about: Text; exercises: Exercise[] };
+
+/** One paragraph to copy on the keyboard. */
+export type TypingText = { id: string; level: string; title: Text; text: string };

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: { default: "Dhap 90", template: "%s | Dhap 90" },
   description: "A 90-day IELTS study plan in English and Bangla.",
   robots: { index: false, follow: false },
+  appleWebApp: { capable: true, title: "Dhap 90", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

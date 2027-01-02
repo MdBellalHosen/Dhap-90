@@ -61,16 +61,34 @@ export const MORE: (MenuItem & { about: Text })[] = [
     about: { en: "Results of tests from your own books.", bn: "নিজের বই থেকে দেওয়া test-এর ফল।" },
   },
   {
+    href: "/exam-day",
+    text: { en: "Exam day", bn: "পরীক্ষার দিন" },
+    icon: "M5 5h14v15H5zM9 3v4M15 3v4M8.5 14l2.5 2.5 4.5-5",
+    about: { en: "Booking in Bangladesh, what to take, and the day itself.", bn: "Bangladesh-এ booking, সাথে কী নেবেন, আর দিনটা কেমন যাবে।" },
+  },
+  {
+    href: "/resources",
+    text: { en: "Free resources", bn: "বিনামূল্যের উৎস" },
+    icon: "M10 14l8-8M12 5h7v7M18 14v5H5V6h5",
+    about: { en: "Official practice tests, and other accents to listen to.", bn: "অফিসিয়াল practice test, আর শোনার মতো অন্য accent।" },
+  },
+  {
     href: "/ai",
     text: { en: "AI and changes", bn: "AI ও পরিবর্তন" },
     icon: "M12 4v3M12 17v3M4 12h3M17 12h3M8 8h8v8H8z",
     about: { en: "Which services are set up, how much is used, and what the chat changed.", bn: "কোন service বসানো, কতটা ব্যবহার হয়েছে, আর chat কী বদলেছে।" },
   },
   {
+    href: "/content",
+    text: { en: "Content", bn: "Content" },
+    icon: "M4 7h16M4 12h16M4 17h9M17 15v5M14.5 17.5h5",
+    about: { en: "What is in the app, what you made, and what you changed.", bn: "App-এ কী আছে, আপনি কী বানিয়েছেন, আর কী বদলেছেন।" },
+  },
+  {
     href: "/settings",
     text: { en: "Settings", bn: "Settings" },
     icon: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
-    about: { en: "Target, exam date, colours, sign out.", bn: "লক্ষ্য, পরীক্ষার তারিখ, রং, sign out।" },
+    about: { en: "Target, exam, backup, colours, sign out.", bn: "লক্ষ্য, পরীক্ষা, backup, রং, sign out।" },
   },
 ];
 

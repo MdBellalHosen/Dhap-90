@@ -4,16 +4,25 @@ import Link from "next/link";
 import { Bi } from "@/components/bi";
 import { StartWork } from "@/features/prompts/start";
 import { getBank } from "@/features/prompts/queries";
-import { FORM_NAMES, type Prompt, TASK1_FORMS, TASK2_FORMS, TOPICS } from "@/features/prompts/types";
+import { FORM_NAMES, LETTER_FORMS, type Prompt, TASK1_FORMS, TASK2_FORMS, TOPICS } from "@/features/prompts/types";
 import { bandRange, scoreBand } from "@/features/scoring/feedback-view";
 import { getEssays } from "@/features/scoring/queries";
+import { examOf } from "@/features/settings/types";
 import { requireUser } from "@/lib/auth/session";
 import { type Lang, num, pick, type Text } from "@/lib/i18n";
 import { getLang } from "@/lib/prefs";
 
 export const metadata: Metadata = { title: "Writing" };
 
-const HELPERS: { href: string; name: Text; about: Text }[] = [
+type Helper = { href: string; name: Text; about: Text };
+
+const LETTER_LAB: Helper = {
+  href: "/letters",
+  name: { en: "Letter Lab", bn: "Letter Lab" },
+  about: { en: "Formal or friendly: openings, endings and phrases for letters.", bn: "Formal না বন্ধুসুলভ: চিঠির শুরু, শেষ আর phrase।" },
+};
+
+const HELPERS: Helper[] = [
   {
     href: "/chart-lab",
     name: { en: "Chart Lab", bn: "Chart Lab" },
@@ -45,7 +54,11 @@ export default async function WritingPage() {
   const user = await requireUser();
   const [lang, bank, essays] = await Promise.all([getLang(), getBank("writing"), getEssays(user.id)]);
   const done = new Set(essays.map((essay) => essay.work.promptId));
-  const next = (part: 1 | 2) => bank.find((prompt) => prompt.part === part && !done.has(prompt.id)) ?? bank.find((prompt) => prompt.part === part);
+  const general = examOf(user.settings) === "general";
+  const own = bank.filter((prompt) => prompt.part === 2 || isLetter(prompt) === general);
+  const next = (part: 1 | 2) => own.find((prompt) => prompt.part === part && !done.has(prompt.id)) ?? own.find((prompt) => prompt.part === part);
+  // Letters replace charts in General Training.
+  const helpers = general ? [LETTER_LAB, ...HELPERS.filter((item) => item.href !== "/chart-lab")] : HELPERS;
   const [first, second] = [next(1), next(2)];
 
   return (
@@ -98,13 +111,13 @@ export default async function WritingPage() {
         </section>
       )}
 
-      <Questions lang={lang} bank={bank} part={2} done={done} />
-      <Questions lang={lang} bank={bank} part={1} done={done} />
+      <Questions lang={lang} bank={own} part={2} done={done} />
+      <Questions lang={lang} bank={own} part={1} done={done} general={general} />
 
       <section>
         <h2 className="text-2xl font-bold">{pick(lang, { en: "Help with writing", bn: "লেখার সাহায্য" })}</h2>
         <ul className="mt-3 divide-y divide-line border-y border-line">
-          {HELPERS.map((item) => (
+          {helpers.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="block py-3">
                 <span className="text-lg font-semibold text-petrol">{pick(lang, item.name)}</span>
@@ -120,12 +133,18 @@ export default async function WritingPage() {
   );
 }
 
-function Questions({ lang, bank, part, done }: { lang: Lang; bank: Prompt[]; part: 1 | 2; done: Set<string | null> }) {
-  const forms = part === 1 ? TASK1_FORMS : TASK2_FORMS;
+const isLetter = (prompt: Prompt) => prompt.body.kind === "writing" && prompt.body.letter !== undefined;
+
+type ListProps = { lang: Lang; bank: Prompt[]; part: 1 | 2; done: Set<string | null>; general?: boolean };
+
+function Questions({ lang, bank, part, done, general = false }: ListProps) {
+  const forms = part === 2 ? TASK2_FORMS : general ? LETTER_FORMS : TASK1_FORMS;
   return (
     <section>
       <h2 className="text-2xl font-bold">
-        {part === 1
+        {part === 1 && general
+          ? pick(lang, { en: "Task 1: write a letter", bn: "Task 1: চিঠি লেখা" })
+          : part === 1
           ? pick(lang, { en: "Task 1: describe a picture", bn: "Task 1: ছবি বর্ণনা" })
           : pick(lang, { en: "Task 2: write an essay", bn: "Task 2: essay লেখা" })}
       </h2>

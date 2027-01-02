@@ -1,3 +1,4 @@
+import type { Exam } from "@/features/tests/types";
 import type { Text } from "@/lib/i18n";
 
 /* One lesson: why, the rule, one solved together, practice, and its use in IELTS (PRD 4.2). */
@@ -77,6 +78,8 @@ export type Lesson = LessonBody & {
   /** Null for Module 0, which comes before Day 1. */
   dayNo: number | null;
   slot: Slot | null;
+  /** Only for one version of the exam. Missing when everybody learns it. */
+  exam?: Exam | null;
   title: Text;
   minutes: number;
 };

@@ -44,6 +44,7 @@ export async function seedTests(tx: Tx): Promise<string> {
         titleBn: test.title.bn,
         writing: test.writing ?? [],
         speaking: test.speaking ?? [],
+        writingGeneral: test.general?.writing ?? [],
       })),
     )
     .onConflictDoUpdate({
@@ -55,6 +56,7 @@ export async function seedTests(tx: Tx): Promise<string> {
         titleBn: sql`excluded.title_bn`,
         writing: sql`excluded.writing`,
         speaking: sql`excluded.speaking`,
+        writingGeneral: sql`excluded.writing_general`,
       },
     });
 

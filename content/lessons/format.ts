@@ -146,6 +146,13 @@ export function grammar(no: number, written: Written): Lesson {
   return { id, kind: "grammar", dayNo, slot: "grammar", title, minutes, ...build(id, written) };
 }
 
+/** A lesson on letters, for General Training. It stands where Academic has a lesson on pictures. */
+export function letter(dayNo: number, slot: "main" | "second", written: Written): Lesson {
+  const { general, minutes } = planned(dayNo, slot);
+  if (!general) throw new Error(`Day ${dayNo} has no letter in ${slot}`);
+  return { id: `gt-d${dayNo}-${slot}`, kind: "skill", exam: "general", dayNo, slot, title: general, minutes, ...build(`gt-d${dayNo}-${slot}`, written) };
+}
+
 export function skill(dayNo: number, slot: Exclude<Slot, "grammar">, written: Written): Lesson {
   const plan = planned(dayNo, slot);
   const { minutes } = plan;

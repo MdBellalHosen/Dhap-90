@@ -21,10 +21,10 @@ export function SetList({
             </Link>
             <span className="block text-soft">{item.about}</span>
           </span>
-          {item.result && (
+          {(item.result || item.note) && (
             <span className="text-right font-semibold tabular-nums">
-              {num(lang, item.result.last)} / {num(lang, item.result.total)}
-              {item.note && <span className="block font-normal text-soft">{item.note}</span>}
+              {item.result && `${num(lang, item.result.last)} / ${num(lang, item.result.total)}`}
+              {item.note && <span className={item.result ? "block font-normal text-soft" : ""}>{item.note}</span>}
             </span>
           )}
         </li>

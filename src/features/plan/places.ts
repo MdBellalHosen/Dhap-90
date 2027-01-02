@@ -9,9 +9,6 @@ import type { PlanTask } from "./types";
 
 export type Place = { href: string; text: Text };
 
-/** Test days from Day 14 on whose four papers are all in the app. A unit test compares this with content/. */
-export const WITH_ALL_PAPERS = [14, 21, 28, 35, 42, 49];
-
 /** Titles in the plan that name a question type lead to its page with drills. */
 const TYPES: [RegExp, QuestionType][] = [
   [/several answers/i, "mcq_multi"],
@@ -42,6 +39,7 @@ export function taskPlace(
   if (task.skill === "words") {
     return { href: `/words/day/${day.dayNo}`, text: { en: "Learn the words", bn: "শব্দগুলো শিখুন" } };
   }
+  if (task.key === "checklist") return { href: "/exam-day", text: { en: "Open the exam-day list", bn: "পরীক্ষার দিনের তালিকা খুলুন" } };
   if (task.skill === "review") return { href: "/review", text: { en: "Open your review", bn: "Review খুলুন" } };
   if (task.skill === "mistakes") {
     return { href: "/mistakes", text: { en: "Open your mistakes", bn: "ভুলগুলো খুলুন" } };

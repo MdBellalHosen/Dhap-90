@@ -55,6 +55,8 @@ export type WritingFacts = {
   words: number;
   onTopic: "yes" | "partly" | "no";
   overview: "clear" | "unclear" | "none" | "not_needed";
+  /** A letter: how well each of its three points is covered. */
+  points?: ("covered" | "thin" | "missing")[];
 };
 
 /** The limits of the public descriptors that hold whatever else is good. */
@@ -76,7 +78,23 @@ export function limitWriting(criteria: Criterion[], facts: WritingFacts): { crit
       bn: "লেখাটা প্রায় প্রশ্নের উত্তরই দেয় না, তাই কোনো criterion 2-এর বেশি পাবে না।",
     });
   }
-  if (facts.part === 1 && facts.overview !== "clear" && facts.words > 20) {
+  if (facts.points) {
+    if (facts.words <= 20) {
+      // Band 1 already.
+    } else if (facts.points.includes("missing")) {
+      mostForTask = 4;
+      limits.push({
+        en: "One of the three points is missing, so Task Achievement cannot reach 5.",
+        bn: "তিনটা কথার একটা নেই, তাই Task Achievement 5 হতে পারে না।",
+      });
+    } else if (facts.points.includes("thin")) {
+      mostForTask = 5;
+      limits.push({
+        en: "One of the three points is hardly explained, so Task Achievement cannot reach 6.",
+        bn: "তিনটা কথার একটা প্রায় বোঝানোই হয়নি, তাই Task Achievement 6 হতে পারে না।",
+      });
+    }
+  } else if (facts.part === 1 && facts.overview !== "clear" && facts.words > 20) {
     mostForTask = 6;
     limits.push({
       en: "There is no clear overview, so Task Achievement cannot reach 7.",

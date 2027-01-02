@@ -12,41 +12,46 @@
 | 2 | Test engine, Listening ও Reading score, placement test, Error Log, Progress, band tool | তৈরি |
 | 3 | Module 0, ৭২টা grammar lesson, ১,৪৪০টা শব্দ, প্রথম সপ্তাহের lesson, ছোট practice | তৈরি |
 | 4 | Writing ও Speaking-এর AI score, chat box, সপ্তাহ ২ থেকে ১০-এর Writing ও Speaking lesson, ১১টা নতুন section | তৈরি |
-| 5 | বাকি section, General Training, backup, বাকি test | বাকি |
+| 5 | General Training, backup, Content Manager, home screen, বাকি ৫টা section, Full Test 2, 3, 4, Weekly Test 9, 10, 11, ছোট mock | তৈরি |
 
 এখন app-এ যা করা যায়:
 
 - **Today, Plan:** আজ কী পড়বেন, প্রতিটা কাজের lesson বা practice-এ সরাসরি link, দিন বাদ গেলে plan পিছিয়ে নেওয়া
-- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, আর সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
+- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson, আর General Training-এর চিঠির ৯টা lesson। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
 - **Words:** দিনে ২০টা করে ১,৪৪০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। নিজের শব্দ যোগ, CSV import ও export
 - **Review:** আজ যেসব শব্দ, ভুল আর দুর্বল lesson আবার দেখা দরকার
 - **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ১৮টা drill
-- **Writing:** ৪৯টা প্রশ্ন (chart, table, map, process আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
-- **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৩৬টা cue card আর ১৮টা Part 1 topic
-- **Tests:** ৩০ প্রশ্নের Placement Test, ৯টা Weekly Test, আর চার part-এর Full Test 1। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
+- **Writing:** ৬৯টা প্রশ্ন (chart, table, map, process, চিঠি আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
+- **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৩৬টা cue card আর ২৬টা Part 1 topic
+- **Tests:** ৩০ প্রশ্নের Placement Test, চার part-এর ৪টা Full Test, ৯টা Weekly Test, আর ব্যস্ত দিনের জন্য ২৫ ও ৫০ মিনিটের দুটো ছোট test। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
 - **Chat:** যেকোনো পাতা থেকে বাংলা, English বা Banglish-এ বলুন: শব্দ যোগ, দিন বদল, নতুন lesson বা test বানানো, theme বা লক্ষ্য বদলানো। প্রতিটা বদল **Undo** করা যায়। প্রশ্নের পাশে **Explain this** চাপলে বুঝিয়ে দেয়
-- **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation, Shadowing, Chart Lab, Idea Bank, Model Answers
+- **Academic বা General Training:** **Settings**-এ বেছে নিন, যেকোনো সময় বদলানো যায়। General Training-এ Full Test-এর Reading, Writing Task 1 (চিঠি), চিঠির lesson আর band-এর হিসাব সেই মতো হয়
+- **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation, Shadowing, Chart Lab, Letter Lab, Idea Bank, Model Answers, Typing Trainer
+- **Daily Challenge:** দিনে ৫টা প্রশ্ন, প্রায় ৫ মিনিট, আর টানা কত দিন হলো
+- **Exam day, Free resources:** Bangladesh-এ booking থেকে ফল পর্যন্ত কী করবেন, টিক দেওয়ার তালিকা সহ; আর অফিসিয়াল practice page-এর link
+- **Content:** app-এ কী আছে, নিজে কী বানিয়েছেন, কী বদলেছেন। সরিয়ে রাখা, ফেরানো আর আগের মতো করা যায়
+- **Backup:** সব কিছু এক file-এ নামানো আর ফেরানো
 - **AI ও পরিবর্তন:** কোন AI কতটা ব্যবহার হয়েছে, chat-এ কী কী বদলেছে, আর জানা band-এর essay দিয়ে AI-কে মেপে দেখা (Calibration)
 - **Result:** প্রতিটা উত্তরের ব্যাখ্যা English ও বাংলায়, passage বা audio-র ঠিক জায়গাটা, কোন ধরনের প্রশ্নে দুর্বল, এরপর কী করবেন। যেকোনো শব্দ বেছে নিলে তার অর্থ
 - **Mistakes:** lesson, drill ও test-এর প্রতিটা ভুল ২, ৭ ও ২১ দিন পর আবার আসে
 - **Progress, Bands and target, Book scores:** band-এর হিসাব, লক্ষ্যের হিসাব, নিজের বইয়ের test-এর score
 
-এখনও নেই:
+যা জেনে রাখা দরকার:
 
-- Weekly Test 9, 10 ও 11-এর Listening ও Reading (Writing ও Speaking আছে), আর Full Test 2, 3, 4। ওই দিনগুলোতে নিজের বই থেকে test দিয়ে score **Book scores**-এ রাখুন।
-- General Training, ২৫ ও ৫০ মিনিটের ছোট mock, backup, আর আরও পাঁচটা ছোট section (Phase 5)।
+- Listening ও Reading-এর practice set ৩০টা, লক্ষ্য ছিল ৪৮টা। আরও লাগলে chat-এ বলে নিজে বানানো যায়।
+- কণ্ঠগুলো British আর American। Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা **Free resources**-এ আছে।
 
 **AI-এর অংশ আসল key দিয়ে এখনও পরীক্ষা করা হয়নি।** Code পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা ঠিক উত্তর, ভুল উত্তর, ব্যস্ত থাকা আর বন্ধ থাকা সব অভিনয় করে। আসল AI কত ভালো বিচার করে তা আপনার key বসানোর পরই দেখা যাবে। তাই প্রথমে **Calibration** করে নেওয়া ভালো।
 
 **Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে, কিন্তু কোনো শিক্ষক এখনও দেখেননি। কিছু ভুল মনে হলে সেটা হতে পারে। কণ্ঠগুলো computer-এর।
 
-## সব phase শেষে যা থাকবে
+## এক নজরে
 
 - **৬টা module, Basic থেকে Advanced:** Module 0-তে IELTS-এর পরিচয়, Module 5-এ পরীক্ষার প্রস্তুতি
 - **৯০ দিনের plan:** ৭২টা lesson, ১২টা সাপ্তাহিক test (এর ৩টা Full Mock), শেষে final mock
 - **চার skill:** Listening, Reading, Writing, Speaking
 - **১৬টা প্রশ্নের ধরনের কৌশল:** কীভাবে করবেন, কোথায় ফাঁদ
-- **Mock Test:** চার part একসাথে বা আলাদা, সাথে 25 ও 50 মিনিটের ছোট mock। গঠন ঠিক হয়েছে Cambridge 11-19-এর ৩৬টা test মেপে
+- **Mock Test:** ৪টা পূর্ণ test, চার part একসাথে বা আলাদা, সাথে 25 ও 50 মিনিটের ছোট mock। গঠন ঠিক হয়েছে Cambridge 11-19-এর ৩৬টা test মেপে
 - **Score:** Listening ও Reading সাথে সাথে, Writing ও Speaking AI estimate হিসেবে
 - **Grammar:** A1 থেকে C1/C2, ৭২টা topic
 - **Vocabulary:** English-বাংলা, নিয়মিত review সহ
@@ -159,7 +164,7 @@ Key কাউকে দেখাবেন না, chat-এও লিখবেন
 2. নিজের PC-র `.env.local`-এ সেই `DATABASE_URL` বসিয়ে `npm run db:migrate` ও `npm run db:seed` চালান।
 3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
 4. **Environment Variables**-এ ওপরের প্রথম পাঁচটা মান আর `GEMINI_API_KEY` বসান।
-5. Deploy করুন, তারপর live link-এ login করুন।
+5. Deploy করুন, তারপর live link-এ login করুন। এভাবে GitHub থেকেই deploy করুন: audio প্রায় 87 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমার কাছাকাছি চলে যায়।
 6. Vercel-এর **Settings → Functions**-এ function-এর region আর Neon project-এর region কাছাকাছি রাখুন (বাংলাদেশ থেকে দুটোই Singapore ভালো)। দূরে থাকলে page আর score আসতে দেরি হয়।
 
 কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
@@ -170,7 +175,7 @@ App live থাকলে **আগে database আপডেট করুন, ত�
 
 ```bash
 git fetch
-git checkout phase-4-ai
+git checkout phase-5-complete
 npm install
 npm run db:migrate
 npm run db:seed
@@ -191,13 +196,22 @@ npm run db:seed
 - iPhone: Safari → Share → Add to Home Screen
 - Android: Chrome → menu → Add to Home screen
 
+এতে app-টা নিজের icon নিয়ে, browser-এর bar ছাড়া খোলে। Internet লাগে।
+
+## Backup ও ফেরানো
+
+- **রাখা:** **Settings → Save a backup**। একটা JSON file নামবে: plan, উত্তর, score, essay, ভুল, শব্দ, chat, setting আর নিজের বানানো সবকিছু। মাসে একবার Today পাতা মনে করিয়ে দেয়। File-টা নিজের কাছে রাখুন। এই repo public, তাই এখানে কখনও নয় (`.gitignore`-এ বাদ দেওয়া আছে)।
+- **ফেরানো:** একই জায়গায় **Bring back a backup**-এ file-টা দিন। File-এ কী আছে দেখাবে, এখনকার অবস্থার একটা copy আগে নামাবে, তারপর সব বদলাবে। মাঝে ভুল হলে কিছুই বদলায় না।
+- **নতুন database-এ নিতে:** নতুন Neon project বানিয়ে `db:migrate` আর `db:seed` চালান, Vercel-এ `DATABASE_URL` বদলে redeploy করুন, login করে backup ফেরান।
+- **যা থাকে না:** Speaking-এর sound। কী বলেছিলেন সেই লেখা আর score থাকে।
+
 ## Commands
 
 | Command | কাজ |
 |---|---|
 | `npm run dev` | নিজের PC-তে চালানো |
 | `npm run build` | Production build |
-| `npm test` | Login, plan, marking, band, AI-এর নিয়ম, শব্দ ও content-এর test |
+| `npm test` | Login, plan, marking, band, AI-এর নিয়ম, backup, শব্দ ও content-এর test |
 | `npm run typecheck` | TypeScript-এর ভুল ধরা |
 | `npm run lint` | Code-এর নিয়ম দেখা |
 | `npm run admin:hash` | Password-এর hash |
@@ -213,10 +227,11 @@ npm run db:seed
 ```
 Dhap-90/
   content/
-    lessons/          Module 0, ৭২টা grammar lesson, ৬৮টা skill lesson
+    lessons/          Module 0, ৭২টা grammar lesson, ৭৭টা skill lesson
     words/            ১,৪৪০টা শব্দ, সপ্তাহ ধরে
-    labs/             dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, idea
-    prompts/          Writing-এর প্রশ্ন, cue card, নমুনা উত্তর
+    labs/             dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, idea, চিঠি, typing
+    prompts/          Writing-এর প্রশ্ন, চিঠি, cue card, নমুনা উত্তর
+    guide/            পরীক্ষার দিনের guide, free resource-এর link
     tests/, drills/   passage, script, প্রশ্ন, উত্তর, ব্যাখ্যা
     audio/            recording-এর সময় আর IPA
   drizzle/            database migration
@@ -230,7 +245,11 @@ Dhap-90/
       plan/           ৯০ দিনের curriculum, schedule-এর নিয়ম, কোন কাজ কোথায়
       lessons/        lesson-এর পাতা, প্রশ্ন, উত্তর মেলানো
       words/          শেখা, review, CSV, শব্দের অর্থ দেখা
-      labs/           dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing
+      labs/           dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, typing
+      challenge/      Daily Challenge
+      guide/          পরীক্ষার দিনের তালিকা
+      backup/         backup বানানো ও ফেরানো
+      content/        Content পাতা
       ai/             কোন AI-কে কখন জিজ্ঞেস করা হয়, ব্যর্থ হলে কী হয়
       scoring/        Writing ও Speaking-এর band-এর নিয়ম, feedback, calibration
       prompts/        প্রশ্ন, chart আঁকা, interview-এর ধাপ
@@ -253,11 +272,11 @@ Dhap-90/
 
 ## Writing-এর প্রশ্ন বা cue card যোগ করা
 
-`content/prompts/`-এ আগেরগুলো দেখে লিখুন। Speaking হলে `npm run audio:make`, তারপর `npm run content:check` আর `npm run db:seed`। AI-কে দেওয়া নির্দেশ আছে `src/features/scoring/instructions.ts`-এ; সেটা বদলালে `RULES`-এর নামও বদলান আর Calibration আবার করুন।
+`content/prompts/`-এ আগেরগুলো দেখে লিখুন। চিঠি হলে `letters.ts`-এ: পরিস্থিতি, তিনটা কথা, কীভাবে শুরু হবে, আর নমুনা উত্তর। Speaking হলে `npm run audio:make`, তারপর `npm run content:check` আর `npm run db:seed`। AI-কে দেওয়া নির্দেশ আছে `src/features/scoring/instructions.ts`-এ; সেটা বদলালে `RULES`-এর নামও বদলান আর Calibration আবার করুন।
 
 ## নতুন test যোগ করা
 
-1. `content/drills/` বা `content/tests/`-এ আগের কোনো file দেখে নতুন test লিখুন, তারপর `content/index.ts`-এ যোগ করুন। Passage, প্রশ্ন ও audio নিজের হতে হবে।
+1. `content/tests/weekly-9.ts` দেখে নতুন test লিখুন: সেখানে এক লাইনে একটা প্রশ্ন, আর নিয়মগুলো `content/tests/write.ts`-এর শুরুতে। তারপর `content/index.ts`-এ যোগ করুন। Passage, প্রশ্ন ও audio নিজের হতে হবে।
 2. Listening হলে `npm run audio:make`। এর জন্য Python, ffmpeg আর Kokoro-র দুটো file লাগে, কোথায় পাবেন তা `scripts/make_audio.py`-র শুরুতে লেখা।
 3. `npm run content:check` আর `npm test`। Error থাকলে `db:seed` চলবে না।
 4. `npm run db:seed`
@@ -291,6 +310,7 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। Lesson-এ অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
 | Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় দেখুন কী হয়েছে, একটু পরে আবার score চান |
 | "There is no such model any more" | `GEMINI_MODEL`-এ AI Studio-তে দেখানো নতুন free model-এর নাম বসিয়ে redeploy |
+| "The file could not be read to the end" (backup ফেরানোর সময়) | কিছুই বদলায়নি। File-টা পুরো নেমেছে কিনা দেখুন, আর app নতুন version হলে আগে `npm run db:migrate` চালান |
 | Database-এর জায়গা ফুরাচ্ছে | **Speaking** পাতা থেকে পুরোনো sound মুছুন, লেখা আর score থেকে যাবে |
 | "Too many wrong tries" | ৫ বার ভুল হলে ১৫ মিনিট বন্ধ থাকে, অপেক্ষা করুন |
 | প্রথম page খুলতে দেরি | Neon ঘুম থেকে জাগছে, আবার চেষ্টা করুন |

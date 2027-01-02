@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bi } from "@/components/bi";
 import { isPassed } from "@/features/lessons/marking";
 import { getLessons, type LessonSummary } from "@/features/lessons/queries";
+import { examOf } from "@/features/settings/types";
 import { getPlan } from "@/features/plan/queries";
 import { situationOn } from "@/features/plan/schedule";
 import { getResults, type PracticeSummary } from "@/features/results/queries";
@@ -21,7 +22,7 @@ export default async function LessonsPage() {
   const user = await requireUser();
   const [lang, lessons, results, plan] = await Promise.all([
     getLang(),
-    getLessons(),
+    getLessons(examOf(user.settings)),
     getResults(user.id, "lesson"),
     getPlan(user.id),
   ]);

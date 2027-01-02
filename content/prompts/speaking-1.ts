@@ -93,4 +93,45 @@ Let's talk about time. Are you usually on time? | সময় নিয়ে �
 How do you feel when other people are late? | অন্যরা দেরি করলে কেমন লাগে?
 Do you wear a watch? | ঘড়ি পরেন?
 Is there something you never have enough time for? | এমন কিছু কি আছে যার জন্য কখনো সময় পান না?`),
+  // Everyday topics that come up again and again.
+  topic("birthdays", "people", ["Birthdays", "জন্মদিন"], `
+Let's talk about birthdays. How do people in your family celebrate a birthday? | জন্মদিন নিয়ে কথা বলি। আপনার পরিবারে জন্মদিন কীভাবে পালন হয়?
+Did you enjoy your birthdays when you were a child? | ছোটবেলায় জন্মদিন কি ভালো লাগত?
+Do you prefer to give presents or to receive them? | উপহার দিতে ভালো লাগে, নাকি পেতে?
+Is there a birthday that you remember very well? | কোনো জন্মদিন কি খুব ভালো মনে আছে?`),
+  topic("clothes", "culture", ["Clothes", "পোশাক"], `
+Let's talk about clothes. What do you usually wear at home? | পোশাক নিয়ে কথা বলি। বাসায় সাধারণত কী পরেন?
+Do you wear different clothes on special days? | বিশেষ দিনে কি আলাদা পোশাক পরেন?
+Are comfortable clothes more important to you than fashionable ones? | Fashion-এর চেয়ে আরামদায়ক পোশাক কি আপনার কাছে বেশি জরুরি?
+How often do you buy new clothes? | কত দিন পরপর নতুন কাপড় কেনেন?`),
+  topic("news", "society", ["News", "খবর"], `
+Now let's talk about the news. Where do you usually get your news from? | এবার খবর নিয়ে। সাধারণত খবর কোথা থেকে পান?
+What kind of news interests you the most? | কোন ধরনের খবর সবচেয়ে বেশি টানে?
+Do you talk about the news with your family? | পরিবারের সাথে কি খবর নিয়ে কথা বলেন?
+Do you think that there is too much bad news? | আপনার কি মনে হয় খারাপ খবর বেশি?`),
+  topic("handwriting", "education", ["Writing by hand", "হাতের লেখা"], `
+Let's talk about writing by hand. How often do you write something with a pen? | হাতে লেখা নিয়ে কথা বলি। কলমে কত ঘন ঘন লেখেন?
+Is your handwriting easy to read? | আপনার হাতের লেখা কি সহজে পড়া যায়?
+How did you learn to write at school? | স্কুলে লেখা শিখেছিলেন কীভাবে?
+Will people still write by hand in fifty years? | পঞ্চাশ বছর পরেও কি মানুষ হাতে লিখবে?`),
+  topic("cooking", "food", ["Cooking", "রান্না"], `
+Let's talk about cooking. Can you cook? | রান্না নিয়ে কথা বলি। রান্না করতে পারেন?
+What is the first thing that you learned to cook? | প্রথম কী রান্না শিখেছিলেন?
+Do you ever watch cooking programmes? | রান্নার অনুষ্ঠান কি কখনো দেখেন?
+Is it better to cook alone or with somebody? | একা রাঁধা ভালো, নাকি কারও সাথে?`),
+  topic("water", "environment", ["Rivers and the sea", "নদী আর সাগর"], `
+Now I would like to talk about water. Do you live near a river or the sea? | এবার পানি নিয়ে কথা বলতে চাই। নদী বা সাগরের কাছে থাকেন?
+Can you swim? | সাঁতার জানেন?
+What do people in your country do at the seaside? | আপনার দেশের মানুষ সমুদ্রের ধারে কী করে?
+Would you like to go on a long journey by boat? | নৌকায় লম্বা যাত্রায় যেতে চান?`),
+  topic("helping", "people", ["Helping others", "অন্যকে সাহায্য"], `
+Let's talk about helping. Who helps you when you have a problem? | সাহায্য করা নিয়ে কথা বলি। সমস্যায় পড়লে কে সাহায্য করে?
+What did you do to help at home as a child? | ছোটবেলায় বাড়িতে কী সাহায্য করতেন?
+Is it easy for you to ask for help? | সাহায্য চাওয়া কি আপনার পক্ষে সহজ?
+Have you helped anybody this week? | এই সপ্তাহে কাউকে সাহায্য করেছেন?`),
+  topic("computers", "technology", ["Computers", "কম্পিউটার"], `
+Let's talk about computers. What was the first computer that you used? | Computer নিয়ে কথা বলি। প্রথম কোন computer ব্যবহার করেছিলেন?
+What do you mostly do on a computer now? | এখন computer-এ বেশির ভাগ কী করেন?
+Do you get tired when you look at a screen for a long time? | অনেকক্ষণ screen-এ তাকালে কি ক্লান্ত লাগে?
+Is there anything that you prefer to do without a computer? | এমন কিছু কি আছে যা computer ছাড়া করতেই ভালো লাগে?`),
 ];

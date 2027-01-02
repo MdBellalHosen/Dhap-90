@@ -11,6 +11,7 @@ import { situationOn } from "@/features/plan/schedule";
 import { getResults } from "@/features/results/queries";
 import { getEssays } from "@/features/scoring/queries";
 import { scoreBand } from "@/features/scoring/feedback-view";
+import { examOf } from "@/features/settings/types";
 import { getScores, latestBand } from "@/features/scores/queries";
 import { questionText } from "@/features/tests/gaps";
 import { getAccuracy, getTests } from "@/features/tests/queries";
@@ -56,6 +57,7 @@ export async function getProgress(user: User) {
   return {
     target: user.settings.targetBand,
     exam_date: user.settings.examDate,
+    version: examOf(user.settings),
     latest_bands: Object.fromEntries(SKILLS.map((skill) => [skill, latestBand(scores, skill)])),
     last_tests: scores.slice(0, 8).map(({ skill, band, raw, date }) => ({ skill, band, raw, date })),
     weakest_question_types: accuracy
@@ -161,7 +163,13 @@ export async function searchContent(user: User, query: string) {
     db
       .select({ id: studyLessons.id, title: studyLessons.titleEn, titleBn: studyLessons.titleBn, day: studyLessons.dayNo })
       .from(studyLessons)
-      .where(and(isNull(studyLessons.archivedAt), or(ilike(studyLessons.titleEn, like), ilike(studyLessons.titleBn, like))))
+      .where(
+        and(
+          isNull(studyLessons.archivedAt),
+          or(isNull(studyLessons.exam), eq(studyLessons.exam, examOf(user.settings))),
+          or(ilike(studyLessons.titleEn, like), ilike(studyLessons.titleBn, like)),
+        ),
+      )
       .orderBy(asc(studyLessons.position))
       .limit(8),
     db
