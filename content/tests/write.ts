@@ -1,4 +1,4 @@
-import type { FigureId, Layout, ListeningSection, Option, Paragraph, Question, QuestionGroup, ReadingSection, ScriptItem } from "@/features/tests/types";
+import type { FigureId, Layout, ListeningSection, Option, Paragraph, Question, QuestionGroup, ReadingSection, ScriptItem, Test } from "@/features/tests/types";
 
 import { complete, line, narrator, pause, t } from "../helpers";
 
@@ -122,6 +122,18 @@ export function table(limit: Limit, title: string, text: string, questions: stri
 }
 export const flow = (limit: Limit, title: string, text: string, questions: string) =>
   gaps("flow_chart", ["flow chart", "flow chart"], limit, title, { kind: "flow", steps: lines(text) }, questions);
+
+/** "1 Who made it? | accepted | evidence | why | কেন" */
+export const shortAnswers = (questions: string): QuestionGroup => ({
+  type: "short_answer",
+  instruction: t(
+    "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+    "নিচের প্রশ্নের উত্তর দিন। Passage থেকে সর্বোচ্চ দুটো শব্দ, একটা সংখ্যা, বা দুটোই লিখুন।",
+  ),
+  limit: { words: 2, number: true },
+  layout: { kind: "list" },
+  questions: choiceQuestions(questions).map((one) => ({ ...one, accepted: one.accepted.flatMap((answer) => answer.split(";").map((part) => part.trim())) })),
+});
 
 /* Choices */
 
@@ -250,6 +262,14 @@ export function reading(partNo: number, title: string, passage: string, groups: 
   });
   return { skill: "reading", partNo, title, passage: paragraphs, groups: withEvidence(paragraphs.map((one) => one.en), groups) };
 }
+
+/** One short set of questions of one kind. */
+export const drill = (id: string, [en, bn]: Two, section: ListeningSection | ReadingSection): Test => ({
+  id,
+  kind: "drill",
+  title: t(en, bn),
+  sections: [section],
+});
 
 const shiftGaps = (layout: Layout, by: number): Layout => JSON.parse(JSON.stringify(layout).replace(/\{(\d+)\}/g, (_, no: string) => `{${Number(no) + by}}`)) as Layout;
 

@@ -166,7 +166,7 @@ Y Well, that's why Professor Lang let us add something. We tested them twice, on
 C So what came out? I'd guess that the people with the pens won. | তাহলে কী বেরোল? আমার আন্দাজ, কলমওয়ালারা জিতেছে।
 Y On the same day there was no difference at all. I was quite disappointed. But after a week, the writers remembered far more of the ideas. | সেদিন কোনো তফাতই ছিল না। বেশ হতাশ হয়েছিলাম। কিন্তু এক সপ্তাহ পরে যারা হাতে লিখেছে তারা ভাবনাগুলো অনেক বেশি মনে রেখেছে।
 C And the facts? Names, dates and so on? | আর তথ্য? নাম, তারিখ এসব?
-Y There the typists were slightly better, both times. They simply write down more words. | সেখানে যারা type করেছে তারা দুবারই একটু ভালো। তারা তো শব্দই বেশি লেখে।
+Y There the typists were slightly better a week later. They simply write down more words. | সেখানে এক সপ্তাহ পরে যারা type করেছে তারা একটু ভালো। তারা তো শব্দই বেশি লেখে।
 C That makes sense. If you type, you can copy every sentence. With a pen you have to choose, and choosing means thinking. | যুক্তি আছে। Type করলে প্রতিটা sentence তুলে নেওয়া যায়। কলমে বাছতে হয়, আর বাছা মানেই ভাবা।
 Y Exactly. That's going to be our main point. | ঠিক তাই। এটাই হবে আমাদের মূল কথা।
 C What did Professor Lang say about the number of people? We only had thirty-six. | মানুষের সংখ্যা নিয়ে Professor Lang কী বললেন? আমাদের তো মাত্র ছত্রিশজন ছিল।

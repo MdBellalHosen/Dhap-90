@@ -150,18 +150,18 @@ Plants that grow without water
       tfng(`
 7 Seeds of onions usually live longer than those of clover. | FALSE | Onion seeds are seldom any good after two years, while many kinds of grass and clover will last for decades. | It is the other way round. | ব্যাপারটা উল্টো।
 8 Beal's bottles are taken out of the ground in the dark. | TRUE | Every few years one of them is dug up, at night and in secret | At night, so that daylight does not reach the others. | রাতে, যাতে দিনের আলো বাকিগুলোতে না পড়ে।
-9 All three of the seeds that Elaine Solowey planted began to grow. | NOT GIVEN | Six weeks later the earth in one pot cracked. | We hear about one pot. The text says nothing about the other two. | একটা টবের কথা আছে। বাকি দুটোর কথা লেখা নেই।
+9 The palm called Methuselah has already had fruit. | NOT GIVEN | is now taller than a person | We read how tall the palm is, but nothing about fruit. | গাছটা কত লম্বা সেটা আছে, ফলের কথা নেই।
 10 The seeds in Spitsbergen would quickly become warm without electricity. | FALSE | the frozen rock around them would keep the seeds cold for a long time | The rock would keep them cold. | পাথরই ঠান্ডা রাখত।
 `),
       sentences(
         "wordFromPassage",
         `
-Some plants in Australia begin to grow after there has been {11}.
+The sign that wakes some plants in Australia is {11}.
 Researchers from Syria could not reach their seeds because of {12}.
 Old kinds of rice should also grow with farmers, so that they can {13} to new conditions.
 `,
         `
-11 | smoke | certain plants of Australia and South Africa which are woken by smoke | "Woken by" becomes "begin to grow after". | "Woken by" হয়েছে "begin to grow after"।
+11 | smoke | certain plants of Australia and South Africa which are woken by smoke | Fire only opens the ground. The seeds are woken by the smoke. | আগুন শুধু জমি ফাঁকা করে। বীজকে জাগায় ধোঁয়া।
 12 | war | war had cut them off from their own collection in Aleppo | "Cut off from" means could not reach. | "Cut off from" মানে পৌঁছাতে না পারা।
 13 | adapt | where they can slowly adapt | Adapt: change so that one fits new conditions. | Adapt মানে নতুন অবস্থার সাথে মানিয়ে নেওয়া।
 `,

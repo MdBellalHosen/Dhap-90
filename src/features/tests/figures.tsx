@@ -11,6 +11,8 @@ const TITLES: Record<FigureId, string> = {
     "Map of Westbrook College. The main gate is at the bottom, in the middle. From the gate a path runs north to a fountain. At the fountain one path goes west and one goes east. The main building stands north of the fountain. A is on the west side of the first path, between the gate and the fountain. B is on the east side of the first path, between the gate and the fountain. C is at the far end of the west path. D is on the north side of the west path, half way along. E is north of the main building. F is on the north side of the east path. The sports field is on the south side of the east path. G is at the far end of the east path.",
   "kingsmoor-farm":
     "Plan of Kingsmoor Farm. The gate is at the bottom, in the middle. From the gate a path runs north to a pond in the centre. C is a small building on the left of this path. F is a building on the right of it, opposite C. A is a long building on the west side of the pond, close to the water. G is in the corner at the top on the left, with a garden. B is a large building behind the pond, at the top in the middle. D is on the east side of the pond, close to the water. E is in the corner at the top on the right. A fence with a small gate in it runs down the east side, and H is behind this fence.",
+  "linford-station":
+    "Plan of Linford Station. The main entrance is at the bottom, in the middle, and the street runs along the bottom. Inside is a large hall with a clock in the centre. At the top the hall ends at the platform gates, and behind them the platform runs from left to right. C is a room on the left of the hall, beside the entrance. E is a room on the left, nearer to the platform. G is a room on the right, beside the entrance. A is a room on the right, nearer to the platform. F is in the middle of the hall, half way between the clock and the gates. D is at the left end of the platform, and H is at the right end. B is outside the building, on the left, next to the street.",
   "drip-irrigation":
     "Diagram of a drip system. 1 is a container on a platform about two metres high. Water leaves it through 2, a small box on the pipe. 3 is the pipe that runs along the edge of the field. Narrow tubes lead off it between the plants. 4 is a small hole in a tube beside a plant, with a drop of water coming out.",
 };
@@ -178,6 +180,46 @@ function Farm() {
   );
 }
 
+function Station() {
+  return (
+    <svg viewBox="0 0 600 460" role="img" aria-label={TITLES["linford-station"]} className="w-full">
+      <rect x="1" y="1" width="598" height="458" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
+      {/* tracks and platform */}
+      <path d="M24 26 H576 M24 42 H576" className="stroke-soft" strokeWidth="3" />
+      <path d="M36 20 V48 M76 20 V48 M116 20 V48 M156 20 V48 M196 20 V48 M236 20 V48 M276 20 V48 M316 20 V48 M356 20 V48 M396 20 V48 M436 20 V48 M476 20 V48 M516 20 V48 M556 20 V48" className="stroke-soft" strokeWidth="3" opacity="0.5" />
+      <rect x="24" y="56" width="552" height="58" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <Label x={300} y={91}>Platform</Label>
+      {/* hall */}
+      <rect x="140" y="132" width="320" height="270" className="fill-sheet stroke-ink" strokeWidth="4" />
+      <path d="M250 132 H350" className="stroke-sheet" strokeWidth="8" />
+      <path d="M256 124 V140 M272 124 V140 M288 124 V140 M312 124 V140 M328 124 V140 M344 124 V140" className="stroke-ink" strokeWidth="3" />
+      <Label x={362} y={160} anchor="start">Gates</Label>
+      <path d="M262 402 H338" className="stroke-sheet" strokeWidth="9" />
+      {/* rooms */}
+      <path d="M140 262 H232 V176 M140 284 H232 V402 M460 262 H368 V176 M460 284 H368 V402 M140 176 H232 M460 176 H368" className="fill-none stroke-ink" strokeWidth="3" />
+      <path d="M232 204 V236 M232 328 V360 M368 204 V236 M368 328 V360" className="stroke-sheet" strokeWidth="7" />
+      {/* clock */}
+      <circle cx="300" cy="292" r="24" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <path d="M300 292 V277 M300 292 L310 298" className="fill-none stroke-petrol" strokeWidth="3" strokeLinecap="round" />
+      <Label x={300} y={338}>Clock</Label>
+      {/* street */}
+      <path d="M24 448 H576" className="stroke-soft" strokeWidth="3" strokeDasharray="14 9" />
+      <Label x={548} y={438}>Street</Label>
+      <path d="M300 436 V412 M300 412 l-8 9 M300 412 l8 9" className="fill-none stroke-ink" strokeWidth="3" strokeLinecap="round" />
+      <Label x={316} y={432} anchor="start">Main entrance</Label>
+      <rect x="30" y="346" width="84" height="74" rx="3" className="fill-none stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <Spot x={414} y={219}>A</Spot>
+      <Spot x={72} y={383}>B</Spot>
+      <Spot x={186} y={343}>C</Spot>
+      <Spot x={54} y={85}>D</Spot>
+      <Spot x={186} y={219}>E</Spot>
+      <Spot x={300} y={212}>F</Spot>
+      <Spot x={414} y={343}>G</Spot>
+      <Spot x={546} y={85}>H</Spot>
+    </svg>
+  );
+}
+
 function Drip() {
   const plants = [250, 350, 450, 550];
   return (
@@ -221,7 +263,7 @@ function Drip() {
 }
 
 export function Figure({ id }: { id: FigureId }) {
-  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "kingsmoor-farm": Farm, "drip-irrigation": Drip }[id];
+  const Drawing = { "ashmere-park": Park, "harbour-museum": Museum, "westbrook-college": College, "kingsmoor-farm": Farm, "linford-station": Station, "drip-irrigation": Drip }[id];
   return (
     <figure className="max-w-2xl">
       <Drawing />

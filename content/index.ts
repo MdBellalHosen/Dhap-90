@@ -2,8 +2,10 @@ import type { Test } from "@/features/tests/types";
 
 import { listeningDrills } from "./drills/listening";
 import { listeningDrills2 } from "./drills/listening-2";
+import { listeningDrills3 } from "./drills/listening-3";
 import { readingDrills } from "./drills/reading";
 import { readingDrills2 } from "./drills/reading-2";
+import { readingDrills3 } from "./drills/reading-3";
 import { general1 } from "./tests/full-1-general";
 import { listening } from "./tests/full-1-listening";
 import { reading } from "./tests/full-1-reading";
@@ -93,4 +95,6 @@ export const TESTS: Test[] = [
   ...listeningDrills2,
   ...readingDrills,
   ...readingDrills2,
+  ...listeningDrills3,
+  ...readingDrills3,
 ];

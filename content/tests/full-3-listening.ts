@@ -53,7 +53,7 @@ P 30
         `
 What | Price for a day | Good to know
 touring bike | £{1}, half price for children | easy on the {2}
-electric bike | £{3} | has a {4}; charge the {5} at night
+electric bike | £{3} | has a {4} at the front; charge the {5} at night
 trailer for a small child | £9 | has a {6}
 `,
         `

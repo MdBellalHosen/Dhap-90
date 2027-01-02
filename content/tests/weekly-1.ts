@@ -211,7 +211,7 @@ export const weekly1: Test = {
           instruction: t("Do the statements agree with the text? Choose TRUE, FALSE or NOT GIVEN.", "কথাগুলো কি লেখার সাথে মেলে? মিললে TRUE, উল্টো হলে FALSE, তথ্য না থাকলে NOT GIVEN।"),
           layout: { kind: "list" },
           questions: [
-            { number: 1, prompt: "Lucia's grandmother is the first person to get up in her house.", accepted: ["NOT GIVEN"], evidence: "Her grandmother gets up at half past four, lights the fire", explain: t("We know when she gets up, but not when the others do.", "তিনি কখন ওঠেন জানা আছে, অন্যরা কখন ওঠে তা লেখা নেই।") },
+            { number: 1, prompt: "Lucia's grandmother has lived on the farm all her life.", accepted: ["NOT GIVEN"], evidence: "Her grandmother gets up at half past four, lights the fire", explain: t("We read what she does in the morning, but not where she lived before.", "সকালে তিনি কী করেন সেটা আছে, আগে কোথায় থাকতেন তা নেই।") },
             { number: 2, prompt: "Lucia eats her breakfast before she feeds the chickens.", accepted: ["FALSE"], evidence: "Lucia feeds the chickens before she eats.", explain: t("It is the other way round.", "ব্যাপারটা উল্টো।") },
             { number: 3, prompt: "Mr and Mrs Mori have the same employer.", accepted: ["TRUE"], evidence: "Mr and Mrs Mori both work for the same bank", explain: t("An employer is the company you work for.", "Employer মানে যে প্রতিষ্ঠানে কাজ করেন।") },
             { number: 4, prompt: "Mrs Mori makes breakfast from Monday to Friday.", accepted: ["FALSE"], evidence: "Mr Mori makes breakfast on weekdays, and his wife cooks at the weekend.", explain: t("Mr Mori does it on weekdays.", "কাজের দিনে বানান Mr Mori।") },

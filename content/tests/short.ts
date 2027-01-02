@@ -96,7 +96,7 @@ E: One might think that the search was over. But in 2009 a student at Oregon Sta
 1 Blue is the most popular colour in the world. | TRUE | more of them will say blue than anything else | More than anything else means the most popular. | অন্য সবকিছুর চেয়ে বেশি মানে সবচেয়ে জনপ্রিয়।
 2 Painters in caves used a little blue. | FALSE | Cave painters had red, black and yellow earth to work with, and no blue at all. | No blue at all. | একেবারেই নীল ছিল না।
 3 Customers sometimes said how much ultramarine a picture should have. | TRUE | wrote into the contract how much of it had to be used | They wrote it into the contract. | চুক্তিতে লিখে দিতেন।
-4 Hokusai travelled to Berlin to buy his blue. | NOT GIVEN | it reached Japan, where Hokusai used it for his famous wave | The colour reached Japan. We do not know about any journey. | রংটা Japan-এ পৌঁছায়। কোনো যাত্রার কথা নেই।
+4 Hokusai was the first painter in Japan to use the blue from Berlin. | NOT GIVEN | it reached Japan, where Hokusai used it for his famous wave | We read that he used it, but not who was the first. | তিনি ব্যবহার করেছেন সেটা আছে, কে প্রথম তা বলা নেই।
 5 Subramanian had planned to make a new colour. | FALSE | was looking for a material for computers | The blue was an accident. | নীলটা ছিল ঘটনাচক্র।
 `),
         information(
