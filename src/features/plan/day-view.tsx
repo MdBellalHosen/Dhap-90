@@ -20,11 +20,14 @@ export function DayView({
   day,
   short,
   lessons,
+  headless = false,
 }: {
   lang: Lang;
   day: PlanEntry;
   short: boolean;
   lessons: LessonSummary[];
+  /** The page already says which day it is. */
+  headless?: boolean;
 }) {
   const minutes = day.tasks.reduce((sum, task) => sum + (short ? task.shortMinutes : task.minutes), 0);
   const places = Object.fromEntries(day.tasks.map((task) => [task.key, taskPlace(day, task, lessons)]));
@@ -36,17 +39,20 @@ export function DayView({
         en: `${day.tasksDone.length} of ${day.tasks.length} done. ${duration("en", minutes)} in all.`,
         bn: `${num("bn", day.tasks.length)}টার মধ্যে ${num("bn", day.tasksDone.length)}টা হয়েছে। মোট ${duration("bn", minutes)}।`,
       };
+  const name = pick(lang, { en: `Day ${day.dayNo}`, bn: `দিন ${num(lang, day.dayNo)}` });
 
   return (
-    <section aria-labelledby={`day-${day.dayNo}`}>
-      <p className="text-soft">{formatDate(day.date, singleLang(lang))}</p>
-      <h1 id={`day-${day.dayNo}`} className="text-4xl font-bold">
-        {pick(lang, { en: `Day ${day.dayNo}`, bn: `দিন ${num(lang, day.dayNo)}` })}
-      </h1>
-      <p className="mt-1 text-xl">
-        <Bi lang={lang} text={day.title} />
-      </p>
-      <p className={`mt-3 mb-3 ${day.done ? "font-semibold text-petrol" : ""}`} role="status">
+    <section aria-label={name}>
+      {!headless && (
+        <>
+          <p className="text-soft">{formatDate(day.date, singleLang(lang))}</p>
+          <h1 className="text-4xl">{name}</h1>
+          <p className="mt-1 text-xl">
+            <Bi lang={lang} text={day.title} />
+          </p>
+        </>
+      )}
+      <p className={`mb-3 ${headless ? "" : "mt-3"} ${day.done ? "font-semibold text-correct" : ""}`} role="status">
         {pick(lang, progress)}
       </p>
       <TaskList lang={lang} dayNo={day.dayNo} tasks={day.tasks} tasksDone={day.tasksDone} short={short} places={places} />

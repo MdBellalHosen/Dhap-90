@@ -46,10 +46,10 @@ export function HistoryChart({
             </text>
           </g>
         ))}
-        <line x1={LEFT} x2={WIDTH - RIGHT} y1={y(target)} y2={y(target)} className="stroke-marigold" strokeWidth="3" />
+        <line x1={LEFT} x2={WIDTH - RIGHT} y1={y(target)} y2={y(target)} className="stroke-accent" strokeWidth="3" />
         <polyline
           points={points.map((point, i) => `${x(i)},${y(point.band)}`).join(" ")}
-          className="fill-none stroke-petrol"
+          className="fill-none stroke-brand"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -58,7 +58,7 @@ export function HistoryChart({
           y={y(target) - 6}
           textAnchor={labelLeft ? "start" : "end"}
           strokeWidth="5"
-          className="fill-ink stroke-mist text-[12px] font-semibold"
+          className="fill-ink stroke-ground text-[12px] font-semibold"
           style={{ paintOrder: "stroke" }}
         >
           {pick(lang, { en: `Target ${band(lang, target)}`, bn: `লক্ষ্য ${band(lang, target)}` })}
@@ -73,7 +73,7 @@ export function HistoryChart({
                 cx={x(i)}
                 cy={y(point.band)}
                 r="5"
-                className="fill-petrol stroke-mist group-hover:stroke-ink group-focus-visible:stroke-ink"
+                className="fill-brand stroke-ground group-hover:stroke-ink group-focus-visible:stroke-ink"
                 strokeWidth="2"
               />
               <text

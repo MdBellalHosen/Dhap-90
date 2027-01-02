@@ -2,14 +2,30 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type Take = { blob: Blob; seconds: number; pauses: number };
+export type Take = { blob: Blob; seconds: number } & Voice;
+
+/** What the loudness of a recording says. All in seconds, but for the pauses. */
+export type Voice = {
+  /** Silences of a second or more between the first and the last word. */
+  pauses: number;
+  /** The longest of all silences between the first and the last word. */
+  longest: number;
+  /** Time with a voice in it. A breath is part of speaking, a stop is not. */
+  spoken: number;
+  /** Silence before the first word. */
+  start: number;
+  /** Silence after the last one. */
+  end: number;
+};
 
 /** Small enough for a long answer, good enough for every sound of a voice. */
 const BITS = 32_000;
 const QUIET_SECONDS = 1;
+const BREATH_SECONDS = 0.35;
+const NOTHING: Voice = { pauses: 0, longest: 0, spoken: 0, start: 0, end: 0 };
 
-/** Silences of a second or more between the first and the last word. Null when the browser cannot read the sound. */
-export async function countPauses(blob: Blob): Promise<number | null> {
+/** Null when the browser cannot read the sound. */
+async function listenTo(blob: Blob): Promise<Voice | null> {
   try {
     // The sample rate does not matter here, and a low one is quick.
     const context = new OfflineAudioContext(1, 1, 8000);
@@ -22,30 +38,35 @@ export async function countPauses(blob: Blob): Promise<number | null> {
       for (let j = i; j < i + size; j++) sum += samples[j]! ** 2;
       loud.push(Math.sqrt(sum / size));
     }
-    return pausesIn(loud, 20);
+    return voiceIn(loud, 20);
   } catch {
     return null;
   }
 }
 
 /** `loud` is the loudness of each window, `perSecond` how many windows make a second. */
-export function pausesIn(loud: number[], perSecond: number): number {
+export function voiceIn(loud: number[], perSecond: number): Voice {
   const sorted = [...loud].sort((a, b) => a - b);
   const floor = sorted[Math.floor(sorted.length * 0.1)] ?? 0;
   const voice = sorted[Math.floor(sorted.length * 0.9)] ?? 0;
-  if (voice < 0.005) return 0;
+  if (voice < 0.005) return NOTHING;
   const limit = floor + (voice - floor) * 0.15;
   const from = loud.findIndex((value) => value > limit);
   const to = loud.findLastIndex((value) => value > limit);
   let pauses = 0;
+  let longest = 0;
+  let silent = 0;
   let quiet = 0;
   for (let i = from; i <= to; i++) {
     if (loud[i]! > limit) {
-      if (quiet >= perSecond * QUIET_SECONDS) pauses++;
+      const seconds = quiet / perSecond;
+      if (seconds >= QUIET_SECONDS) pauses++;
+      if (seconds >= BREATH_SECONDS) silent += seconds;
+      longest = Math.max(longest, seconds);
       quiet = 0;
     } else quiet++;
   }
-  return pauses;
+  return { pauses, longest, spoken: (to - from + 1) / perSecond - silent, start: from / perSecond, end: (loud.length - 1 - to) / perSecond };
 }
 
 /** Keeps the microphone for a whole sitting, and records one answer at a time. */
@@ -110,7 +131,7 @@ export function useRecorder() {
         recorder.ondataavailable = (event) => pieces.push(event.data);
         recorder.onstop = async () => {
           const blob = new Blob(pieces, { type: recorder.mimeType });
-          resolve({ blob, seconds, pauses: (await countPauses(blob)) ?? 0 });
+          resolve({ blob, seconds, ...((await listenTo(blob)) ?? NOTHING) });
         };
         recorder.stop();
       }),

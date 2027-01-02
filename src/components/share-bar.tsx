@@ -18,9 +18,9 @@ export function ShareBar({
       <span className="text-right tabular-nums">
         <strong>{num(lang, right)}</strong> / {num(lang, total)}
       </span>
-      <span aria-hidden="true" className="col-span-2 h-2 overflow-hidden rounded-full bg-petrol-wash">
+      <span aria-hidden="true" className="col-span-2 h-2 overflow-hidden rounded-full bg-brand-wash">
         <span
-          className="block h-full rounded-r-full bg-petrol"
+          className="block h-full rounded-r-full bg-brand"
           style={{ width: `${total === 0 ? 0 : (right / total) * 100}%` }}
         />
       </span>

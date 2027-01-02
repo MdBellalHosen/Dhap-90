@@ -32,7 +32,7 @@ export default async function SettingsPage() {
   ]);
 
   return (
-    <div className="grid max-w-xl gap-10">
+    <div className="grid max-w-xl grid-cols-[minmax(0,1fr)] gap-10">
       <h1 className="text-4xl font-bold">Settings</h1>
 
       <SettingsForm lang={lang} settings={user.settings} />
@@ -78,6 +78,7 @@ export default async function SettingsPage() {
             { value: "system", label: pick(lang, { en: "Same as device", bn: "Device-এর মতো" }) },
             { value: "light", label: pick(lang, { en: "Light", bn: "হালকা" }) },
             { value: "dark", label: pick(lang, { en: "Dark", bn: "গাঢ়" }) },
+            { value: "contrast", label: pick(lang, { en: "Yellow on black", bn: "কালোতে হলুদ" }) },
           ]}
         />
       </section>

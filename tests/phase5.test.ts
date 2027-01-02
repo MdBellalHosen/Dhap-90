@@ -10,7 +10,7 @@ import { PROMPTS } from "@content/prompts";
 import { describe, expect, it } from "vitest";
 
 import { backupAge, backupName, isBackup, summaryOf } from "@/features/backup/file";
-import { challengeOf, type Pool, streakOf } from "@/features/challenge/challenge";
+import { challengeOf, type Pool, daysOfWeek } from "@/features/challenge/challenge";
 import { compareTyped, plainSigns, wordsPerMinute } from "@/features/labs/typing";
 import { markExercise } from "@/features/lessons/marking";
 import { CURRICULUM } from "@/features/plan/curriculum";
@@ -168,12 +168,12 @@ describe("the daily challenge", () => {
     const seen = Array.from({ length: 30 }, (_, i) => challengeOf(addDays("2027-01-01", i), pool)[0]!.prompt);
     expect(new Set(seen).size).toBeGreaterThan(25);
   });
-  it("counts days in a row, and today may still be open", () => {
-    const days = ["2027-01-01", "2026-12-31", "2026-12-30", "2026-12-28"];
-    expect(streakOf(days, "2027-01-01")).toBe(3);
-    expect(streakOf(days, "2027-01-02")).toBe(3);
-    expect(streakOf(days, "2027-01-03")).toBe(0);
-    expect(streakOf([], "2027-01-03")).toBe(0);
+  it("counts the days of the last seven, and a day off costs one day only", () => {
+    const days = ["2027-01-01", "2026-12-31", "2026-12-30", "2026-12-26", "2026-12-25"];
+    expect(daysOfWeek(days, "2027-01-01")).toBe(4);
+    expect(daysOfWeek(days, "2027-01-03")).toBe(3);
+    expect(daysOfWeek([...days, "2027-01-01"], "2027-01-01")).toBe(4);
+    expect(daysOfWeek([], "2027-01-03")).toBe(0);
   });
 });
 

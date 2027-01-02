@@ -152,6 +152,12 @@ export function grammar(no: number, written: Written): Lesson {
   return { id, kind: "grammar", dayNo, slot: "grammar", title, minutes, ...build(id, written) };
 }
 
+/** A grammar lesson outside the 90 days. The Grammar section shows it at its level. */
+export function more(no: number, [en, bn]: Pair, minutes: number, written: Written): Lesson {
+  const id = `gx-${String(no).padStart(2, "0")}`;
+  return { id, kind: "grammar", dayNo: null, slot: null, title: t(en, bn), minutes, ...build(id, written) };
+}
+
 /** A lesson on letters, for General Training. It stands where Academic has a lesson on pictures. */
 export function letter(dayNo: number, slot: "main" | "second", written: Written): Lesson {
   const { general, minutes } = planned(dayNo, slot);

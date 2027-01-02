@@ -75,7 +75,7 @@ export default async function CheckPage() {
                       </Link>
                       {kind === "drill" && <span className="block text-soft">{about(lang, test)}</span>}
                     </span>
-                    <span className={state === "checked" ? "font-semibold text-petrol" : state === "old" ? "text-brick" : "text-soft"}>
+                    <span className={state === "checked" ? "font-semibold text-brand" : state === "old" ? "text-wrong" : "text-soft"}>
                       {state === "none"
                         ? pick(lang, { en: "Not checked yet", bn: "এখনও মেলানো হয়নি" })
                         : state === "old"

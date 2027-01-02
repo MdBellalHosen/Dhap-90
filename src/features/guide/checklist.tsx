@@ -24,7 +24,7 @@ export function Checklist({ lang, step, ready }: { lang: Lang; step: GuideStep; 
               <input
                 type="checkbox"
                 checked={done.includes(key)}
-                className="mt-1 size-5 shrink-0 accent-petrol"
+                className="mt-1 size-5 shrink-0 accent-brand"
                 onChange={(event) => {
                   const next = event.target.checked;
                   startTransition(async () => {

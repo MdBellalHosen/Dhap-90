@@ -1,11 +1,13 @@
 import "server-only";
 
-import { and, asc, count, desc, eq, ilike, inArray, isNotNull, isNull, lte, ne, or, type SQL, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, inArray, isNotNull, isNull, lte, ne, not, or, type SQL, sql } from "drizzle-orm";
 import { cache } from "react";
 
 import { getDb } from "@/db";
 import { wordReviews, words } from "@/db/schema";
 import { appToday } from "@/lib/dates";
+
+import { FIRM_STEP } from "./schedule";
 
 const columns = {
   id: words.id,
@@ -25,6 +27,8 @@ const columns = {
 /** The words of the app and the learner's own, without what was put away. */
 const mine = (userId: number) =>
   and(or(isNull(words.userId), eq(words.userId, userId)), isNull(words.archivedAt));
+/** Still there after a month, or put away as known. */
+const firm = sql`${wordReviews.id} is not null and (${wordReviews.dueOn} is null or ${wordReviews.step} >= ${FIRM_STEP})`;
 const reviewOf = (userId: number) => and(eq(wordReviews.wordId, words.id), eq(wordReviews.userId, userId));
 
 /** The words of one plan day, and which of them were learnt already. */
@@ -36,6 +40,31 @@ export async function getDayWords(userId: number, dayNo: number) {
     .where(and(eq(words.dayNo, dayNo), isNull(words.userId)))
     .orderBy(asc(words.position));
 }
+
+/** The words of one set of a deck, and which of them were learnt already. */
+export async function getSetWords(userId: number, setId: string) {
+  return getDb()
+    .select({ ...columns, step: wordReviews.step })
+    .from(words)
+    .leftJoin(wordReviews, reviewOf(userId))
+    .where(and(eq(words.setId, setId), isNull(words.userId)))
+    .orderBy(asc(words.position));
+}
+
+/** For each set: how many words, how many started, and how many sit firmly. */
+export const getWordSets = cache(async (userId: number) =>
+  getDb()
+    .select({
+      setId: sql<string>`${words.setId}`,
+      total: count(words.id),
+      learnt: count(wordReviews.id),
+      firm: sql<number>`count(*) filter (where ${firm})`.mapWith(Number),
+    })
+    .from(words)
+    .leftJoin(wordReviews, reviewOf(userId))
+    .where(isNotNull(words.setId))
+    .groupBy(words.setId),
+);
 
 /** How many words each day has, and how many of them were learnt. */
 export const getWordDays = cache(async (userId: number) =>
@@ -82,13 +111,15 @@ export async function getOtherMeanings(without: string[]) {
 export const getWordCounts = cache(async (userId: number) => {
   const [row] = await getDb()
     .select({
-      learning: count(wordReviews.dueOn),
-      known: sql<number>`count(*) filter (where ${wordReviews.dueOn} is null)`.mapWith(Number),
+      started: count(),
+      known: sql<number>`count(*) filter (where ${firm})`.mapWith(Number),
     })
     .from(wordReviews)
     .where(eq(wordReviews.userId, userId));
   const [own] = await getDb().select({ total: count() }).from(words).where(and(eq(words.userId, userId), isNull(words.archivedAt)));
-  return { learning: row?.learning ?? 0, known: row?.known ?? 0, own: own?.total ?? 0 };
+  const [app] = await getDb().select({ total: count() }).from(words).where(and(isNull(words.userId), isNull(words.archivedAt)));
+  const known = row?.known ?? 0;
+  return { learning: (row?.started ?? 0) - known, known, own: own?.total ?? 0, all: (app?.total ?? 0) + (own?.total ?? 0) };
 });
 
 export const SHOWS = ["all", "learning", "known", "new", "hard", "own", "tests"] as const;
@@ -99,8 +130,8 @@ export async function findWords(userId: number, search: string, show: Show, page
   const like = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
   const filters: Record<Show, SQL | undefined> = {
     all: undefined,
-    learning: isNotNull(wordReviews.dueOn),
-    known: and(isNotNull(wordReviews.id), isNull(wordReviews.dueOn)),
+    learning: and(isNotNull(wordReviews.id), not(firm)),
+    known: firm,
     new: isNull(wordReviews.id),
     hard: sql`${wordReviews.wrong} >= 2`,
     own: eq(words.userId, userId),
@@ -112,6 +143,7 @@ export async function findWords(userId: number, search: string, show: Show, page
       ...columns,
       own: sql<boolean>`${words.userId} is not null`,
       dayNo: words.dayNo,
+      setId: words.setId,
       reviewId: wordReviews.id,
       dueOn: wordReviews.dueOn,
       wrong: wordReviews.wrong,
@@ -160,4 +192,17 @@ export async function getWordsById(userId: number, ids: string[]) {
     .from(words)
     .leftJoin(wordReviews, reviewOf(userId))
     .where(and(inArray(words.id, ids), mine(userId)));
+}
+
+/** For listening with the eyes closed: words on their way, the weakest first. Before the first review, those of Day 1. */
+export async function getRadioWords(userId: number, limit: number) {
+  const db = getDb();
+  const learning = await db
+    .select(columns)
+    .from(words)
+    .innerJoin(wordReviews, reviewOf(userId))
+    .where(and(mine(userId), isNotNull(words.audio), isNotNull(words.clip), isNotNull(wordReviews.dueOn)))
+    .orderBy(asc(wordReviews.step), asc(wordReviews.dueOn), asc(words.id))
+    .limit(limit);
+  return learning.length > 0 ? learning : getDayWords(userId, 1);
 }

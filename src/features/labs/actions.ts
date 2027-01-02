@@ -8,23 +8,11 @@ import { practiceResults } from "@/db/schema";
 import { requireUser } from "@/lib/auth/session";
 import { appToday } from "@/lib/dates";
 
+import { SAVED_KINDS } from "./kinds";
+
 const resultInput = z
   .object({
-    kind: z.enum([
-      "dictation",
-      "numbers",
-      "speed",
-      "collocations",
-      "slips",
-      "paraphrase",
-      "bangla",
-      "sounds",
-      "shadowing",
-      "chart",
-      "tone",
-      "typing",
-      "challenge",
-    ]),
+    kind: z.enum(SAVED_KINDS),
     key: z.string().min(1).max(40),
     score: z.number().int().min(0).max(500),
     total: z.number().int().min(1).max(500),

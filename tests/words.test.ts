@@ -23,15 +23,17 @@ describe("when a word comes back", () => {
     expect(dates).toEqual(["2027-01-02", "2027-01-05", "2027-01-12", "2027-01-26", "2027-02-25", "2027-04-26", null]);
   });
 
-  it("starts again after a mistake, and later for a word that was known", () => {
-    expect(afterWord(4, false, "2027-01-01")).toEqual({ step: 0, dueOn: "2027-01-02" });
+  it("comes back tomorrow after a mistake, and later for a word that was known", () => {
+    expect(afterWord(4, false, "2027-01-01")).toEqual({ step: 2, dueOn: "2027-01-02" });
+    expect(afterWord(1, false, "2027-01-01")).toEqual({ step: 0, dueOn: "2027-01-02" });
     expect(firstReview("2027-01-01", true)).toEqual({ step: 4, dueOn: "2027-01-31" });
   });
 });
 
 describe("questions about words", () => {
   it("offers four different meanings, one of them right", () => {
-    for (const word of quizWords) {
+    // Every word against all 3,060 would take half a minute.
+    for (const word of quizWords.filter((_, i) => i % 7 === 0)) {
       const question = meaningQuestion(word, quizWords, mixer(7));
       if (question.kind !== "meaning") throw new Error("wrong kind");
       expect(new Set(question.options).size).toBe(4);

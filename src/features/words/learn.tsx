@@ -82,8 +82,8 @@ export function Learn({
   }
 
   const failed = unsaved && (
-    <div role="alert" className="mt-6 border-l-4 border-brick pl-4">
-      <p className="font-semibold text-brick">
+    <div role="alert" className="mt-6 border-l-4 border-wrong pl-4">
+      <p className="font-semibold text-wrong">
         {pick(lang, { en: "Some words were not saved.", bn: "কিছু শব্দ save হয়নি।" })}
       </p>
       <button type="button" className="button button-plain mt-2" onClick={() => save(unsaved)}>
@@ -122,7 +122,7 @@ export function Learn({
   return (
     <div className="max-w-2xl">
       <div aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-line">
-        <div className="h-full bg-petrol" style={{ width: `${(done / all.length) * 100}%` }} />
+        <div className="h-full bg-brand" style={{ width: `${(done / all.length) * 100}%` }} />
       </div>
       <p className="mt-3 text-soft">
         {step.kind === "card"
@@ -196,11 +196,11 @@ function Card({
   return (
     <section className="mt-3">
       <WordHead lang={lang} word={word} as="h2" big />
-      <p lang="bn" className="mt-4 text-2xl font-semibold text-petrol">
+      <p lang="bn" className="mt-4 text-2xl font-semibold text-brand">
         {word.bn}
       </p>
       <p lang="en">{word.meaning}</p>
-      <p className="mt-4 border-l-4 border-petrol pl-4">
+      <p className="mt-4 border-l-4 border-brand pl-4">
         <span lang="en" className="block text-xl font-semibold">
           {word.example}
         </span>
@@ -221,7 +221,7 @@ function Card({
           type="checkbox"
           checked={known}
           onChange={(event) => onKnown(event.target.checked)}
-          className="size-5 accent-petrol"
+          className="size-5 accent-brand"
         />
         {pick(lang, {
           en: "I knew this word already (it comes back after a month)",

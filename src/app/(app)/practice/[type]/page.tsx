@@ -63,7 +63,7 @@ export default async function TypePage({ params }: Props) {
             </li>
           ))}
         </ol>
-        <p className="mt-5 max-w-prose border-l-4 border-brick pl-4">
+        <p className="mt-5 max-w-prose border-l-4 border-wrong pl-4">
           <strong>{pick(lang, { en: "The trap:", bn: "ফাঁদ:" })}</strong> <Bi lang={lang} text={strategy.trap} />
         </p>
       </section>

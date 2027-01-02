@@ -5,13 +5,14 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Bi } from "@/components/bi";
+import { useWakeLock } from "@/components/use-wake-lock";
 import { type Lang, pick } from "@/lib/i18n";
 
 import type { ReceivedState } from "../api";
 import type { PlayerSection } from "../queries";
 import { recordingAt } from "../timing";
 import type { Mode, Paper } from "../types";
-import { CloseButton, DisplayMenu, ExitMenu, HandIn, keepSize, Menu, readSize, TimeLeft } from "./chrome";
+import { CloseButton, DisplayMenu, ExitMenu, HandIn, HideButton, keepSize, Menu, readSize, TimeLeft, TimeWarning } from "./chrome";
 import { Opening } from "./opening";
 import { Passage } from "./passage";
 import { QuestionGroupView } from "./question-group";
@@ -35,6 +36,9 @@ type Props = {
   sections: PlayerSection[];
   /** Seconds on the clock, or null without one. */
   allowed: number | null;
+  /** The page that comes after handing in, and the one that "Exit" leads to. */
+  after: string;
+  leave: string;
 };
 
 const NAMES: Record<PlayerSection["skill"], string> = {
@@ -46,7 +50,7 @@ const NAMES: Record<PlayerSection["skill"], string> = {
 /** Asks the server for the time and the saved answers first, then shows the test. */
 export function Player(props: Props) {
   return (
-    <Opening id={props.id} lang={props.lang}>
+    <Opening id={props.id} lang={props.lang} after={props.after}>
       {(first) => <Sitting {...props} first={first} />}
     </Opening>
   );
@@ -60,6 +64,8 @@ function Sitting({
   title,
   sections,
   allowed,
+  after,
+  leave,
   first,
 }: Props & { first: ReceivedState }) {
   const router = useRouter();
@@ -68,10 +74,12 @@ function Sitting({
   const ui: Lang = paper === "listening" || paper === "reading" ? (mode === "test" ? "en" : lang) : lang;
   const help = ui === "en" && mode === "test" ? null : lang;
 
-  const onDone = useCallback(() => router.replace(`/attempts/${id}/result`), [router, id]);
+  const onDone = useCallback(() => router.replace(after), [router, after]);
   const sitting = useSitting(id, first, onDone);
   const { progress, change, keep, clock, now, handing, handIn } = sitting;
   const running = clock.startedAt !== null;
+  // Listening has long stretches without a touch: a phone would go dark and stop the sound.
+  useWakeLock(running && handing === "no");
 
   const [part, setPart] = useState(0);
   const [current, setCurrent] = useState(sections[0]!.groups[0]!.questions[0]!.number);
@@ -222,7 +230,7 @@ function Sitting({
               bn: "Test শুরু করুন",
             })}
           </button>
-          <Link href="/tests" className="button button-plain">
+          <Link href={leave} className="button button-plain">
             {pick(ui, { en: "Not now", bn: "এখন না" })}
           </Link>
           <div role="status">
@@ -230,7 +238,7 @@ function Sitting({
               loading.state === "loading" &&
               `Loading the recording: ${loading.done} of ${files.length} parts`}
             {followsClock && loading.state === "failed" && (
-              <span className="text-brick">
+              <span className="text-wrong">
                 The recording did not load.{" "}
                 <button type="button" className="underline" onClick={retry}>
                   Load it again
@@ -238,7 +246,7 @@ function Sitting({
               </span>
             )}
             {starting === "failed" && (
-              <span className="font-semibold text-brick">
+              <span className="font-semibold text-wrong">
                 {pick(ui, {
                   en: "The test did not start. Check your connection and press Start again.",
                   bn: "Test শুরু হয়নি। Internet দেখে আবার চাপুন।",
@@ -283,11 +291,13 @@ function Sitting({
           followsClock={followsClock}
           reading={paper === "reading" || Boolean(reading)}
         />
-        <ExitMenu ui={ui} timed={timed} />
+        <ExitMenu ui={ui} timed={timed} leave={leave} />
+        {mode === "test" && paper !== "placement" && <HideButton />}
       </header>
+      {left !== null && paper === "reading" && <TimeWarning seconds={left} allowed={allowed!} />}
 
       {recording.blocked && (
-        <div className="flex flex-wrap items-center gap-4 border-b border-line bg-petrol-wash px-5 py-3">
+        <div className="flex flex-wrap items-center gap-4 border-b border-line bg-brand-wash px-5 py-3">
           <p>The browser paused the sound. The clock is still running.</p>
           <button type="button" className="button button-main" onClick={recording.resume}>
             Continue the recording
@@ -295,12 +305,12 @@ function Sitting({
         </div>
       )}
       {followsClock && recordingAt(lengths, elapsed()) === null && !ended && (
-        <p role="status" className="border-b border-line bg-petrol-wash px-5 py-2">
+        <p role="status" className="border-b border-line bg-brand-wash px-5 py-2">
           The recording has finished. Use the time left to check your answers.
         </p>
       )}
       {!sitting.online && (
-        <p role="status" className="border-b border-line bg-petrol-wash px-5 py-2">
+        <p role="status" className="border-b border-line bg-brand-wash px-5 py-2">
           {pick(ui, {
             en: "No connection. Keep going: your answers are saved on this device.",
             bn: "Internet নেই। চালিয়ে যান, উত্তর এই device-এ save হচ্ছে।",
@@ -320,7 +330,7 @@ function Sitting({
               type="button"
               aria-pressed={pane === one}
               onClick={() => setPane(one)}
-              className="min-h-11 border-b-3 border-transparent aria-pressed:border-petrol aria-pressed:font-semibold"
+              className="min-h-11 border-b-3 border-transparent aria-pressed:border-brand aria-pressed:font-semibold"
             >
               {one === "passage" ? "Passage" : rangeOf(numbersOf(section))}
             </button>
@@ -413,8 +423,8 @@ function Sitting({
         </main>
       </div>
 
-      <footer className="flex items-center gap-2 border-t border-line bg-sheet px-2 py-2 text-base sm:gap-4 sm:px-5">
-        <nav ref={numbersBar} aria-label="Questions" className="flex min-w-0 grow gap-4 overflow-x-auto p-1">
+      <footer className="flex items-center gap-2 border-t border-line bg-sheet px-2 py-2 text-base max-sm:flex-wrap max-sm:justify-end sm:gap-4 sm:px-5">
+        <nav ref={numbersBar} aria-label="Questions" className="flex min-w-0 grow gap-4 overflow-x-auto p-1 max-sm:basis-full">
           {sections.map((one, i) => {
             const numbers = numbersOf(one);
             const answered = numbers.filter((number) => progress.responses[number]?.trim()).length;
@@ -425,7 +435,7 @@ function Sitting({
                     type="button"
                     aria-current={i === part ? "true" : undefined}
                     onClick={() => setPart(i)}
-                    className="min-h-9 rounded px-2 whitespace-nowrap aria-[current=true]:font-bold"
+                    className="min-h-9 rounded px-2 whitespace-nowrap pointer-coarse:min-h-11 aria-[current=true]:font-bold"
                   >
                     Part {one.partNo}
                     <span className={`ml-2 text-sm font-normal text-soft ${i === part ? "sr-only" : ""}`}>

@@ -60,7 +60,7 @@ export function TaskList({
         return (
           <li
             key={task.key}
-            className={`grid grid-cols-[3.25rem_1fr_auto] items-center gap-x-3 px-3 py-3 sm:grid-cols-[4.5rem_1fr_auto] sm:px-5 ${isDone ? "bg-petrol-wash" : ""}`}
+            className={`grid grid-cols-[3.25rem_1fr_auto] items-center gap-x-3 px-3 py-3 sm:grid-cols-[4.5rem_1fr_auto] sm:px-5 ${isDone ? "bg-brand-wash" : ""}`}
             style={{ minHeight: `${4 + minutes * 0.07}rem` }}
           >
             <span className="self-start pt-0.5 leading-tight">
@@ -68,7 +68,7 @@ export function TaskList({
               <span className="text-sm text-soft">{pick(lang, { en: "min", bn: "মিনিট" })}</span>
             </span>
             <span className="self-start">
-              <span className="font-semibold text-petrol">{pick(lang, SKILLS[task.skill])}</span>
+              <span className="font-semibold text-brand">{pick(lang, SKILLS[task.skill])}</span>
               {!task.required && (
                 <span className="text-sm text-soft">
                   {" "}

@@ -20,7 +20,8 @@ export type QuizWord = {
 
 export type WordQuestion =
   | { kind: "meaning"; word: QuizWord; options: string[] }
-  | { kind: "gap"; word: QuizWord; before: string; after: string; accepted: string[] };
+  | { kind: "gap"; word: QuizWord; before: string; after: string; accepted: string[] }
+  | { kind: "sound"; word: QuizWord; accepted: string[] };
 
 /** A small generator, so that questions are mixed but never jump while the page is open. */
 export function mixer(seed: number): () => number {
@@ -66,6 +67,17 @@ export function gapQuestion(word: QuizWord): WordQuestion {
     // "studied" is asked for, but "study" shows the word is known.
     accepted: [...new Set([inside, word.en])],
   };
+}
+
+/** Hear it and write it: the spelling that Listening asks for. */
+export function soundQuestion(word: QuizWord): WordQuestion {
+  return word.audio && word.clip ? { kind: "sound", word, accepted: [word.en] } : gapQuestion(word);
+}
+
+/** Each time the word comes back, the question asks for something else: the meaning, the word, its spelling. */
+export function questionAt(step: number, word: QuizWord, others: readonly QuizWord[], random: () => number): WordQuestion {
+  if (step === 2 || step >= 5) return soundQuestion(word);
+  return step % 2 === 0 ? meaningQuestion(word, others, random) : gapQuestion(word);
 }
 
 /** "s____ e_____": the first letters tell apart words that mean nearly the same. */

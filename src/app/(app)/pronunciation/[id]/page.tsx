@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 
 import { Bi } from "@/components/bi";
 import { ClipButton } from "@/components/clip-button";
+import { Voices } from "@/features/gym/voices";
 import { QuickPractice } from "@/features/labs/quick-practice";
 import { clipsFor } from "@/features/labs/recordings";
+import { soundTrials } from "@/features/labs/trials";
 import { SoundPairs } from "@/features/labs/sound-pairs";
 import type { Exercise } from "@/features/lessons/types";
 import { getResults } from "@/features/results/queries";
@@ -68,7 +70,6 @@ export default async function SoundPage({ params }: Props) {
           />
         </p>
         <QuickPractice
-          key={times}
           lang={lang}
           kind="sounds"
           practiceKey="stress"
@@ -83,7 +84,7 @@ export default async function SoundPage({ params }: Props) {
                 <ClipButton audio={audio} clip={clips[i] ?? null} label={`${pick(lang, { en: "Listen", bn: "শুনুন" })}: ${one.word}`} />
                 <span lang="en" className="text-lg">
                   {one.parts.map((part, j) => (
-                    <span key={j} className={j === one.strong ? "font-bold text-petrol" : ""}>
+                    <span key={j} className={j === one.strong ? "font-bold text-brand" : ""}>
                       {part}
                     </span>
                   ))}
@@ -115,6 +116,11 @@ export default async function SoundPage({ params }: Props) {
       clip: clips[i * 2 + j]!,
     }),
   );
+  const places = clipsFor(`labs/voices-${set.id}`);
+  const voices = mixed(
+    soundTrials(set.pairs).flatMap(({ word, pair }, i) => (places[i] ? [{ word, pair, clip: places[i] }] : [])),
+    random,
+  ).slice(0, 16);
 
   return (
     <div className="max-w-3xl">
@@ -123,7 +129,7 @@ export default async function SoundPage({ params }: Props) {
       <dl className="mt-4 grid gap-4">
         {set.how.map((one, i) => (
           <div key={i} className="grid grid-cols-[3rem_1fr] gap-x-3">
-            <dt lang="en" className="text-2xl font-bold text-petrol">
+            <dt lang="en" className="text-2xl font-bold text-brand">
               {one.sound}
             </dt>
             <dd>
@@ -133,7 +139,6 @@ export default async function SoundPage({ params }: Props) {
         ))}
       </dl>
       <QuickPractice
-        key={times}
         lang={lang}
         kind="sounds"
         practiceKey={set.id}
@@ -144,6 +149,18 @@ export default async function SoundPage({ params }: Props) {
       >
         <SoundPairs lang={lang} audio={audio} pairs={set.pairs} clips={clips} />
       </QuickPractice>
+      {voices.length > 0 && (
+        <section className="mt-10 border-t border-line pt-6">
+          <h2 className="text-2xl">{pick(lang, { en: "The same words in four voices", bn: "একই শব্দ চার কণ্ঠে" })}</h2>
+          <p className="mt-1 mb-4 max-w-prose">
+            {pick(lang, {
+              en: "An ear that knows one speaker is not ready. In studies, training with many voices helped with new speakers too.",
+              bn: "এক কণ্ঠে অভ্যস্ত কান যথেষ্ট নয়। গবেষণায় দেখা গেছে, অনেক কণ্ঠে শিখলে নতুন মানুষের কথাও ভালো ধরা যায়।",
+            })}
+          </p>
+          <Voices lang={lang} id={set.id} audio={`labs/voices-${set.id}`} trials={voices} back={BACK} />
+        </section>
+      )}
     </div>
   );
 }

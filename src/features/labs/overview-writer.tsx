@@ -48,7 +48,7 @@ export function OverviewWriter({ lang, id, overview, data }: { lang: Lang; id: s
           <ul className="grid gap-2">
             {checks.map((check) => (
               <li key={check.text.en} className="flex gap-3">
-                <span aria-hidden="true" className={`font-bold ${check.ok ? "text-petrol" : "text-brick"}`}>
+                <span aria-hidden="true" className={`font-bold ${check.ok ? "text-correct" : "text-wrong"}`}>
                   {check.ok ? "✓" : "✗"}
                 </span>
                 <span>
@@ -58,7 +58,7 @@ export function OverviewWriter({ lang, id, overview, data }: { lang: Lang; id: s
               </li>
             ))}
           </ul>
-          <div className="border-l-4 border-petrol pl-4">
+          <div className="border-l-4 border-brand pl-4">
             <p className="text-soft">{pick(lang, { en: "What it should say:", bn: "যা থাকা উচিত:" })}</p>
             <p>
               <Bi lang={lang} text={overview} />

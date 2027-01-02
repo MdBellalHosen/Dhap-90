@@ -79,7 +79,7 @@ export function ImportWords({ lang, own }: { lang: Lang; own: number }) {
         <SubmitButton className="button button-plain">{pick(lang, { en: "Bring in words", bn: "শব্দ আনুন" })}</SubmitButton>
       </form>
       <div role="status">
-        {state.error && <p className="font-semibold text-brick">{pick(lang, state.error)}</p>}
+        {state.error && <p className="font-semibold text-wrong">{pick(lang, state.error)}</p>}
         {state.added !== undefined && (
           <p className="font-semibold">
             {pick(lang, {

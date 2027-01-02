@@ -49,11 +49,11 @@ export function BandRail({
           </span>
         ))}
         <span
-          className="rail-mark absolute bottom-0 h-8 w-1.5 -translate-x-1/2 rounded-t-full bg-marigold"
+          className="rail-mark absolute bottom-0 h-8 w-1.5 -translate-x-1/2 rounded-t-full bg-accent"
           style={{ left: `${position(target)}%` }}
         >
           <span
-            className="absolute -top-7 rounded bg-marigold px-1.5 text-sm font-semibold whitespace-nowrap text-on-marigold"
+            className="absolute -top-7 rounded bg-accent px-1.5 text-sm font-semibold whitespace-nowrap text-on-accent"
             style={labelSide(target)}
           >
             {targetLabel}
@@ -62,7 +62,7 @@ export function BandRail({
         {now && (
           <>
             <span
-              className="rail-fill absolute top-full left-0 mt-0.5 h-1.5 bg-petrol"
+              className="rail-fill absolute top-full left-0 mt-0.5 h-1.5 bg-brand"
               style={{ width: `${position(now)}%`, "--from": `${from}%` } as React.CSSProperties}
             />
             <span
@@ -70,9 +70,9 @@ export function BandRail({
               style={{ left: `${position(now)}%`, "--from": `${from}%` } as React.CSSProperties}
             >
               {/* A tag with its point up, below the numbers of the scale */}
-              <span className="absolute top-7 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-petrol" />
+              <span className="absolute top-7 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-brand" />
               <span
-                className="absolute top-8 rounded bg-petrol px-1.5 text-sm font-semibold whitespace-nowrap text-on-petrol"
+                className="absolute top-8 rounded bg-brand px-1.5 text-sm font-semibold whitespace-nowrap text-on-brand"
                 style={labelSide(now)}
               >
                 {nowLabel}

@@ -21,7 +21,7 @@ import {
   wordReviews,
   words,
 } from "@/db/schema";
-import { MORE, TABS } from "@/components/menu";
+import { PLACES, TABS } from "@/components/menu";
 import { TARGET_BANDS } from "@/features/settings/types";
 import { testRows } from "@/features/tests/rows";
 import { insertOwn, ownInput } from "@/features/words/own";
@@ -126,7 +126,7 @@ async function setCookie(name: string, value: string, normal: string): Promise<s
   return before;
 }
 
-const SECTIONS = [...TABS.slice(1), ...MORE].filter((item) => item.href !== "/settings" && item.href !== "/ai");
+const SECTIONS = PLACES.filter((item) => item.href !== "/" && item.href !== "/settings" && item.href !== "/ai");
 
 /* Words */
 
@@ -448,7 +448,7 @@ export const CHANGES = {
   }),
 
   set_theme: direct({
-    about: 'Changes the colours on this device. args: {"theme": "light" | "dark" | "system"}',
+    about: 'Changes the colours on this device. args: {"theme": "light" | "dark" | "contrast" | "system"}. "contrast" is yellow on black, for tired eyes',
     args: z.object({ theme: z.enum(THEMES) }),
     apply: async (_tx, _user, { theme }) => ({
       before: { theme: await setCookie(THEME_COOKIE, theme, "system") },
@@ -456,6 +456,7 @@ export const CHANGES = {
       label: {
         light: { en: "Light colours", bn: "হালকা রং" },
         dark: { en: "Dark colours", bn: "গাঢ় রং" },
+        contrast: { en: "Yellow on black", bn: "কালোতে হলুদ লেখা" },
         system: { en: "The colours of the device", bn: "Device-এর রং" },
       }[theme],
     }),
@@ -489,7 +490,7 @@ export const CHANGES = {
     }),
     apply: async (tx, user, { section, show }) => {
       const href = `/${section}`;
-      if (!show && TABS.some((item) => item.href === href)) throw new Refused("The four main tabs cannot be hidden.");
+      if (!show && TABS.some((item) => item.href === href)) throw new Refused("The main tabs cannot be hidden.");
       const hidden = ((await settingsNow(tx, user)).hidden ?? []).filter((one) => one !== href);
       const next = show ? hidden : [...hidden, href];
       const name = SECTIONS.find((item) => item.href === href)!.text;

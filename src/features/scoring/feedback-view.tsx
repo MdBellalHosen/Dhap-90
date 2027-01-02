@@ -51,7 +51,7 @@ export function CriteriaList({ lang, score, part }: { lang: Lang; score: Score; 
             {one.evidence.length > 0 && (
               <ul className="grid gap-1">
                 {one.evidence.map((quote) => (
-                  <li key={quote} lang="en" className="reading border-l-3 border-petrol pl-3">
+                  <li key={quote} lang="en" className="reading border-l-3 border-brand pl-3">
                     {quote}
                   </li>
                 ))}
@@ -71,7 +71,7 @@ export function CriteriaList({ lang, score, part }: { lang: Lang; score: Score; 
 export function Limits({ lang, score }: { lang: Lang; score: Score }) {
   if (score.feedback.limits.length === 0) return null;
   return (
-    <ul className="grid max-w-prose gap-1 font-semibold text-brick">
+    <ul className="grid max-w-prose gap-1 font-semibold text-wrong">
       {score.feedback.limits.map((limit) => (
         <li key={limit.en}>
           <Bi lang={lang} text={limit} />
@@ -91,7 +91,7 @@ export function Corrections({ lang, list }: { lang: Lang; list: Correction[] }) 
           <div>
             <p lang="en" className="reading">
               <span className="sr-only">You wrote: </span>
-              <del className="text-brick decoration-1">{one.wrong}</del>{" "}
+              <del className="text-wrong decoration-1">{one.wrong}</del>{" "}
               <span className="sr-only">Better: </span>
               <ins className="font-semibold no-underline">{one.right}</ins>
             </p>
@@ -114,9 +114,9 @@ export function MarkedText({ text, corrections }: { text: string; corrections: C
   for (const place of places) {
     parts.push(text.slice(at, place.start));
     parts.push(
-      <mark key={place.no} className="border-b-2 border-brick bg-transparent text-inherit">
+      <mark key={place.no} className="border-b-2 border-wrong bg-transparent text-inherit">
         {text.slice(place.start, place.end)}
-        <sup className="ml-0.5 font-sans font-bold text-brick">{place.no}</sup>
+        <sup className="ml-0.5 font-sans font-bold text-wrong">{place.no}</sup>
       </mark>,
     );
     at = place.end;

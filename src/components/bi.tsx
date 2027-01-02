@@ -1,4 +1,4 @@
-import type { Lang, Text } from "@/lib/i18n";
+import { type Lang, type Text, tied } from "@/lib/i18n";
 
 /**
  * Content in the learner's language. With "both", Bangla sits under English.
@@ -14,12 +14,12 @@ export function Bi({
   second?: string;
 }) {
   if (lang === "en" || (lang === "both" && text.en === text.bn)) return <span lang="en">{text.en}</span>;
-  if (lang === "bn") return <span lang="bn">{text.bn}</span>;
+  if (lang === "bn") return <span lang="bn">{tied(text.bn)}</span>;
   return (
     <>
       <span lang="en">{text.en}</span>{" "}
       <span lang="bn" className={second}>
-        {text.bn}
+        {tied(text.bn)}
       </span>
     </>
   );

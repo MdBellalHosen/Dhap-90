@@ -152,7 +152,7 @@ function Item({
           </button>
         )}
         {state === "failed" && (
-          <span role="alert" className="font-semibold text-brick">
+          <span role="alert" className="font-semibold text-wrong">
             {pick(lang, { en: "The recording did not load. Try again.", bn: "Recording load হয়নি। আবার চেষ্টা করুন।" })}
           </span>
         )}
@@ -186,7 +186,7 @@ function Item({
       <div role="status">
         {checked && (
           <div className="mt-5 border-t border-line pt-4">
-            <p className={`flex gap-2 text-xl font-bold ${checked.right ? "text-petrol" : "text-brick"}`}>
+            <p className={`flex gap-2 text-xl font-bold ${checked.right ? "text-correct" : "text-wrong"}`}>
               <Tick right={checked.right} />
               {checked.right ? pick(lang, { en: "Right", bn: "ঠিক" }) : pick(lang, { en: "Not quite", bn: "পুরো ঠিক হয়নি" })}
             </p>
@@ -249,7 +249,7 @@ function Word({ lang, piece }: { lang: Lang; piece: Piece }) {
             ? ""
             : piece.state === "extra"
               ? "text-soft line-through"
-              : "font-semibold text-brick underline decoration-2 underline-offset-4"
+              : "font-semibold text-wrong underline decoration-2 underline-offset-4"
         }
       >
         {piece.text}

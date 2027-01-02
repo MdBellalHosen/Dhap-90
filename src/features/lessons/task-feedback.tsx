@@ -74,7 +74,7 @@ export function TaskFeedback({
         <p role="status">
           {working && pick(lang, { en: "The AI is looking at your work. This can take a minute.", bn: "AI আপনার কাজ দেখছে। এক মিনিট লাগতে পারে।" })}
           {!working && failed && (
-            <span className="font-semibold text-brick">
+            <span className="font-semibold text-wrong">
               {pick(lang, { en: "It could not be sent. Check your connection and try again.", bn: "পাঠানো যায়নি। Internet দেখে আবার চেষ্টা করুন।" })}
             </span>
           )}

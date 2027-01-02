@@ -89,7 +89,7 @@ export function LessonView({
                   type="button"
                   aria-current={shown === one.key ? "step" : undefined}
                   onClick={() => setStep(one.key)}
-                  className="-mb-px min-h-11 border-b-3 border-transparent text-soft aria-[current=step]:border-petrol aria-[current=step]:font-semibold aria-[current=step]:text-ink"
+                  className="-mb-px min-h-11 border-b-3 border-transparent text-soft aria-[current=step]:border-brand aria-[current=step]:font-semibold aria-[current=step]:text-ink"
                 >
                   {pick(lang, one.text)}
                 </button>
@@ -173,8 +173,8 @@ export function LessonView({
       )}
 
       {unsaved && (
-        <div role="alert" className="mt-6 max-w-2xl border-l-4 border-brick pl-4">
-          <p className="font-semibold text-brick">
+        <div role="alert" className="mt-6 max-w-2xl border-l-4 border-wrong pl-4">
+          <p className="font-semibold text-wrong">
             {pick(lang, { en: "Your result was not saved.", bn: "আপনার ফল save হয়নি।" })}
           </p>
           <button type="button" className="button button-plain mt-2" onClick={() => save(unsaved)}>
@@ -228,7 +228,7 @@ function Learn({ lang, lesson, onNext, hasPractice }: { lang: Lang; lesson: Less
             </div>
           )}
           {point.examples && (
-            <ul className="grid gap-2 border-l-4 border-petrol pl-4">
+            <ul className="grid gap-2 border-l-4 border-brand pl-4">
               {point.examples.map(([en, bn]) => (
                 <li key={en}>
                   <span lang="en" className="block text-lg font-semibold">
@@ -254,11 +254,11 @@ function Learn({ lang, lesson, onNext, hasPractice }: { lang: Lang; lesson: Less
           <ul className="mt-3 grid gap-4">
             {lesson.slips.map((slip) => (
               <li key={slip.wrong}>
-                <p lang="en" className="flex gap-2 text-brick">
+                <p lang="en" className="flex gap-2 text-wrong">
                   <Tick right={false} />
                   <span className="line-through decoration-1">{slip.wrong}</span>
                 </p>
-                <p lang="en" className="flex gap-2 font-semibold text-petrol">
+                <p lang="en" className="flex gap-2 font-semibold text-brand">
                   <Tick right />
                   {slip.right}
                 </p>
@@ -339,7 +339,7 @@ function PassageText({ lang, passage }: { lang: Lang; passage: NonNullable<Lesso
 function Use({ lang, use }: { lang: Lang; use: Text | null }) {
   if (!use) return null;
   return (
-    <section className="mt-6 border-l-4 border-petrol pl-4">
+    <section className="mt-6 border-l-4 border-brand pl-4">
       <h3 className="font-bold">{pick(lang, { en: "Use it in IELTS", bn: "IELTS-এ লাগান" })}</h3>
       <p>
         <Bi lang={lang} text={use} />
@@ -394,10 +394,10 @@ function Result({
               <p lang="en" className="font-semibold">
                 {exercise.prompt.replace(/___/g, "______")}
               </p>
-              <p lang="en" className="text-brick">
+              <p lang="en" className="text-wrong">
                 {optionText(value, lang)}
               </p>
-              <p lang="en" className="font-semibold text-petrol">
+              <p lang="en" className="font-semibold text-brand">
                 {optionText(exercise.accepted[0]!, lang)}
               </p>
               <p>

@@ -118,18 +118,18 @@ export function WordLookup({ lang, source, children }: { lang: Lang; source: str
           <div role="status" className="mt-2">
             {state === "looking" && <p className="text-soft">{pick(lang, { en: "Looking it up", bn: "খুঁজছি" })}</p>}
             {state === "failed" && (
-              <p className="font-semibold text-brick">
+              <p className="font-semibold text-wrong">
                 {pick(lang, { en: "That did not work. Check your connection and choose the word again.", bn: "কাজ হয়নি। Internet দেখে শব্দটা আবার বাছুন।" })}
               </p>
             )}
             {state === "added" && (
-              <p className="font-semibold text-petrol">
+              <p className="font-semibold text-brand">
                 {pick(lang, { en: "In your list. It comes up for review tomorrow.", bn: "তালিকায় আছে। কাল review-তে আসবে।" })}
               </p>
             )}
             {found?.word && (
               <>
-                <p lang="bn" className="text-xl font-semibold text-petrol">
+                <p lang="bn" className="text-xl font-semibold text-brand">
                   {found.word.bn}
                 </p>
                 <p lang="en">{found.word.meaning}</p>

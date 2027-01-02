@@ -36,7 +36,7 @@ export default async function TalksPage() {
           />
         </p>
         {!aiReady() && (
-          <p className="mt-4 max-w-prose border-l-4 border-marigold pl-4">
+          <p className="mt-4 max-w-prose border-l-4 border-accent pl-4">
             <Bi
               lang={lang}
               text={{
@@ -86,7 +86,7 @@ export default async function TalksPage() {
           <div className="mt-1 flex flex-wrap gap-x-8">
             {LENGTHS.map((length, i) => (
               <label key={length} className="flex min-h-11 items-center gap-3">
-                <input type="radio" name="wanted" value={length} defaultChecked={i === 0} className="size-5 accent-petrol" />
+                <input type="radio" name="wanted" value={length} defaultChecked={i === 0} className="size-5 accent-brand" />
                 {pick(lang, {
                   en: `${length} questions, about ${length} minutes`,
                   bn: `${num("bn", length)}টা প্রশ্ন, প্রায় ${num("bn", length)} মিনিট`,

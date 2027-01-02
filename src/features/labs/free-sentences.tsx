@@ -52,7 +52,7 @@ function Sentence({ lang, item }: { lang: Lang; item: { from: string; to: string
         />
       </div>
       {shown && (
-        <p className="border-l-4 border-petrol pl-4">
+        <p className="border-l-4 border-brand pl-4">
           <span className="block text-soft">{pick(lang, { en: "One good way:", bn: "একটা ভালো উপায়:" })}</span>
           <span lang="en">{item.to}</span>
         </p>

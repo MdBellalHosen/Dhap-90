@@ -26,7 +26,7 @@ export function ShadowTalkView({ lang, talk, audio, clips }: { lang: Lang; talk:
               type="button"
               aria-current={i === at ? "step" : undefined}
               onClick={() => setAt(i)}
-              className="w-full rounded-lg border-l-4 border-transparent px-3 py-2 text-left aria-[current=step]:border-petrol aria-[current=step]:bg-sheet"
+              className="w-full rounded-lg border-l-4 border-transparent px-3 py-2 text-left aria-[current=step]:border-brand aria-[current=step]:bg-sheet"
             >
               <span lang="en" className="reading block">
                 {en}

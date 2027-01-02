@@ -54,13 +54,11 @@ export function learningRows() {
     };
   });
 
-  const days = Map.groupBy(WORDS, (word) => word.dayNo);
-  const wordRows = [...days].flatMap(([dayNo, list]) => {
-    const audio = wordsAudio(dayNo);
+  const wordRows = [...Map.groupBy(WORDS, wordsAudio)].flatMap(([audio, list], group) => {
     const clips = clipsOf(audio, list.length);
     return list.map((word, i) => ({
       ...word,
-      position: dayNo * 100 + i,
+      position: (group + 1) * 100 + i,
       ipa: ipa[word.id] ?? "",
       audio,
       clip: clips[i]!,
@@ -108,6 +106,7 @@ export async function seedLearning(tx: Tx): Promise<string> {
           goesWith: unlessEdited(words.edited, words.goesWith, "goes_with"),
           ipa: sql`excluded.ipa`,
           dayNo: sql`excluded.day_no`,
+          setId: sql`excluded.set_id`,
           audio: sql`excluded.audio`,
           clip: sql`excluded.clip`,
         },
@@ -130,7 +129,7 @@ export async function seedLearning(tx: Tx): Promise<string> {
   // A word that left the list goes, unless the learner is already learning it.
   await tx
     .update(words)
-    .set({ dayNo: null })
+    .set({ dayNo: null, setId: null })
     .where(and(isNull(words.userId), notInArray(words.id, wordRows.map((word) => word.id))));
   const old = await tx
     .select({ id: words.id })

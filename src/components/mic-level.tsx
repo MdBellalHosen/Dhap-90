@@ -9,7 +9,7 @@ export function MicLevel({ value, lang }: { value: number; lang: Lang }) {
       className="flex h-8 items-center gap-1"
     >
       {[0.35, 0.6, 0.85, 1, 0.85, 0.6, 0.35].map((share, i) => (
-        <span key={i} className="w-1.5 rounded-full bg-petrol" style={{ height: `${Math.max(12, Math.min(1, value * share * 1.6) * 100)}%` }} />
+        <span key={i} className="w-1.5 rounded-full bg-brand" style={{ height: `${Math.max(12, Math.min(1, value * share * 1.6) * 100)}%` }} />
       ))}
     </div>
   );

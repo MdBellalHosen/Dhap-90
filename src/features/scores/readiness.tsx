@@ -39,7 +39,7 @@ export function ReadinessMeter({ lang, name, marks }: { lang: Lang; name: string
           {ZONES.map((zone) => (
             <div key={zone.key} className="relative" style={{ width: `${((zone.to - zone.from) / 40) * 100}%` }}>
               <div
-                className={`h-4 first:rounded-l last:rounded-r ${zone.key === level ? "bg-petrol" : "bg-line"}`}
+                className={`h-4 first:rounded-l last:rounded-r ${zone.key === level ? "bg-brand" : "bg-line"}`}
               />
               <span className={`absolute top-5 left-0 text-sm ${zone.key === level ? "font-semibold" : "text-soft"}`}>
                 {pick(lang, zone.text)}

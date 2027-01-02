@@ -98,7 +98,7 @@ export function BanglaWriter({ lang, set }: { lang: Lang; set: BanglaSet }) {
       <div role="status">
         {checked !== null && (
           <div className="grid gap-3">
-            <p className={`text-xl font-bold ${checked ? "text-petrol" : ""}`}>
+            <p className={`text-xl font-bold ${checked ? "text-brand" : ""}`}>
               {checked
                 ? pick(lang, { en: "That is right.", bn: "ঠিক হয়েছে।" })
                 : pick(lang, { en: "Compare it with this one.", bn: "এটার সাথে মিলিয়ে দেখুন।" })}

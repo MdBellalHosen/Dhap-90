@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { type Lang, num, pick, type Text } from "@/lib/i18n";
 
 import { reviewWord } from "./actions";
-import { gapQuestion, meaningQuestion, mixer, type QuizWord, type WordQuestion } from "./quiz";
+import { gapQuestion, mixer, questionAt, type QuizWord } from "./quiz";
 import { WordQuiz } from "./question";
 import { OwnSentences } from "./sentences";
 
@@ -36,11 +36,7 @@ export function Review({
   // Answers change the list on the server, but not this sitting.
   const [first] = useState(() => {
     const random = mixer(seed);
-    // First the meaning, and from the second time on writing the word itself.
-    return words.map(
-      (word): WordQuestion =>
-        word.step % 2 === 0 ? meaningQuestion(word, [...words, ...others], random) : gapQuestion(word),
-    );
+    return words.map((word) => questionAt(word.step, word, [...words, ...others], random));
   });
   const [questions, setQuestions] = useState(first);
   const [place, setPlace] = useState(0);
@@ -67,8 +63,8 @@ export function Review({
   }
 
   const failed = unsaved.length > 0 && (
-    <div role="alert" className="mt-6 border-l-4 border-brick pl-4">
-      <p className="font-semibold text-brick">
+    <div role="alert" className="mt-6 border-l-4 border-wrong pl-4">
+      <p className="font-semibold text-wrong">
         {pick(lang, { en: `${unsaved.length} answers were not saved.`, bn: `${num("bn", unsaved.length)}টা উত্তর save হয়নি।` })}
       </p>
       <button type="button" className="button button-plain mt-2" onClick={() => void save(unsaved)}>
@@ -108,7 +104,7 @@ export function Review({
   return (
     <div className="max-w-2xl">
       <div aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-line">
-        <div className="h-full bg-petrol" style={{ width: `${(place / questions.length) * 100}%` }} />
+        <div className="h-full bg-brand" style={{ width: `${(place / questions.length) * 100}%` }} />
       </div>
       <p className="mt-3 mb-3 text-soft">
         {again

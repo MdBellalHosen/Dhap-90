@@ -24,8 +24,8 @@ const TITLES: Record<FigureId, string> = {
 function Spot({ x, y, children }: { x: number; y: number; children: string }) {
   return (
     <g>
-      <circle cx={x} cy={y} r="17" className="fill-petrol" />
-      <text x={x} y={y + 7} textAnchor="middle" className="fill-on-petrol text-[20px] font-bold">
+      <circle cx={x} cy={y} r="17" className="fill-brand" />
+      <text x={x} y={y + 7} textAnchor="middle" className="fill-on-brand text-[20px] font-bold">
         {children}
       </text>
     </g>
@@ -45,8 +45,8 @@ function Park() {
     <svg viewBox="0 0 600 420" role="img" aria-label={TITLES["ashmere-park"]} className="w-full">
       <rect x="1" y="1" width="598" height="418" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
       {/* lake and stream */}
-      <ellipse cx="300" cy="130" rx="125" ry="62" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
-      <path d="M420 148 C470 180 440 230 452 280 S480 370 462 418" className="fill-none stroke-petrol" strokeWidth="9" opacity="0.45" />
+      <ellipse cx="300" cy="130" rx="125" ry="62" className="fill-brand-wash stroke-brand" strokeWidth="2" />
+      <path d="M420 148 C470 180 440 230 452 280 S480 370 462 418" className="fill-none stroke-brand" strokeWidth="9" opacity="0.45" />
       <Label x={300} y={136}>Lake</Label>
       <Label x={490} y={385} anchor="start">Stream</Label>
       {/* paths */}
@@ -61,9 +61,9 @@ function Park() {
       <path d="M432 266 h40 M432 294 h40" className="stroke-ink" strokeWidth="4" />
       <Label x={484} y={314} anchor="start">Bridge</Label>
       {/* buildings */}
-      <rect x="252" y="352" width="96" height="44" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="252" y="352" width="96" height="44" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
       <Label x={300} y={380}>Reception</Label>
-      <rect x="38" y="340" width="118" height="58" rx="3" className="fill-mist stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <rect x="38" y="340" width="118" height="58" rx="3" className="fill-ground stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
       <Label x={97} y={375}>Car park</Label>
       {/* north */}
       <path d="M556 70 V28 M556 28 l-9 14 M556 28 l9 14" className="fill-none stroke-ink" strokeWidth="3" strokeLinecap="round" />
@@ -93,7 +93,7 @@ function Museum() {
       {/* doors */}
       <path d="M215 345 V310 M385 345 V310 M190 110 V75 M410 110 V75" className="stroke-sheet" strokeWidth="7" />
       <path d="M262 380 H338" className="stroke-sheet" strokeWidth="9" />
-      <circle cx="300" cy="200" r="72" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <circle cx="300" cy="200" r="72" className="fill-brand-wash stroke-brand" strokeWidth="2" />
       <Label x={300} y={206}>Hall</Label>
       {/* stairs */}
       <path d="M255 30 H345 M255 42 H345 M255 54 H345 M255 66 H345 M255 78 H345" className="stroke-soft" strokeWidth="3" />
@@ -122,13 +122,13 @@ function College() {
         strokeLinecap="round"
         opacity="0.6"
       />
-      <circle cx="300" cy="250" r="26" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
-      <circle cx="300" cy="250" r="6" className="fill-petrol" />
+      <circle cx="300" cy="250" r="26" className="fill-brand-wash stroke-brand" strokeWidth="2" />
+      <circle cx="300" cy="250" r="6" className="fill-brand" />
       <Label x={334} y={284} anchor="start">Fountain</Label>
       {/* buildings */}
-      <rect x="220" y="120" width="160" height="82" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="220" y="120" width="160" height="82" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
       <Label x={300} y={166}>Main building</Label>
-      <rect x="404" y="304" width="150" height="82" rx="3" className="fill-mist stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
+      <rect x="404" y="304" width="150" height="82" rx="3" className="fill-ground stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
       <Label x={479} y={350}>Sports field</Label>
       <path d="M268 406 H290 M310 406 H332" className="stroke-ink" strokeWidth="6" strokeLinecap="round" />
       <Label x={300} y={430}>Main gate</Label>
@@ -155,17 +155,17 @@ function Farm() {
         strokeLinecap="round"
         opacity="0.55"
       />
-      <ellipse cx="300" cy="226" rx="82" ry="46" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <ellipse cx="300" cy="226" rx="82" ry="46" className="fill-brand-wash stroke-brand" strokeWidth="2" />
       <Label x={300} y={232}>Pond</Label>
       {/* buildings */}
-      <rect x="196" y="322" width="74" height="46" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
-      <rect x="330" y="322" width="74" height="46" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
-      <rect x="140" y="166" width="54" height="116" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="196" y="322" width="74" height="46" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
+      <rect x="330" y="322" width="74" height="46" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
+      <rect x="140" y="166" width="54" height="116" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
       <rect x="28" y="28" width="128" height="88" rx="3" className="fill-none stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
-      <rect x="58" y="44" width="68" height="52" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
-      <rect x="212" y="40" width="176" height="98" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
-      <rect x="402" y="172" width="58" height="42" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
-      <rect x="432" y="40" width="68" height="56" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="58" y="44" width="68" height="52" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
+      <rect x="212" y="40" width="176" height="98" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
+      <rect x="402" y="172" width="58" height="42" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
+      <rect x="432" y="40" width="68" height="56" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
       {/* fence with a small gate */}
       <path d="M512 120 V214 M512 250 V392" className="stroke-ink" strokeWidth="4" strokeDasharray="3 7" />
       <path d="M512 214 L530 202" className="stroke-ink" strokeWidth="4" strokeLinecap="round" />
@@ -191,7 +191,7 @@ function Station() {
       {/* tracks and platform */}
       <path d="M24 26 H576 M24 42 H576" className="stroke-soft" strokeWidth="3" />
       <path d="M36 20 V48 M76 20 V48 M116 20 V48 M156 20 V48 M196 20 V48 M236 20 V48 M276 20 V48 M316 20 V48 M356 20 V48 M396 20 V48 M436 20 V48 M476 20 V48 M516 20 V48 M556 20 V48" className="stroke-soft" strokeWidth="3" opacity="0.5" />
-      <rect x="24" y="56" width="552" height="58" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="24" y="56" width="552" height="58" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
       <Label x={300} y={91}>Platform</Label>
       {/* hall */}
       <rect x="140" y="132" width="320" height="270" className="fill-sheet stroke-ink" strokeWidth="4" />
@@ -203,8 +203,8 @@ function Station() {
       <path d="M140 262 H232 V176 M140 284 H232 V402 M460 262 H368 V176 M460 284 H368 V402 M140 176 H232 M460 176 H368" className="fill-none stroke-ink" strokeWidth="3" />
       <path d="M232 204 V236 M232 328 V360 M368 204 V236 M368 328 V360" className="stroke-sheet" strokeWidth="7" />
       {/* clock */}
-      <circle cx="300" cy="292" r="24" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
-      <path d="M300 292 V277 M300 292 L310 298" className="fill-none stroke-petrol" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="300" cy="292" r="24" className="fill-brand-wash stroke-brand" strokeWidth="2" />
+      <path d="M300 292 V277 M300 292 L310 298" className="fill-none stroke-brand" strokeWidth="3" strokeLinecap="round" />
       <Label x={300} y={338}>Clock</Label>
       {/* street */}
       <path d="M24 448 H576" className="stroke-soft" strokeWidth="3" strokeDasharray="14 9" />
@@ -230,13 +230,13 @@ function Wetlands() {
     <svg viewBox="0 0 600 440" role="img" aria-label={TITLES["marlow-wetlands"]} className="w-full">
       <rect x="1" y="1" width="598" height="438" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
       {/* lake, island, channel */}
-      <ellipse cx="195" cy="110" rx="165" ry="82" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
-      <ellipse cx="185" cy="112" rx="46" ry="26" className="fill-sheet stroke-petrol" strokeWidth="2" />
+      <ellipse cx="195" cy="110" rx="165" ry="82" className="fill-brand-wash stroke-brand" strokeWidth="2" />
+      <ellipse cx="185" cy="112" rx="46" ry="26" className="fill-sheet stroke-brand" strokeWidth="2" />
       <Label x={90} y={108}>Lake</Label>
-      <path d="M8 292 H408 C440 292 430 420 470 432" className="fill-none stroke-petrol" strokeWidth="9" opacity="0.45" />
+      <path d="M8 292 H408 C440 292 430 420 470 432" className="fill-none stroke-brand" strokeWidth="9" opacity="0.45" />
       {/* wood */}
       {trees.map(([x, y]) => (
-        <path key={`${x} ${y}`} d={`M${x} ${y - 20} l15 28 h-30 z M${x} ${y + 8} v9`} className="fill-petrol-wash stroke-soft" strokeWidth="2" />
+        <path key={`${x} ${y}`} d={`M${x} ${y - 20} l15 28 h-30 z M${x} ${y + 8} v9`} className="fill-brand-wash stroke-soft" strokeWidth="2" />
       ))}
       <Label x={520} y={262}>Wood</Label>
       {/* paths */}
@@ -244,7 +244,7 @@ function Wetlands() {
       <path d="M284 276 v32 M316 276 v32" className="stroke-ink" strokeWidth="4" />
       <Label x={326} y={280} anchor="start">Bridge</Label>
       {/* buildings */}
-      <rect x="230" y="374" width="140" height="46" rx="3" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="230" y="374" width="140" height="46" rx="3" className="fill-ground stroke-ink" strokeWidth="2" />
       <Label x={300} y={403}>Visitor Centre</Label>
       <rect x="18" y="374" width="100" height="46" rx="3" className="fill-none stroke-soft" strokeWidth="2" strokeDasharray="6 5" />
       <Label x={68} y={403}>Car park</Label>
@@ -265,7 +265,7 @@ function Tram() {
     <svg viewBox="0 0 600 440" role="img" aria-label={TITLES["harbour-tram"]} className="w-full">
       <rect x="1" y="1" width="598" height="438" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
       {/* water */}
-      <path d="M2 396 C100 380 200 408 300 394 S500 384 598 398 V438 H2 Z" className="fill-petrol-wash stroke-petrol" strokeWidth="2" />
+      <path d="M2 396 C100 380 200 408 300 394 S500 384 598 398 V438 H2 Z" className="fill-brand-wash stroke-brand" strokeWidth="2" />
       <Label x={90} y={424}>Water</Label>
       {/* streets */}
       <path d="M300 212 V96 M300 236 V372 M300 76 H40 M300 76 H560" className="fill-none stroke-soft" strokeWidth="9" strokeLinecap="round" opacity="0.6" />
@@ -277,7 +277,7 @@ function Tram() {
       {Array.from({ length: 29 }, (_, i) => (
         <path key={i} d={`M${18 + i * 20} 213 V235`} className="stroke-ink" strokeWidth="2" opacity="0.5" />
       ))}
-      <rect x="248" y="212" width="104" height="24" rx="4" className="fill-mist stroke-ink" strokeWidth="2" />
+      <rect x="248" y="212" width="104" height="24" rx="4" className="fill-ground stroke-ink" strokeWidth="2" />
       <Label x={300} y={230}>Stop</Label>
       <Label x={300} y={166}>Square</Label>
       <Label x={60} y={204}>Tram line</Label>
@@ -300,21 +300,21 @@ function Drip() {
       <rect x="1" y="1" width="638" height="378" rx="6" className="fill-sheet stroke-line" strokeWidth="2" />
       {/* platform and container */}
       <path d="M40 320 V170 H150 V320 M40 245 L150 170 M40 320 L150 245" className="fill-none stroke-soft" strokeWidth="4" />
-      <rect x="45" y="80" width="100" height="88" rx="8" className="fill-petrol-wash stroke-ink" strokeWidth="3" />
-      <path d="M47 105 H143" className="stroke-petrol" strokeWidth="3" />
+      <rect x="45" y="80" width="100" height="88" rx="8" className="fill-brand-wash stroke-ink" strokeWidth="3" />
+      <path d="M47 105 H143" className="stroke-brand" strokeWidth="3" />
       {/* pipe, with the small box on it */}
-      <path d="M120 168 V205 H195 V330 H620" className="fill-none stroke-petrol" strokeWidth="11" strokeLinejoin="round" />
+      <path d="M120 168 V205 H195 V330 H620" className="fill-none stroke-brand" strokeWidth="11" strokeLinejoin="round" />
       <rect x="144" y="190" width="34" height="30" rx="4" className="fill-sheet stroke-ink" strokeWidth="3" />
       <path d="M150 198 L172 212 M150 212 L172 198" className="stroke-ink" strokeWidth="2" />
       {/* narrow tubes and plants */}
       {plants.map((x) => (
         <g key={x}>
-          <path d={`M${x} 325 V120`} className="stroke-petrol" strokeWidth="4" />
+          <path d={`M${x} 325 V120`} className="stroke-brand" strokeWidth="4" />
           {[150, 215, 280].map((y) => (
             <g key={y}>
               <path
                 d={`M${x + 30} ${y + 18} V${y - 4} M${x + 30} ${y + 4} C${x + 18} ${y} ${x + 16} ${y - 12} ${x + 18} ${y - 14} C${x + 28} ${y - 12} ${x + 30} ${y - 4} ${x + 30} ${y + 2} C${x + 42} ${y - 2} ${x + 44} ${y - 12} ${x + 42} ${y - 16} C${x + 32} ${y - 12} ${x + 30} ${y - 4} ${x + 30} ${y + 2}`}
-                className="fill-petrol-wash stroke-ink"
+                className="fill-brand-wash stroke-ink"
                 strokeWidth="2"
               />
               <circle cx={x} cy={y + 10} r="4.5" className="fill-sheet stroke-ink" strokeWidth="2" />
@@ -322,7 +322,7 @@ function Drip() {
           ))}
         </g>
       ))}
-      <path d="M362 234 c6 8 6 13 0 13 s-6 -5 0 -13" className="fill-petrol" />
+      <path d="M362 234 c6 8 6 13 0 13 s-6 -5 0 -13" className="fill-brand" />
       {/* labels */}
       <Spot x={95} y={45}>1</Spot>
       <path d="M95 62 V78" className="stroke-ink" strokeWidth="2" />

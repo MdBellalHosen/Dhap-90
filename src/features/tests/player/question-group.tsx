@@ -19,6 +19,8 @@ type Props = {
   onFocus: (number: number) => void;
   /** Null hides the Bangla, as in the real exam. */
   lang: Lang | null;
+  /** Questions that stay as they are: on a second try, the ones that were right. */
+  locked?: ReadonlySet<number>;
 };
 
 const TRUTH = {
@@ -36,11 +38,11 @@ const TRUTH = {
 
 const LETTERED = new Set(["matching", "map", "match_info", "headings", "features", "endings"]);
 
-export function QuestionGroupView({ group, responses, onAnswer, onFocus, lang }: Props) {
+export function QuestionGroupView({ group, responses, onAnswer, onFocus, lang, locked }: Props) {
   const numbers = group.questions.map((question) => question.number);
   const headingId = `group-${group.id}`;
   const answer = (number: number, value: string) => onAnswer({ [number]: value });
-  const controls = { group, responses, answer, onFocus };
+  const controls = { group, responses, answer, onFocus, locked };
   const truth = group.type === "tfng" || group.type === "ynng" ? TRUTH[group.type] : null;
   const showTitle = group.title && group.type !== "mcq_multi";
 
@@ -108,13 +110,15 @@ type Controls = {
   responses: Responses;
   answer: (number: number, value: string) => void;
   onFocus: (number: number) => void;
+  locked?: ReadonlySet<number>;
 };
 
-function Gap({ number, group, responses, answer, onFocus }: Controls & { number: number }) {
+function Gap({ number, group, responses, answer, onFocus, locked }: Controls & { number: number }) {
   const shared = {
     id: `q-${number}`,
     value: responses[number] ?? "",
     onFocus: () => onFocus(number),
+    disabled: locked?.has(number),
     "aria-label": `Question ${number}`,
   };
   return (
@@ -250,9 +254,9 @@ function GapLayout({ layout, ...controls }: Controls & { layout: Layout }) {
 const TRUTH_WORDS = { tfng: ["TRUE", "FALSE", "NOT GIVEN"], ynng: ["YES", "NO", "NOT GIVEN"] };
 
 function QuestionList({ onAnswer, ...controls }: Controls & { onAnswer: Props["onAnswer"] }) {
-  const { group, responses, answer, onFocus } = controls;
+  const { group, responses, answer, onFocus, locked } = controls;
   if (group.type === "mcq_multi")
-    return <ChooseSeveral group={group} responses={responses} onAnswer={onAnswer} onFocus={onFocus} />;
+    return <ChooseSeveral group={group} responses={responses} onAnswer={onAnswer} onFocus={onFocus} locked={locked} />;
 
   return (
     <ol className="grid gap-5">
@@ -279,6 +283,7 @@ function QuestionList({ onAnswer, ...controls }: Controls & { onAnswer: Props["o
                         name={`question-${number}`}
                         value={choice.key}
                         checked={responses[number] === choice.key}
+                        disabled={locked?.has(number)}
                         onChange={() => answer(number, choice.key)}
                         onFocus={() => onFocus(number)}
                       />
@@ -304,6 +309,7 @@ function QuestionList({ onAnswer, ...controls }: Controls & { onAnswer: Props["o
               <select
                 id={`q-${number}`}
                 value={responses[number] ?? ""}
+                disabled={locked?.has(number)}
                 onChange={(event) => answer(number, event.target.value)}
                 onFocus={() => onFocus(number)}
                 className="field w-auto max-w-full shrink"
@@ -335,10 +341,11 @@ function QuestionList({ onAnswer, ...controls }: Controls & { onAnswer: Props["o
 }
 
 /** "Choose TWO letters": one list of boxes for two questions. */
-function ChooseSeveral({ group, responses, onAnswer, onFocus }: Omit<Props, "lang">) {
+function ChooseSeveral({ group, responses, onAnswer, onFocus, locked }: Omit<Props, "lang">) {
   const numbers = group.questions.map((question) => question.number);
   const chosen = numbers.map((number) => responses[number] ?? "").filter(Boolean);
   const full = chosen.length >= numbers.length;
+  const closed = numbers.every((number) => locked?.has(number));
 
   function toggle(key: string) {
     const next = (chosen.includes(key) ? chosen.filter((other) => other !== key) : [...chosen, key]).sort();
@@ -357,7 +364,7 @@ function ChooseSeveral({ group, responses, onAnswer, onFocus }: Omit<Props, "lan
             <input
               type="checkbox"
               checked={chosen.includes(option.key)}
-              disabled={full && !chosen.includes(option.key)}
+              disabled={closed || (full && !chosen.includes(option.key))}
               onChange={() => toggle(option.key)}
               onFocus={() => onFocus(numbers[0]!)}
             />

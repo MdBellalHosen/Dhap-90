@@ -66,7 +66,7 @@ export function WordQuiz({
     <div>
       {question.kind === "meaning" ? (
         <>
-          <p className="font-semibold text-petrol">{pick(lang, { en: "What does it mean?", bn: "অর্থ কী?" })}</p>
+          <p className="font-semibold text-brand">{pick(lang, { en: "What does it mean?", bn: "অর্থ কী?" })}</p>
           <div className="mt-3">
             <WordHead lang={lang} word={word} />
           </div>
@@ -80,10 +80,10 @@ export function WordQuiz({
                 onClick={() => answer(option)}
                 className={`flex min-h-12 items-center gap-3 rounded-lg border px-4 py-2 text-left disabled:cursor-default ${
                   given !== null && option === word.bn
-                    ? "border-petrol bg-petrol-wash font-semibold"
+                    ? "border-correct bg-correct-wash font-semibold"
                     : given === option
-                      ? "border-brick text-brick"
-                      : "border-line bg-sheet enabled:hover:border-petrol"
+                      ? "border-wrong text-wrong"
+                      : "border-line bg-sheet enabled:hover:border-brand"
                 }`}
               >
                 {given !== null && (option === word.bn || option === given) && <Tick right={option === word.bn} />}
@@ -99,17 +99,26 @@ export function WordQuiz({
             answer(value);
           }}
         >
-          <p className="font-semibold text-petrol">
-            {pick(lang, { en: "Write the English word.", bn: "ইংরেজি শব্দটা লিখুন।" })}
+          <p className="font-semibold text-brand">
+            {question.kind === "sound"
+              ? pick(lang, { en: "Listen, then write the word.", bn: "শুনুন, তারপর শব্দটা লিখুন।" })
+              : pick(lang, { en: "Write the English word.", bn: "ইংরেজি শব্দটা লিখুন।" })}
           </p>
+          {question.kind === "sound" && (
+            <div className="mt-3">
+              <ClipButton audio={word.audio} clip={word.clip} label={pick(lang, { en: "Hear the word", bn: "শব্দটা শুনুন" })} />
+            </div>
+          )}
           <p lang="bn" className="mt-3 text-2xl font-semibold">
             {word.bn}
           </p>
-          <p lang="en" className="mt-2 text-xl">
-            {question.before}
-            <span className="tracking-widest whitespace-nowrap">{hint(question.accepted[0]!)}</span>
-            {question.after}
-          </p>
+          {question.kind === "gap" && (
+            <p lang="en" className="mt-2 text-xl">
+              {question.before}
+              <span className="tracking-widest whitespace-nowrap">{hint(question.accepted[0]!)}</span>
+              {question.after}
+            </p>
+          )}
           <div className="mt-5 flex flex-wrap gap-3">
             <input
               ref={field}
@@ -143,7 +152,7 @@ export function WordQuiz({
       <div role="status">
         {given !== null && (
           <div className="mt-5 border-t border-line pt-4">
-            <p className={`flex gap-2 text-xl font-bold ${right ? "text-petrol" : "text-brick"}`}>
+            <p className={`flex gap-2 text-xl font-bold ${right ? "text-correct" : "text-wrong"}`}>
               <Tick right={right} />
               {right
                 ? pick(lang, { en: "Right", bn: "ঠিক" })

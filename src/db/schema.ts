@@ -17,6 +17,7 @@ import {
 
 import type { ChatAction } from "@/features/chat/types";
 import type { Clip, LessonBody, LessonKind, Slot } from "@/features/lessons/types";
+import type { Cause, MockAdvice, Screen } from "@/features/mock/types";
 import type { DayKind, PlanTask } from "@/features/plan/types";
 import type { PromptBody, WritingForm } from "@/features/prompts/types";
 import type { Criterion, Feedback, Fluency, ScoreState } from "@/features/scoring/types";
@@ -209,6 +210,26 @@ export const questions = pgTable(
   (t) => [index().on(t.groupId)],
 );
 
+/** One go at a whole mock test. Its papers are the attempts that point to it. */
+export const mockRuns = pgTable(
+  "mock_runs",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    testId: text("test_id")
+      .notNull()
+      .references(() => tests.id),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    /** What the AI advised after the run. The numbers on the report come from the papers themselves. */
+    advice: jsonb().$type<MockAdvice>(),
+    /** What `advice` was made from: when a paper is scored later, it is out of date. */
+    adviceFor: text("advice_for"),
+  },
+  (t) => [index().on(t.userId, t.startedAt)],
+);
+
 export const attempts = pgTable(
   "attempts",
   {
@@ -240,8 +261,11 @@ export const attempts = pgTable(
     raw: integer(),
     max: integer(),
     band: real(),
+    runId: integer("run_id").references(() => mockRuns.id, { onDelete: "set null" }),
+    /** What it was taken on: a result from a phone is not the same as one from a computer. */
+    screen: text().$type<Screen>(),
   },
-  (t) => [index().on(t.userId, t.submittedAt)],
+  (t) => [index().on(t.userId, t.submittedAt), index().on(t.runId)],
 );
 
 export const answers = pgTable(
@@ -257,6 +281,11 @@ export const answers = pgTable(
     value: text().notNull(),
     correct: boolean().notNull(),
     reason: text().$type<Reason>(),
+    /** A lost question tried again without a clock, before the answers were shown. */
+    second: text(),
+    secondRight: boolean("second_right"),
+    /** Why it was lost, in the learner's own judgement. */
+    cause: text().$type<Cause>(),
   },
   (t) => [unique().on(t.attemptId, t.questionId), index().on(t.questionId)],
 );
@@ -363,6 +392,8 @@ export const words = pgTable(
     goesWith: text("goes_with").notNull().default(""),
     ipa: text().notNull().default(""),
     dayNo: integer("day_no"),
+    /** "people-1": the set of a word deck, for words outside the plan days. */
+    setId: text("set_id"),
     audio: text(),
     clip: jsonb().$type<Clip>(),
     /** For own words: the test or page where the word was met. */
@@ -371,7 +402,7 @@ export const words = pgTable(
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index().on(t.dayNo), index().on(t.userId)],
+  (t) => [index().on(t.dayNo), index().on(t.setId), index().on(t.userId)],
 );
 
 /** One learner's memory of one word. */
@@ -413,7 +444,23 @@ export type PracticeKind =
   | "tone"
   | "typing"
   | "challenge"
-  | "talk";
+  | "talk"
+  | "grammar_check"
+  | "verbs"
+  | "families"
+  | "prove"
+  | "find"
+  | "five"
+  | "same"
+  | "unpack"
+  | "small"
+  | "traps"
+  | "replay"
+  | "ear"
+  | "laps"
+  | "minute"
+  | "quick"
+  | "describe";
 
 /** Every finished lesson and short practice, one row each time. */
 export const practiceResults = pgTable(

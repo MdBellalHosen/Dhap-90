@@ -41,3 +41,9 @@ export const getResults = cache(async (userId: number, kind: PracticeKind): Prom
   }
   return found;
 });
+
+/** The kinds of practice that were done at least once. */
+export async function getPractised(userId: number): Promise<Set<PracticeKind>> {
+  const rows = await getDb().selectDistinct({ kind: practiceResults.kind }).from(practiceResults).where(eq(practiceResults.userId, userId));
+  return new Set(rows.map((row) => row.kind));
+}

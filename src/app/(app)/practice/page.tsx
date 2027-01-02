@@ -73,7 +73,7 @@ export default async function PracticePage() {
         />
       </p>
 
-      <table className="mt-6 w-full text-left">
+      <table className="mt-6 w-full text-left max-[24rem]:text-[0.9375rem]">
         <thead>
           <tr className="border-b-2 border-line align-bottom text-soft">
             <th scope="col" className="py-2 font-normal">

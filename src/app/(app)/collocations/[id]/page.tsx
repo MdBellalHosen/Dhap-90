@@ -60,7 +60,7 @@ export default async function CollocationTopicPage({ params }: Props) {
                   <strong lang="en" className="text-lg">
                     {item.text}
                   </strong>
-                  <span lang="bn" className="block text-petrol">
+                  <span lang="bn" className="block text-brand">
                     {item.bn}
                   </span>
                 </p>
