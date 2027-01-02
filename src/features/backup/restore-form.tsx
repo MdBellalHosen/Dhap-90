@@ -133,7 +133,7 @@ export function RestoreForm({ lang, today }: { lang: Lang; today: string }) {
           accept="application/json,.json"
           disabled={state.at === "busy"}
           onChange={(event) => look(event.target.files?.[0])}
-          className="file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-sheet file:px-4 file:font-semibold file:text-ink"
+          className="w-full min-w-0 file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-sheet file:px-4 file:font-semibold file:text-ink"
         />
       </label>
       <p role="status" className="mt-2">

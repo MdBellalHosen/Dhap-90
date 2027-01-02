@@ -1,6 +1,6 @@
+import { BackButton } from "@/components/back-button";
 import { LanguageSwitch } from "@/components/language-switch";
 import { Nav } from "@/components/nav";
-import { Mark } from "@/components/weave";
 import { ChatPanel } from "@/features/chat/panel";
 import { countDue } from "@/features/mistakes/queries";
 import { countWordsDue } from "@/features/words/queries";
@@ -23,14 +23,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <Nav lang={lang} due={{ words, mistakes }} hidden={user.settings.hidden ?? []} />
       </div>
       <div className="px-4 pb-28 md:px-0 md:pb-16 print:p-0">
-        <header className="flex items-center justify-between gap-4 py-3 md:justify-end md:py-4 print:hidden">
-          <span className="flex items-center gap-2 font-wide text-xl md:hidden">
-            <Mark className="size-5 text-brand" />
-            {lang === "bn" ? "ধাপ ৯০" : "Dhap 90"}
-          </span>
-          <LanguageSwitch lang={lang} />
+        <header className="sticky top-0 z-10 -mx-4 flex h-(--bar) items-center justify-between gap-4 border-b border-line bg-ground px-4 md:static md:mx-0 md:h-auto md:border-0 md:px-0 md:py-4 print:hidden">
+          <BackButton lang={lang} />
+          <div className="ml-auto">
+            <LanguageSwitch lang={lang} />
+          </div>
         </header>
-        <main id="content" tabIndex={-1} className="outline-none">
+        <main id="content" tabIndex={-1} className="pt-4 outline-none md:pt-0">
           {children}
         </main>
       </div>

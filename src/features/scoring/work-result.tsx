@@ -226,6 +226,7 @@ function Interview({
               <Bi lang={lang} text={score.feedback.summary} />
             </p>
             <Limits lang={lang} score={score} />
+            <h2 className="sr-only">{pick(lang, { en: "The four criteria", bn: "চারটা criterion" })}</h2>
             <CriteriaList lang={lang} score={score} part={0} />
           </>
         )}

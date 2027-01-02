@@ -180,7 +180,22 @@
   --radius-xl: 0.5rem;
 }
 
+/* The height of the bar that stays at the top of a phone. */
+:root {
+  --bar: 3.75rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --bar: 0rem;
+  }
+}
+
 @layer base {
+  html {
+    /* What is scrolled to must not end up under the bar. */
+    scroll-padding-top: var(--bar);
+  }
+
   body {
     background: var(--ground);
     color: var(--ink);
