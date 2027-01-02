@@ -127,6 +127,12 @@ export function intro(no: number, title: Text, minutes: number, written: Written
   return { id, kind: "intro", dayNo: null, slot: null, title, minutes, ...build(id, written) };
 }
 
+/** From band 7 to 8 and more. These belong to no day. */
+export function advanced(no: number, [en, bn]: Pair, minutes: number, written: Written): Lesson {
+  const id = `b8-${String(no).padStart(2, "0")}`;
+  return { id, kind: "advanced", dayNo: null, slot: null, title: t(en, bn), minutes, ...build(id, written) };
+}
+
 /** Lesson 1 is on Day 1, lesson 7 on Day 8: every seventh day is a test. */
 export function dayOfLesson(no: number): number {
   return no + Math.floor((no - 1) / 6);
