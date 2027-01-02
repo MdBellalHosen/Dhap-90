@@ -29,13 +29,50 @@ export function keepSize(size: number): void {
 }
 
 const SPOKEN = [600, 300, 60];
+/** A paper shorter than this needs no warning at ten minutes. */
+const SHOWN = [600, 300];
+const SHOWN_SECONDS = 8;
+
+/** The clock turns into a line across the page at ten and at five minutes, as on the exam computer. */
+export function TimeWarning({ seconds, allowed }: { seconds: number; allowed: number }) {
+  const mark = SHOWN.find((limit) => allowed > limit * 1.5 && seconds <= limit && seconds > limit - SHOWN_SECONDS);
+  if (!mark) return null;
+  return (
+    <p className="bg-accent px-5 py-2 text-center font-semibold text-on-accent" aria-hidden="true">
+      {mark / 60} minutes left
+    </p>
+  );
+}
+
+/** Covers the test, as the button "Hide" does in the exam. The clock goes on. */
+export function HideButton() {
+  const cover = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button type="button" className="min-h-10 shrink-0 rounded px-2 font-semibold text-brand max-sm:hidden" onClick={() => cover.current?.showModal()}>
+        Hide
+      </button>
+      <dialog ref={cover} aria-label="The test is hidden" className="m-0 h-dvh max-h-none w-dvw max-w-none bg-cloth p-6 text-on-cloth">
+        <div className="grid h-full place-content-center gap-5 text-center">
+          <p className="text-2xl font-semibold">Your screen is hidden</p>
+          <p>Your answers are kept. The clock is still running.</p>
+          <form method="dialog">
+            <button type="submit" autoFocus className="button bg-accent text-on-accent">
+              Resume test
+            </button>
+          </form>
+        </div>
+      </dialog>
+    </>
+  );
+}
 
 export function TimeLeft({ seconds, ui }: { seconds: number; ui: Lang }) {
   const late = seconds <= 300;
   // Read out only at 10, 5 and 1 minutes.
   const mark = SPOKEN.find((limit) => seconds <= limit && seconds > limit - 5);
   return (
-    <p className={`shrink-0 tabular-nums ${late ? "font-bold text-brick" : ""}`}>
+    <p className={`shrink-0 tabular-nums ${late ? "font-bold text-wrong" : ""}`}>
       <span className="text-[1.3em] font-semibold">{show(seconds)}</span>{" "}
       <span>{pick(ui, { en: "left", bn: "বাকি" })}</span>
       <span role="status" className="sr-only">
@@ -53,7 +90,7 @@ export function Menu({ label, text, children }: { label: string; text: string; c
         type="button"
         // "Aa" says nothing when it is read out.
         aria-label={text === "Aa" ? `Aa, ${label}` : undefined}
-        className="min-h-10 shrink-0 rounded px-2 font-semibold text-petrol"
+        className="min-h-11 min-w-10 shrink-0 rounded px-2 font-semibold text-brand"
         onClick={() => dialog.current?.showModal()}
       >
         {text}
@@ -88,7 +125,7 @@ export function DisplayMenu({ ui, size, onSize }: { ui: Lang; size: number; onSi
     { en: "Large", bn: "বড়" },
     { en: "Largest", bn: "সবচেয়ে বড়" },
   ];
-  function colours(theme: "light" | "dark") {
+  function colours(theme: "light" | "dark" | "contrast") {
     document.documentElement.dataset.theme = theme;
     document.cookie = `dhap_theme=${theme}; path=/; max-age=31536000; samesite=lax`;
   }
@@ -103,7 +140,7 @@ export function DisplayMenu({ ui, size, onSize }: { ui: Lang; size: number; onSi
                 key={value}
                 type="button"
                 aria-pressed={size === value}
-                className="button button-plain aria-pressed:bg-petrol aria-pressed:text-on-petrol"
+                className="button button-plain aria-pressed:bg-brand aria-pressed:text-on-brand"
                 onClick={() => onSize(value)}
               >
                 {pick(ui, names[i]!)}
@@ -120,6 +157,9 @@ export function DisplayMenu({ ui, size, onSize }: { ui: Lang; size: number; onSi
             <button type="button" className="button button-plain" onClick={() => colours("dark")}>
               {pick(ui, { en: "Light text on dark", bn: "গাঢ় পেছনে হালকা লেখা" })}
             </button>
+            <button type="button" className="button button-plain" onClick={() => colours("contrast")}>
+              {pick(ui, { en: "Yellow text on black", bn: "কালোতে হলুদ লেখা" })}
+            </button>
           </div>
         </fieldset>
         <CloseButton>{pick(ui, { en: "Done", bn: "হয়েছে" })}</CloseButton>
@@ -128,7 +168,7 @@ export function DisplayMenu({ ui, size, onSize }: { ui: Lang; size: number; onSi
   );
 }
 
-export function ExitMenu({ ui, timed }: { ui: Lang; timed: boolean }) {
+export function ExitMenu({ ui, timed, leave = "/tests" }: { ui: Lang; timed: boolean; /** Where the learner goes. */ leave?: string }) {
   return (
     <Menu
       label={pick(ui, { en: "Leave the test?", bn: "Test ছেড়ে যাবেন?" })}
@@ -137,17 +177,17 @@ export function ExitMenu({ ui, timed }: { ui: Lang; timed: boolean }) {
       <p className="mt-3 max-w-prose">
         {timed
           ? pick(ui, {
-              en: "The clock keeps running while you are away. You can come back from the Tests page until the time is up.",
-              bn: "বাইরে গেলেও সময় চলতে থাকবে। সময় শেষ হওয়ার আগে Tests page থেকে ফিরতে পারবেন।",
+              en: "The clock keeps running while you are away. You can come back until the time is up.",
+              bn: "বাইরে গেলেও সময় চলতে থাকবে। সময় শেষ হওয়ার আগে ফিরতে পারবেন।",
             })
           : pick(ui, {
-              en: "Your answers are saved. You can carry on from the Tests page.",
-              bn: "উত্তর save আছে। Tests page থেকে আবার শুরু করতে পারবেন।",
+              en: "Your answers are saved. You can carry on later.",
+              bn: "উত্তর save আছে। পরে আবার চালিয়ে যেতে পারবেন।",
             })}
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <CloseButton>{pick(ui, { en: "Stay", bn: "থাকি" })}</CloseButton>
-        <Link href="/tests" className="button button-plain">
+        <Link href={leave} className="button button-plain">
           {pick(ui, { en: "Leave", bn: "বের হই" })}
         </Link>
       </div>
@@ -219,7 +259,7 @@ export function HandIn({
                   en: "You have been signed out. Your answers are safe on this device. Sign in again in a new tab, and they will be sent.",
                   bn: "আপনি sign out হয়ে গেছেন। উত্তর এই device-এ নিরাপদে আছে। নতুন tab-এ sign in করলেই পাঠানো হবে।",
                 })}{" "}
-                <a href="/login" target="_blank" rel="noreferrer" className="font-semibold text-petrol underline">
+                <a href="/login" target="_blank" rel="noreferrer" className="font-semibold text-brand underline">
                   {pick(ui, { en: "Sign in", bn: "Sign in করুন" })}
                 </a>
               </>

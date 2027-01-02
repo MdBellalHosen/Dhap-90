@@ -17,22 +17,30 @@
 | 5 | General Training, backup, Content Manager, home screen, বাকি ৫টা section, Full Test 2, 3, 4, Weekly Test 9, 10, 11, ছোট mock | তৈরি |
 | 6 | আরও ২৪টা Listening ও Reading drill, AI key পরীক্ষার বোতাম, শিক্ষকের যাচাইয়ের sheet, প্রশ্নগুলো নতুন করে মেলানো | তৈরি |
 | 7 | AI-এর সাথে কথা বলে Speaking অনুশীলন, phone-এ reminder, সাপ্তাহিক রিপোর্ট, Band 7 থেকে 8-এর ১২টা lesson, Full Test 5, 6, 7, 8 | তৈরি |
+| 8 | Reading, Listening, Grammar আর Mock Test-এর নিজের section, Speaking-এর exercise, শব্দ ৩,০৬০টা, নতুন theme, phone-এর জন্য নতুন menu | তৈরি |
 
 এখন app-এ যা করা যায়:
 
 - **Today, Plan:** আজ কী পড়বেন, প্রতিটা কাজের lesson বা practice-এ সরাসরি link, দিন বাদ গেলে plan পিছিয়ে নেওয়া
-- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson, প্রথম সপ্তাহের চার skill, সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson, আর General Training-এর চিঠির ৯টা lesson। এর বাইরে **Band 7 থেকে 8**-এর ১২টা lesson, প্রতি skill-এ তিনটা। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
-- **Words:** দিনে ২০টা করে ১,৪৪০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। নিজের শব্দ যোগ, CSV import ও export
+- **Lessons:** IELTS কী তা নিয়ে ১০টা ছোট lesson আর একটা quiz, শূন্য থেকে advanced ৭২টা grammar lesson (আরও ২৪টা Grammar section-এ), প্রথম সপ্তাহের চার skill, সপ্তাহ ১০ পর্যন্ত প্রতিটা Writing ও Speaking-এর lesson, আর General Training-এর চিঠির ৯টা lesson। এর বাইরে **Band 7 থেকে 8**-এর ১২টা lesson, প্রতি skill-এ তিনটা। প্রতিটায় নিয়ম, উদাহরণ, প্রশ্ন, সাথে সাথে ব্যাখ্যা, আর নিজে লেখা বা বলার কাজ
+- **Words:** ৩,০৬০টা শব্দ, বাংলা অর্থ, উচ্চারণ আর audio সহ। ১,৪৪০টা plan-এ, দিনে ২০টা করে। আরও ১,৬২০টা বিষয় ধরে ২৭টা deck-এ। ১, ৩, ৭, ১৪, ৩০ ও ৬০ দিন পর আবার আসে। জানা শব্দ আগে যাচাই করে বাদ দেওয়া যায়। নিজের শব্দ যোগ, CSV import ও export
+- **Word Radio:** হাত না লাগিয়ে শব্দ শোনা: শব্দ, একটু সময়, অর্থ, আবার শব্দ
+- **Reading:** ১২টা নিয়ম, band ধরে কী করবেন, আর সাতটা exercise: প্রমাণ দিন, খুঁজে বের করুন, পাঁচবার পড়া, একই অর্থ, লম্বা sentence, দ্রুত পড়া, প্রশ্নের ধরন
+- **Listening:** ১০টা নিয়ম, band ধরে কী করবেন, আর exercise: কোনটা টিকল (উত্তর বদলানোর ফাঁদ), ছোট শব্দ, আপনার হারানো মুহূর্ত (নিজের ভুলগুলোর ঠিক ওই সেকেন্ড), dictation
+- **Grammar:** ৯৬টা lesson A1 থেকে C2 পর্যন্ত ছয় level-এ, ১০ মিনিটের level check, ১০টা বড় ভুল, irregular verb, word family, আর সব tense, preposition ও linker-এর table
+- **Mock Test:** আসল পরীক্ষার মতো Listening, Reading, Writing একটানা, তারপর Speaking। প্রতিটার score সঙ্গে সঙ্গে। শেষে এক পাতার report: নম্বর কোথায় গেল, কোন ধরন দুর্বল, আর AI শিক্ষক বলে আগে কোন তিনটা জিনিস ঠিক করবেন, কোথায়, কতদিন। AI না চললেও তালিকাটা আসে, গুনে বানানো
+- **দ্বিতীয় চেষ্টা:** উত্তর দেখার আগে হারানো প্রশ্নগুলো ঘড়ি ছাড়া আবার। তখন বোঝা যায় কোন নম্বর সময়ের জন্য গেছে, কোনটা শেখা বাকি
 - **Review:** আজ যেসব শব্দ, ভুল আর দুর্বল lesson আবার দেখা দরকার
 - **Practice:** Dictation, বানান ও সংখ্যা, দ্রুত পড়া, collocation, বাংলাভাষীদের সাধারণ ভুল; আর ১৬ ধরনের প্রশ্নের কৌশল ও ৪২টা drill, প্রতিটা ধরনের অন্তত দুটো
 - **Writing:** ৮১টা প্রশ্ন (chart, table, map, process, চিঠি আর essay)। ঘড়ি ধরে লিখুন, জমা দিলে AI চারটা দিকে আলাদা band দেয়, ভুলগুলো লেখার ভেতরে দেখায়, English ও বাংলায় বোঝায়। তারপর নতুন করে লিখে দুই version পাশাপাশি
+- **Speaking exercise:** ২০টা নিয়ম, আর তিন চক্কর (একই বিষয় তিনবার, প্রতিবার কম সময়ে), ঝটপট উত্তর, না থেমে এক মিনিট, শব্দটা না বলে বোঝানো। থামা, চুপ থাকা আর কণ্ঠ কত সময় ছিল app গুনে দেখায়। Recording কোথাও যায় না
 - **Speaking:** computer-এর examiner প্রশ্ন শোনায়, আপনি উত্তর দেন, ঠিক আসল পরীক্ষার তিন part-এ। কী বলেছেন তার লেখা, চার দিকের band, কোথায় থেমেছেন, আর একই উত্তর আরও ভালোভাবে। ৪০টা cue card আর ৩৮টা Part 1 topic
 - **Examiner-এর সাথে কথা:** একটা বিষয় বাছুন। AI প্রশ্ন করে, আপনার উত্তর শোনে, আর আপনি যা বললেন তা নিয়েই পরের প্রশ্ন করে। মাঝে ভুল ধরে না; শেষে সংশোধন, আরও ঠিকঠাক শব্দ, আর আপনার উত্তরই এক band ওপরে। Microphone না থাকলে লিখেও উত্তর দেওয়া যায়। Recording রাখা হয় না, এতে band-ও নেই
 - **Tests:** ৩০ প্রশ্নের Placement Test, চার part-এর ৮টা Full Test (১ থেকে ৪ plan-এ আসে, ৫ থেকে ৮ বাড়তি), ৯টা Weekly Test, আর ব্যস্ত দিনের জন্য ২৫ ও ৫০ মিনিটের দুটো ছোট test। আসল পরীক্ষার মতো সময় চলে, audio একবার বাজে। Listening ও Reading-এর score জমা দিলেই, আর চার part শেষ হলে overall band
 - **Chat:** যেকোনো পাতা থেকে বাংলা, English বা Banglish-এ বলুন: শব্দ যোগ, দিন বদল, নতুন lesson বা test বানানো, theme বা লক্ষ্য বদলানো। প্রতিটা বদল **Undo** করা যায়। প্রশ্নের পাশে **Explain this** চাপলে বুঝিয়ে দেয়
 - **Academic বা General Training:** **Settings**-এ বেছে নিন, যেকোনো সময় বদলানো যায়। General Training-এ Full Test 1 থেকে 4-এর Reading, সব Full Test-এর Writing Task 1 (চিঠি), চিঠির lesson আর band-এর হিসাব সেই মতো হয়
-- **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation, Shadowing, Chart Lab, Letter Lab, Idea Bank, Model Answers, Typing Trainer
-- **Daily Challenge:** দিনে ৫টা প্রশ্ন, প্রায় ৫ মিনিট, আর টানা কত দিন হলো
+- **আরও practice:** Paraphrase, Bangla to English Writer, Pronunciation (১৪ জোড়া ধ্বনি, চার কণ্ঠে), Shadowing, Chart Lab, Letter Lab, Idea Bank, Model Answers, Typing Trainer
+- **Daily Challenge:** দিনে ৫টা প্রশ্ন, প্রায় ৫ মিনিট। গোনা হয় সপ্তাহে কত দিন, তাই এক দিন বাদ গেলে সব শূন্য হয় না
 - **Exam day, Free resources:** Bangladesh-এ booking থেকে ফল পর্যন্ত কী করবেন, টিক দেওয়ার তালিকা সহ; আর অফিসিয়াল practice page-এর link
 - **Content:** app-এ কী আছে, নিজে কী বানিয়েছেন, কী বদলেছেন। সরিয়ে রাখা, ফেরানো আর আগের মতো করা যায়। প্রতিটা test ও drill-এর একটা sheet, print বা PDF করে শিক্ষককে দেওয়ার জন্য
 - **Backup:** সব কিছু এক file-এ নামানো আর ফেরানো
@@ -45,6 +53,8 @@
 
 যা জেনে রাখা দরকার:
 
+- Phone-এ সবকিছু চলে, 320 pixel চওড়া পর্দা পর্যন্ত মাপা। তবে আসল পরীক্ষা computer-এ, তাই শেষ দুটো mock laptop-এ দিন। Mock কোথায় দিয়েছেন report-এ লেখা থাকে।
+- Band-এর হিসাব এখন IDP-র প্রকাশ করা সীমা মেনে চলে। এতে আগের কিছু ফল আধা band বদলাতে পারে।
 - কণ্ঠগুলো British আর American। Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা **Free resources**-এ আছে।
 - Full Test 5 থেকে 8-এর Reading শুধু Academic। General Training বাছলে চিঠিটা পাবেন, Reading Academic-ই থাকবে।
 - **Examiner-এর সাথে কথা**-য় প্রশ্ন শোনায় আপনার device-এর নিজের কণ্ঠ। কোনো device-এ English কণ্ঠ না থাকলে প্রশ্নটা লেখা দেখায়।
@@ -67,10 +77,10 @@
 - **১৬টা প্রশ্নের ধরনের কৌশল:** কীভাবে করবেন, কোথায় ফাঁদ
 - **Mock Test:** ৮টা পূর্ণ test, চার part একসাথে বা আলাদা, সাথে 25 ও 50 মিনিটের ছোট mock। গঠন ঠিক হয়েছে Cambridge 11-19-এর ৩৬টা test মেপে
 - **Score:** Listening ও Reading সাথে সাথে, Writing ও Speaking AI estimate হিসেবে
-- **Grammar:** A1 থেকে C1/C2, ৭২টা topic
-- **Vocabulary:** English-বাংলা, নিয়মিত review সহ
+- **Grammar:** A1 থেকে C2, ৯৬টা lesson
+- **Vocabulary:** ৩,০৬০টা শব্দ, English-বাংলা, নিয়মিত review সহ
 - **Chat Box:** lesson, শব্দ, plan, test ও setting বদলানো, Undo সহ
-- **আরও ৩৪টা section:** Error Log, Dictation, Shadowing, Bangla to English Writer, Readiness Meter, Book Score Log, Examiner-এর সাথে কথা, সাপ্তাহিক রিপোর্ট ইত্যাদি
+- **আরও ৪৭টা section:** Error Log, Dictation, Shadowing, Bangla to English Writer, Readiness Meter, Book Score Log, Examiner-এর সাথে কথা, সাপ্তাহিক রিপোর্ট ইত্যাদি
 
 ## কোন পথে এগোবেন
 
@@ -255,11 +265,13 @@ Branch-এর preview build database ছোঁয় না। তাই নত�
 ```
 Dhap-90/
   content/
-    lessons/          Module 0, ৭২টা grammar lesson, ৭৭টা skill lesson, Band 7 থেকে 8-এর ১২টা
-    words/            ১,৪৪০টা শব্দ, সপ্তাহ ধরে
-    labs/             dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, idea, চিঠি, typing
+    lessons/          Module 0, ৯৬টা grammar lesson, ৭৭টা skill lesson, Band 7 থেকে 8-এর ১২টা
+    words/            ৩,০৬০টা শব্দ: ১,৪৪০টা সপ্তাহ ধরে, ১,৬২০টা বিষয় ধরে (deck-*.ts)
+    grammar/          irregular verb, word family, tense ও preposition-এর table
+    labs/             dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, idea, চিঠি, typing,
+                      প্রমাণ দিন, কোনটা টিকল, লম্বা sentence, শব্দটা না বলে বোঝানো
     prompts/          Writing-এর প্রশ্ন, চিঠি, cue card, নমুনা উত্তর
-    guide/            পরীক্ষার দিনের guide, free resource-এর link
+    guide/            পরীক্ষার দিনের guide, free resource-এর link, Reading, Listening ও Speaking-এর নিয়ম
     tests/, drills/   passage, script, প্রশ্ন, উত্তর, ব্যাখ্যা
     audio/            recording-এর সময় আর IPA
   drizzle/            database migration
@@ -276,7 +288,10 @@ Dhap-90/
       words/          শেখা, review, CSV, শব্দের অর্থ দেখা
       labs/           dictation, দ্রুত পড়া, collocation, paraphrase, উচ্চারণ, shadowing, typing
       challenge/      Daily Challenge
-      guide/          পরীক্ষার দিনের তালিকা
+      guide/          পরীক্ষার দিনের তালিকা, skill-এর নিয়ম আর ধাপ
+      gym/            Reading, Listening ও Speaking-এর নতুন exercise-গুলো
+      grammar/        grammar-এর ছয় level, level check
+      mock/           পুরো mock: paper-এর ক্রম, এক পাতার report, AI-এর পরামর্শ, দ্বিতীয় চেষ্টা
       backup/         backup বানানো ও ফেরানো
       content/        Content পাতা
       checking/       শিক্ষকের যাচাইয়ের sheet

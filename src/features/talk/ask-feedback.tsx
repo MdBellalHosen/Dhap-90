@@ -59,7 +59,7 @@ export function AskFeedback({ id, lang }: { id: number; lang: Lang }) {
               en: "The AI is reading your answers again. The corrections come here in a few seconds.",
               bn: "AI আপনার উত্তরগুলো আবার পড়ছে। কয়েক সেকেন্ডে সংশোধন এখানে আসবে।",
             })
-          : why && <span className="font-semibold text-brick">{pick(lang, WHY[why] ?? WHY.other!)}</span>}
+          : why && <span className="font-semibold text-wrong">{pick(lang, WHY[why] ?? WHY.other!)}</span>}
       </p>
       {why && !busy && (
         <button type="button" className="button button-main mt-4" onClick={() => void ask()}>

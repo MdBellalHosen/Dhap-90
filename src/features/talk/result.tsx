@@ -40,7 +40,7 @@ export function TalkResult({ lang, talk }: { lang: Lang; talk: Talk }) {
       </dl>
 
       {numbers.short.length > 0 && (
-        <p className="max-w-prose border-l-4 border-marigold pl-4">
+        <p className="max-w-prose border-l-4 border-accent pl-4">
           <Bi
             lang={lang}
             text={{

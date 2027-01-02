@@ -16,12 +16,12 @@ export function RailPicker({ lang, value }: { lang: Lang; value: number }) {
           />
           <span className="flex h-10 w-full items-end justify-center border-b-2 border-ink">
             <span
-              className={`w-0.5 bg-ink group-has-checked:h-9 group-has-checked:w-1.5 group-has-checked:rounded-t-full group-has-checked:bg-marigold ${
+              className={`w-0.5 bg-ink group-has-checked:h-9 group-has-checked:w-1.5 group-has-checked:rounded-t-full group-has-checked:bg-accent ${
                 Number.isInteger(option) ? "h-5" : "h-2.5"
               }`}
             />
           </span>
-          <span className="mt-1 rounded px-1 text-sm peer-checked:bg-marigold peer-checked:font-semibold peer-checked:text-on-marigold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-petrol sm:px-1.5 sm:text-base">
+          <span className="mt-1 rounded px-1 text-sm peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-on-accent peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand sm:px-1.5 sm:text-base">
             {band(lang, option)}
           </span>
         </label>

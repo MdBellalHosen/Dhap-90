@@ -87,7 +87,7 @@ export function KeyTest({ lang }: { lang: Lang }) {
                     {[...new Set(group.map((probe) => probe.model))].join(", ")}: {tasks.join(", ")}
                   </span>
                 </p>
-                <p className={works(finding) ? "text-petrol" : "max-w-prose text-brick"}>
+                <p className={works(finding) ? "text-brand" : "max-w-prose text-wrong"}>
                   {works(finding) ? (
                     pick(lang, { en: `${SAYS.ok.en}, ${seconds.toFixed(1)} seconds`, bn: `${SAYS.ok.bn}, ${num("bn", Number(seconds.toFixed(1)))} সেকেন্ড` })
                   ) : (

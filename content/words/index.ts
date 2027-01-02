@@ -1,6 +1,8 @@
+import { DECKS, setId } from "@/features/words/decks";
 import { PARTS_OF_SPEECH, type PartOfSpeech, type WrittenWord } from "@/features/words/types";
 
 import { dayOfLesson } from "../lessons/format";
+import { DECK_TEXTS } from "./decks";
 import { WEEK_01 } from "./week-01";
 import { WEEK_02 } from "./week-02";
 import { WEEK_03 } from "./week-03";
@@ -19,12 +21,13 @@ export function wordId(en: string, pos: string): string {
   return `${en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${pos}`;
 }
 
-function parse(week: number, text: string): WrittenWord[] {
+/** Splits "# 1" and the lines under it, and gives each line its place. */
+function parse(text: string, place: (section: number) => Pick<WrittenWord, "dayNo" | "setId">): WrittenWord[] {
   const words: WrittenWord[] = [];
-  let lesson = 0;
+  let section = 0;
   for (const line of text.trim().split("\n")) {
     if (line.startsWith("# ")) {
-      lesson = (week - 1) * 6 + Number(line.slice(2));
+      section = Number(line.slice(2));
       continue;
     }
     const parts = line.split("|").map((part) => part.trim());
@@ -40,7 +43,7 @@ function parse(week: number, text: string): WrittenWord[] {
       example,
       exampleBn,
       goesWith,
-      dayNo: dayOfLesson(lesson),
+      ...place(section),
     });
   }
   return words;
@@ -62,4 +65,13 @@ const WEEKS = [
 ];
 
 /** Twenty words for each lesson day. */
-export const WORDS: WrittenWord[] = WEEKS.flatMap((text, i) => parse(i + 1, text));
+export const DAY_WORDS: WrittenWord[] = WEEKS.flatMap((text, i) =>
+  parse(text, (lesson) => ({ dayNo: dayOfLesson(i * 6 + lesson), setId: null })),
+);
+
+/** Sixty words for each deck, twenty for each set: "people-1", "people-2", "people-3". */
+export const DECK_WORDS: WrittenWord[] = DECKS.flatMap((deck) =>
+  parse(DECK_TEXTS[deck.id] ?? "", (set) => ({ dayNo: null, setId: setId(deck.id, set) })),
+);
+
+export const WORDS: WrittenWord[] = [...DAY_WORDS, ...DECK_WORDS];

@@ -20,7 +20,7 @@ export function SoundPairs({ lang, audio, pairs, clips }: { lang: Lang; audio: s
             {pair.map((one, j) => {
               const at = i * 2 + j;
               return (
-                <span key={one} className={`flex items-center gap-3 rounded-lg border p-2 ${at === chosen ? "border-petrol bg-petrol-wash" : "border-line bg-sheet"}`}>
+                <span key={one} className={`flex items-center gap-3 rounded-lg border p-2 ${at === chosen ? "border-brand bg-brand-wash" : "border-line bg-sheet"}`}>
                   <ClipButton audio={audio} clip={clips[at] ?? null} label={`${pick(lang, { en: "Listen", bn: "শুনুন" })}: ${one}`} />
                   <button type="button" lang="en" aria-pressed={at === chosen} className="min-h-10 grow text-left text-lg font-semibold" onClick={() => setChosen(at)}>
                     {one}

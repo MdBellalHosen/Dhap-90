@@ -14,6 +14,7 @@ import {
   changeLog,
   chatMessages,
   mistakes,
+  mockRuns,
   planDays,
   practiceResults,
   questionGroups,
@@ -71,6 +72,7 @@ export const SAVED = {
     rows: (db: Conn, user: number) => db.select().from(practiceResults).where(eq(practiceResults.userId, user)),
   },
   bookScores: { table: bookScores, rows: (db: Conn, user: number) => db.select().from(bookScores).where(eq(bookScores.userId, user)) },
+  mockRuns: { table: mockRuns, rows: (db: Conn, user: number) => db.select().from(mockRuns).where(eq(mockRuns.userId, user)) },
   attempts: { table: attempts, rows: (db: Conn, user: number) => db.select().from(attempts).where(eq(attempts.userId, user)) },
   answers: {
     table: answers,

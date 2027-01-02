@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+import { useWakeLock } from "@/components/use-wake-lock";
 import { ChartView } from "@/features/prompts/charts";
 import { TASK_RULES, type WritingBody } from "@/features/prompts/types";
 import { wordsOf } from "@/features/scoring/rules";
@@ -11,7 +12,7 @@ import { type Lang, num, pick } from "@/lib/i18n";
 
 import type { ReceivedState } from "../api";
 import type { Mode } from "../types";
-import { CloseButton, DisplayMenu, ExitMenu, HandIn, keepSize, Menu, readSize, TimeLeft } from "./chrome";
+import { CloseButton, DisplayMenu, ExitMenu, HandIn, HideButton, keepSize, Menu, readSize, TimeLeft, TimeWarning } from "./chrome";
 import { Opening } from "./opening";
 import { useSitting } from "./use-sitting";
 
@@ -24,30 +25,36 @@ type Props = {
   title: string;
   tasks: WritingTask[];
   allowed: number | null;
+  after: string;
+  leave: string;
 };
 
 export function WritingPlayer(props: Props) {
   return (
-    <Opening id={props.id} lang={props.lang}>
+    <Opening id={props.id} lang={props.lang} after={props.after}>
       {(first) => <Sitting {...props} first={first} />}
     </Opening>
   );
 }
 
-function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { first: ReceivedState }) {
+function Sitting({ id, lang, mode, title, tasks, allowed, after, leave, first }: Props & { first: ReceivedState }) {
   const router = useRouter();
   // No Bangla while a real test is running.
   const ui: Lang = mode === "test" ? "en" : lang;
-  const onDone = useCallback(() => router.replace(`/attempts/${id}/result`), [router, id]);
+  const onDone = useCallback(() => router.replace(after), [router, after]);
   const sitting = useSitting(id, first, onDone);
   const { progress, change, keep, clock, now, handing, handIn } = sitting;
   const running = clock.startedAt !== null;
+  useWakeLock(running && handing === "no");
 
   const [part, setPart] = useState(0);
   const [pane, setPane] = useState<"task" | "text">("task");
   const [size, setSize] = useState(readSize);
   const [starting, setStarting] = useState<"no" | "asking" | "failed">("no");
   const [, tick] = useState(0);
+  const [refusedPaste, setRefusedPaste] = useState(false);
+  /** The last words cut or copied in this text: only these may be put back during a test. */
+  const own = useRef("");
   const task = tasks[part]!;
   const text = progress.responses[task.part] ?? "";
   const counts = tasks.map((one) => wordsOf(progress.responses[one.part] ?? "").length);
@@ -113,10 +120,10 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
           >
             {pick(ui, { en: "Start Writing", bn: "Writing শুরু করুন" })}
           </button>
-          <Link href="/writing" className="button button-plain">
+          <Link href={leave} className="button button-plain">
             {pick(ui, { en: "Not now", bn: "এখন না" })}
           </Link>
-          <p role="status" className="font-semibold text-brick">
+          <p role="status" className="font-semibold text-wrong">
             {starting === "failed" &&
               pick(ui, {
                 en: "The test did not start. Check your connection and press Start again.",
@@ -165,10 +172,12 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
             <CloseButton>{pick(ui, { en: "Back to the test", bn: "Test-এ ফিরুন" })}</CloseButton>
           </div>
         </Menu>
-        <ExitMenu ui={ui} timed={allowed !== null} />
+        <ExitMenu ui={ui} timed={allowed !== null} leave={leave} />
+        {mode === "test" && <HideButton />}
       </header>
+      {left !== null && <TimeWarning seconds={left} allowed={allowed!} />}
       {!sitting.online && (
-        <p role="status" className="border-b border-line bg-petrol-wash px-5 py-2">
+        <p role="status" className="border-b border-line bg-brand-wash px-5 py-2">
           {pick(ui, {
             en: "No connection. Keep going: your text is saved on this device.",
             bn: "Internet নেই। চালিয়ে যান, লেখা এই device-এ save হচ্ছে।",
@@ -183,7 +192,7 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
             type="button"
             aria-pressed={pane === one}
             onClick={() => setPane(one)}
-            className="min-h-11 border-b-3 border-transparent aria-pressed:border-petrol aria-pressed:font-semibold"
+            className="min-h-11 border-b-3 border-transparent aria-pressed:border-brand aria-pressed:font-semibold"
           >
             {one === "task" ? pick(ui, { en: "Question", bn: "প্রশ্ন" }) : pick(ui, { en: "Your text", bn: "আপনার লেখা" })}
           </button>
@@ -204,6 +213,13 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
           <textarea
             value={text}
             readOnly={ended || handing !== "no"}
+            onCopy={(event) => (own.current = selected(event.currentTarget))}
+            onCut={(event) => (own.current = selected(event.currentTarget))}
+            onPaste={(event) => {
+              const allowedHere = mode === "practice" || event.clipboardData.getData("text/plain") === own.current;
+              if (!allowedHere) event.preventDefault();
+              setRefusedPaste(!allowedHere);
+            }}
             onChange={(event) => {
               const { value } = event.target;
               change(({ responses }) => ({ responses: { ...responses, [task.part]: value } }));
@@ -218,6 +234,11 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
           />
           <p className="mt-2 tabular-nums">
             {pick(ui, { en: `Words: ${counts[part]}`, bn: `শব্দ: ${num("bn", counts[part]!)}` })}
+            {refusedPaste && (
+              <span role="status" className="ml-4 text-wrong">
+                Only text from your own answer can be pasted in a test.
+              </span>
+            )}
           </p>
         </main>
       </div>
@@ -231,7 +252,7 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
                 type="button"
                 aria-current={i === part ? "true" : undefined}
                 onClick={() => setPart(i)}
-                className="min-h-11 rounded-lg px-3 whitespace-nowrap aria-[current=true]:bg-petrol-wash aria-[current=true]:font-bold"
+                className="min-h-11 rounded-lg px-3 whitespace-nowrap aria-[current=true]:bg-brand-wash aria-[current=true]:font-bold"
               >
                 Task {one.part}
                 <span className="ml-2 font-normal text-soft">{counts[i]}</span>
@@ -269,6 +290,8 @@ function Sitting({ id, lang, mode, title, tasks, allowed, first }: Props & { fir
     </div>
   );
 }
+
+const selected = (field: HTMLTextAreaElement) => field.value.slice(field.selectionStart, field.selectionEnd);
 
 /** The question as it stands in the exam. */
 export function TaskText({ task, ui }: { task: WritingTask; ui: Lang }) {

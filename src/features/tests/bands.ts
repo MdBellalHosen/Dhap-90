@@ -4,14 +4,14 @@ export type BandPaper = "listening" | "reading_academic" | "reading_general";
 
 export type BandRow = { paper: BandPaper; rawMin: number; rawMax: number; band: number };
 
-/** PRD 9.1. Seeded into the database, where it can be changed later. */
+/** PRD 9.1: the limits that IDP publishes. Seeded into the database, where they can be changed later. */
 const TABLE: Record<BandPaper, [band: number, rawMin: number][]> = {
   listening: [
-    [9, 39], [8.5, 37], [8, 35], [7.5, 33], [7, 30], [6.5, 27], [6, 23], [5.5, 20], [5, 16], [4.5, 13], [4, 10],
+    [9, 39], [8.5, 37], [8, 35], [7.5, 32], [7, 30], [6.5, 26], [6, 23], [5.5, 18], [5, 16], [4.5, 13], [4, 11],
     [3.5, 8], [3, 6], [2.5, 4],
   ],
   reading_academic: [
-    [9, 39], [8.5, 37], [8, 35], [7.5, 33], [7, 30], [6.5, 27], [6, 23], [5.5, 19], [5, 15], [4.5, 13], [4, 10],
+    [9, 39], [8.5, 37], [8, 35], [7.5, 32], [7, 30], [6.5, 26], [6, 23], [5.5, 18], [5, 15], [4.5, 13], [4, 11],
     [3.5, 8], [3, 6], [2.5, 4],
   ],
   reading_general: [

@@ -91,9 +91,9 @@ export default async function WritingPage() {
               const band = work.score && scoreBand(work.score);
               return (
                 <li key={work.id}>
-                  <Link href={`/essays/${work.id}`} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 hover:bg-petrol-wash sm:px-5">
+                  <Link href={`/essays/${work.id}`} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 p-4 hover:bg-brand-wash sm:px-5">
                     <span>
-                      <span className="font-semibold text-petrol">{pick(lang, title)}</span>
+                      <span className="font-semibold text-brand">{pick(lang, title)}</span>
                       <span className="block text-soft">
                         Task {num(lang, part)}
                         {pick(lang, { en: `, ${work.wordCount} words`, bn: `, ${num("bn", work.wordCount)} শব্দ` })}
@@ -120,7 +120,7 @@ export default async function WritingPage() {
           {helpers.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="block py-3">
-                <span className="text-lg font-semibold text-petrol">{pick(lang, item.name)}</span>
+                <span className="text-lg font-semibold text-brand">{pick(lang, item.name)}</span>
                 <span className="block">
                   <Bi lang={lang} text={item.about} />
                 </span>

@@ -72,7 +72,7 @@ export function SetUp({ lang, missing }: { lang: Lang; missing: string[] }) {
             <span className="mb-1 block font-semibold">{pick(lang, { en: "The same password again", bn: "একই password আবার" })}</span>
             <input type="password" name="again" autoComplete="new-password" minLength={10} required className="field" />
           </label>
-          <p role="alert" className="font-semibold text-brick">
+          <p role="alert" className="font-semibold text-wrong">
             {state.error ? pick(lang, state.error) : ""}
           </p>
           <SubmitButton className="button button-main justify-self-start">

@@ -85,7 +85,7 @@ export default async function SheetPage({ params }: { params: Promise<{ id: stri
         </p>
         {check && (
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
-            <p className={state === "old" ? "font-semibold text-brick" : "font-semibold text-petrol"}>
+            <p className={state === "old" ? "font-semibold text-wrong" : "font-semibold text-brand"}>
               {state === "old"
                 ? pick(lang, {
                     en: `${check.by} checked it on ${formatDate(check.on, "en")}, but the test has changed since.`,

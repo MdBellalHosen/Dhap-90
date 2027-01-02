@@ -7,6 +7,8 @@ import { Bi } from "@/components/bi";
 import { ShareBar } from "@/components/share-bar";
 import { getDb } from "@/db";
 import { WorkResult } from "@/features/scoring/work-result";
+import { LossBar } from "@/features/mock/loss-bar";
+import { lossesOf } from "@/features/mock/report";
 import { trackFor } from "@/features/tests/bands";
 import { paperName, partsName, percent, SKILL_NAMES, TRACK_NAMES, TYPE_NAMES } from "@/features/tests/labels";
 import { type Attempt, getAnswers, getAttempt, getFinished, getPaper } from "@/features/tests/queries";
@@ -58,13 +60,28 @@ export default async function ResultPage({ params }: Props) {
   const skill = sections[0]?.skill === "listening" ? "listening" : "reading";
   const steps = attempt.paper === "placement" ? [] : nextSteps(items, skill, appToday());
   const types = byType(items);
+  const lost = items.filter((item) => !item.correct).length;
+  const tried = items.some((item) => item.secondRight !== null);
+  // Seeing the answers first would spoil the second try. It is offered, and never forced.
+  const offer = attempt.mode === "test" && attempt.paper !== "placement" && lost > 0 && !tried;
 
   return (
     <div className="grid gap-12">
       <div className="max-w-3xl">
+        {attempt.runId !== null && (
+          <Link href={`/mock/run/${attempt.runId}`} className="link">
+            {pick(lang, { en: "The whole mock", bn: "পুরো mock" })}
+          </Link>
+        )}
         {attempt.paper !== "placement" && (
           <p className="text-soft">
-            {[pick(lang, attempt.title), partsName(attempt.parts)].filter(Boolean).join(", ")}
+            {[
+              pick(lang, attempt.title),
+              partsName(attempt.parts),
+              attempt.screen === "phone" ? pick(lang, { en: "on a phone", bn: "phone-এ" }) : "",
+            ]
+              .filter(Boolean)
+              .join(", ")}
           </p>
         )}
         <h1 className="text-4xl font-bold">
@@ -82,6 +99,30 @@ export default async function ResultPage({ params }: Props) {
           <Score lang={lang} attempt={attempt} raw={raw} max={max} target={user.settings.targetBand} before={before?.band ?? null} />
         )}
       </div>
+
+      {offer && (
+        <section className="max-w-3xl border-l-4 border-accent pl-4">
+          <h2 className="text-2xl">{pick(lang, { en: "First, a second try", bn: "আগে আরেকবার চেষ্টা" })}</h2>
+          <p className="mt-1 max-w-prose">
+            {pick(lang, {
+              en: `Try the ${lost} lost ${lost === 1 ? "question" : "questions"} again without a clock, before you look at the answers. Then you know what was lost to time, and what has to be learnt.`,
+              bn: `উত্তর দেখার আগে হারানো ${num("bn", lost)}টা প্রশ্ন ঘড়ি ছাড়া আবার করুন। তখন বোঝা যাবে কোনটা সময়ের জন্য গেছে, কোনটা শিখতে হবে।`,
+            })}
+          </p>
+          <Link href={`/attempts/${attempt.id}/second`} className="button button-main mt-3">
+            {pick(lang, { en: "Try them again", bn: "আবার চেষ্টা করুন" })}
+          </Link>
+        </section>
+      )}
+
+      {tried && (
+        <section className="max-w-3xl">
+          <h2 className="text-2xl">{pick(lang, { en: `Where ${lost} marks went`, bn: `${num("bn", lost)}টা নম্বর কোথায় গেল` })}</h2>
+          <div className="mt-3">
+            <LossBar lang={lang} losses={lossesOf(items.map((item) => ({ ...item, skill, partNo: 0 })))} tried />
+          </div>
+        </section>
+      )}
 
       {steps.length > 0 && (
         <section className="max-w-3xl">
@@ -139,13 +180,13 @@ export default async function ResultPage({ params }: Props) {
             const name = attempt.paper === "placement" ? skillName : `Part ${section.partNo}`;
             const heading = attempt.paper === "drill" ? section.title : [name, section.title].filter(Boolean).join(": ");
             return (
-              <details key={section.id} open={parts.length === 1 || i === firstWithMistake(parts)} className="group">
+              <details key={section.id} open={!offer && (parts.length === 1 || i === firstWithMistake(parts))} className="group">
                 <summary className="flex min-h-12 items-center justify-between gap-4 border-b-2 border-ink py-2 text-xl font-bold">
                   <span className="flex items-center gap-3">
                     <svg
                       viewBox="0 0 16 16"
                       aria-hidden="true"
-                      className="size-4 shrink-0 fill-none stroke-petrol stroke-[2.5] group-open:rotate-90"
+                      className="size-4 shrink-0 fill-none stroke-brand stroke-[2.5] group-open:rotate-90"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
@@ -171,6 +212,7 @@ export default async function ResultPage({ params }: Props) {
                       starts: section.starts,
                     }}
                     items={partItems}
+                    attempt={attempt.id}
                     title={attempt.paper === "drill" ? section.title : `${attempt.title.en}, ${heading}`}
                   />
                 </div>

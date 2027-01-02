@@ -5,11 +5,14 @@ import { TESTS } from "../content/index";
 import { DICTATION, NUMBERS } from "../content/labs/listen";
 import { SHADOWING } from "../content/labs/shadowing";
 import { SOUNDS, STRESS } from "../content/labs/sounds";
+import { TRAPS } from "../content/labs/traps";
 import { LESSONS } from "../content/lessons/index";
 import { EXAMINER_AUDIO, EXAMINER_LINES, EXAMINER_VOICE } from "../content/prompts/examiner";
 import { PROMPTS } from "../content/prompts/index";
 import { WORDS } from "../content/words/index";
+import { soundTrials } from "../src/features/labs/trials";
 import type { Clip } from "../src/features/lessons/types";
+import type { WrittenWord } from "../src/features/words/types";
 import { scriptHash, spokenScript } from "./script-hash";
 
 /* Every recording the app needs, and a mark that changes when its words change. */
@@ -41,6 +44,16 @@ function clips(audio: string, kind: "line" | "word", voices: string[], lines: st
   return { audio, hash: hashOf({ voices: named, script }), voices: named, script, clips: true };
 }
 
+function spokenBy(audio: string, lines: { en: string; voice: string; after: number }[]): Recording {
+  const names = [...new Set(lines.map((line) => line.voice))];
+  const voices = Object.fromEntries(names.map((voice, i) => [String(i), voice]));
+  const script: Item[] = lines.flatMap(({ en, voice, after }) => [
+    { kind: "line" as const, speaker: String(names.indexOf(voice)), en },
+    ...(after > 0 ? [{ kind: "pause" as const, seconds: after }] : []),
+  ]);
+  return { audio, hash: hashOf({ voices, script }), voices, script, clips: true };
+}
+
 let timings: Record<string, { clips?: Clip[] }> | undefined;
 
 /** Where each piece of a recording begins and ends. */
@@ -51,8 +64,8 @@ export function clipsOf(audio: string, count: number): Clip[] {
   return clips;
 }
 
-/** The file that holds the words of one day. */
-export const wordsAudio = (dayNo: number) => `words/day-${String(dayNo).padStart(2, "0")}`;
+/** The file that holds the words of one day, or of one set of a deck. */
+export const wordsAudio = (word: WrittenWord) => `words/${word.setId ?? `day-${String(word.dayNo).padStart(2, "0")}`}`;
 
 export function allRecordings(): Recording[] {
   const tests = TESTS.flatMap((test) =>
@@ -102,6 +115,15 @@ export function allRecordings(): Recording[] {
     ...SOUNDS.map((set) =>
       clips(`labs/sounds-${set.id}`, "line", ["bf_emma"], set.pairs.flat().map((word) => `Say ${word} again.`)),
     ),
+    ...SOUNDS.map((set) =>
+      spokenBy(`labs/voices-${set.id}`, soundTrials(set.pairs).map(({ word, voice }) => ({ en: `Say ${word} again.`, voice, after: 0.4 }))),
+    ),
+    ...TRAPS.map((set) =>
+      spokenBy(
+        `labs/${set.id}`,
+        set.talks.flatMap((talk) => talk.lines.map((en, i) => ({ en, voice: set.voices[i % 2]!, after: i === talk.lines.length - 1 ? 0.8 : 0 }))),
+      ),
+    ),
     clips("labs/stress", "word", ["bf_emma"], STRESS.map((one) => one.word)),
   ];
 
@@ -114,15 +136,14 @@ export function allRecordings(): Recording[] {
     ),
   ];
 
-  const days = [...new Set(WORDS.map((word) => word.dayNo))];
-  const words = days.map((dayNo) =>
+  const words = [...Map.groupBy(WORDS, wordsAudio)].map(([audio, list]) =>
     clips(
-      wordsAudio(dayNo),
+      audio,
       "word",
       // Of the British voices this one says single words the most clearly.
       ["bf_emma"],
       // With its part of speech: the noun "record" does not sound like the verb.
-      WORDS.filter((word) => word.dayNo === dayNo).map((word) => `${word.en}|${word.pos}`),
+      list.map((word) => `${word.en}|${word.pos}`),
     ),
   );
 

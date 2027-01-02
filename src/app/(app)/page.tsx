@@ -4,13 +4,15 @@ import Link from "next/link";
 import { BandRail } from "@/components/band-rail";
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
-import { getStreak } from "@/features/challenge/queries";
+import { WEEK_GOAL } from "@/features/challenge/challenge";
+import { getWeek } from "@/features/challenge/queries";
 import { BackupButton } from "@/features/backup/backup-button";
 import { backupAge } from "@/features/backup/file";
 import { getLessons, type LessonSummary } from "@/features/lessons/queries";
 import { countDue } from "@/features/mistakes/queries";
 import { doBothToday, movePlanToToday } from "@/features/plan/actions";
 import { DayView } from "@/features/plan/day-view";
+import { Hero } from "@/features/plan/hero";
 import { getPlan, type PlanEntry } from "@/features/plan/queries";
 import { canCatchUp, type Situation, situationOn } from "@/features/plan/schedule";
 import { StartForm } from "@/features/plan/start-form";
@@ -64,11 +66,11 @@ export default async function TodayPage() {
     );
   }
 
-  const [scores, mistakesDue, wordsDue, streak] = await Promise.all([
+  const [scores, mistakesDue, wordsDue, week] = await Promise.all([
     getScores(user.id),
     countDue(user.id),
     countWordsDue(user.id),
-    getStreak(user.id),
+    getWeek(user.id),
   ]);
   const bands = {
     listening: latestBand(scores, "listening"),
@@ -76,29 +78,30 @@ export default async function TodayPage() {
   };
   const situation = situationOn(plan, today);
   const byNo = (no: number) => plan[no - 1]!;
+  const now = situation.kind === "missed" || situation.kind === "today" ? situation.today : [];
+  const only = now.length === 1 ? byNo(now[0]!) : null;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_17rem]">
-      <div className="grid gap-10">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-8">
+        <Hero lang={lang} plan={plan} day={only} today={today} lessons={lessons} />
         {situation.kind === "missed" && <Missed lang={lang} situation={situation} />}
         {scores.length === 0 && first}
 
-        {(situation.kind === "missed" || situation.kind === "today") &&
-          situation.today.map((no) => (
-            <DayView
-              key={no}
-              lang={lang}
-              day={byNo(no)}
-              lessons={lessons}
-              short={user.settings.dayLength === "short" || situation.today.length > 1}
-            />
-          ))}
+        {now.map((no) => (
+          <DayView
+            key={no}
+            lang={lang}
+            day={byNo(no)}
+            lessons={lessons}
+            short={user.settings.dayLength === "short" || now.length > 1}
+            headless={only !== null}
+          />
+        ))}
 
         {situation.kind === "waiting" && (
           <section>
-            <h1 className="text-4xl font-bold">
-              {pick(lang, { en: "Nothing for today", bn: "আজ কোনো কাজ নেই" })}
-            </h1>
+            <h2 className="text-3xl">{pick(lang, { en: "Nothing for today", bn: "আজ কোনো কাজ নেই" })}</h2>
             <p className="mt-3">
               {pick(lang, {
                 en: `Day ${situation.next} is on ${formatDate(situation.date, "en")}.`,
@@ -113,9 +116,7 @@ export default async function TodayPage() {
 
         {situation.kind === "finished" && (
           <section>
-            <h1 className="text-4xl font-bold">
-              {pick(lang, { en: "All 90 days are done", bn: "৯০ দিন শেষ" })}
-            </h1>
+            <h2 className="text-3xl">{pick(lang, { en: "All 90 days are done", bn: "৯০ দিন শেষ" })}</h2>
             <p className="mt-3 max-w-prose">
               <Bi
                 lang={lang}
@@ -130,7 +131,7 @@ export default async function TodayPage() {
       </div>
 
       <Aside
-        streak={streak}
+        week={week}
         lang={lang}
         plan={plan}
         settings={user.settings}
@@ -147,7 +148,7 @@ function Missed({ lang, situation }: { lang: Lang; situation: Extract<Situation,
   const { missed } = situation;
   const first = missed[0]!;
   return (
-    <section className="rounded-xl border-2 border-marigold bg-sheet p-5">
+    <section className="rounded-xl border-2 border-accent bg-sheet p-5">
       <h2 className="text-xl font-bold">
         {missed.length === 1
           ? pick(lang, { en: `Day ${first} is not finished`, bn: `দিন ${num("bn", first)} শেষ হয়নি` })
@@ -185,7 +186,7 @@ function Missed({ lang, situation }: { lang: Lang; situation: Extract<Situation,
 
 function StartHere({ lang, next, done, all }: { lang: Lang; next: LessonSummary; done: number; all: number }) {
   return (
-    <section className="my-6 max-w-2xl border-l-4 border-petrol pl-4">
+    <section className="my-6 max-w-2xl border-l-4 border-brand pl-4">
       <h2 className="text-xl font-bold">
         {pick(lang, { en: "New to IELTS? Start here", bn: "IELTS নিয়ে কিছু জানেন না? এখান থেকে শুরু" })}
       </h2>
@@ -212,7 +213,7 @@ function StartHere({ lang, next, done, all }: { lang: Lang; next: LessonSummary;
 
 function FindLevel({ lang }: { lang: Lang }) {
   return (
-    <section className="my-6 max-w-2xl border-l-4 border-petrol pl-4">
+    <section className="my-6 max-w-2xl border-l-4 border-brand pl-4">
       <h2 className="text-xl font-bold">
         {pick(lang, { en: "Find your level first", bn: "আগে নিজের level জানুন" })}
       </h2>
@@ -240,7 +241,7 @@ function Aside({
   bands,
   mistakesDue,
   wordsDue,
-  streak,
+  week,
 }: {
   lang: Lang;
   plan: PlanEntry[];
@@ -249,7 +250,7 @@ function Aside({
   bands: { listening: number | null; reading: number | null };
   mistakesDue: number;
   wordsDue: number;
-  streak: { done: boolean; days: number };
+  week: { done: boolean; days: number };
 }) {
   const hasBand = bands.listening !== null || bands.reading !== null;
   const mock = plan.find((day) => (day.kind === "full_mock" || day.kind === "final_mock") && !day.done);
@@ -322,11 +323,11 @@ function Aside({
           </Link>
         </h2>
         <p className="mt-1 text-soft">
-          {streak.done
+          {week.done
             ? pick(lang, { en: "Done for today.", bn: "আজকেরটা হয়ে গেছে।" })
             : pick(lang, { en: "Five questions, five minutes.", bn: "পাঁচটা প্রশ্ন, পাঁচ মিনিট।" })}
-          {streak.days > 0 &&
-            ` ${pick(lang, { en: `${streak.days} ${streak.days === 1 ? "day" : "days"} in a row.`, bn: `টানা ${num("bn", streak.days)} দিন।` })}`}
+          {week.days > 0 &&
+            ` ${pick(lang, { en: `${week.days} of the last 7 days, the goal is ${WEEK_GOAL}.`, bn: `গত ৭ দিনের ${num("bn", week.days)} দিন, লক্ষ্য ${num("bn", WEEK_GOAL)}।` })}`}
         </p>
       </section>
       {backupSince !== null && (

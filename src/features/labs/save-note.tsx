@@ -25,7 +25,7 @@ export function SaveNote({ lang, result }: { lang: Lang; result: Result }) {
   if (!failed) return null;
   return (
     <div role="alert" className="mt-4">
-      <p className="font-semibold text-brick">
+      <p className="font-semibold text-wrong">
         {pick(lang, { en: "Your result was not saved.", bn: "আপনার ফল save হয়নি।" })}
       </p>
       <button type="button" className="button button-plain mt-2" onClick={save}>

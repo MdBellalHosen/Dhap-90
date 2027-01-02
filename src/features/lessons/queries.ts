@@ -47,3 +47,12 @@ export const getSlips = cache(async () => {
     .filter((row) => row.body.slips.length > 0)
     .map((row) => ({ id: row.id, title: { en: row.titleEn, bn: row.titleBn }, slips: row.body.slips }));
 });
+
+/** The exercises of every grammar lesson of the app, for the level check. */
+export const getGrammarExercises = cache(async () => {
+  const rows = await getDb()
+    .select({ id: studyLessons.id, body: studyLessons.body })
+    .from(studyLessons)
+    .where(and(eq(studyLessons.kind, "grammar"), isNull(studyLessons.archivedAt), isNull(studyLessons.userId)));
+  return rows.map((row) => ({ id: row.id, exercises: row.body.exercises }));
+});

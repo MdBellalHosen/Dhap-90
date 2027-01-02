@@ -129,7 +129,7 @@ export default async function CalibratePage() {
             </div>
           )}
           {calibration && (
-            <p className="mt-3 font-semibold text-petrol" role="status">
+            <p className="mt-3 font-semibold text-brand" role="status">
               {pick(lang, {
                 en: `In use: ${calibration.offset > 0 ? "+" : ""}${calibration.offset} for ${calibration.model}.`,
                 bn: `চালু আছে: ${calibration.model}-এর জন্য ${calibration.offset >= 0 ? "+" : "-"}${num("bn", Math.abs(calibration.offset))}।`,

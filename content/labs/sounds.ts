@@ -2,7 +2,10 @@ import type { SoundSet, StressWord } from "@/features/labs/types";
 
 import { t } from "../helpers";
 
-/* Sounds that often cause trouble for Bangla speakers. The choice follows common teaching practice, not a study. */
+/*
+ * Sounds that often cause trouble for Bangla speakers. Studies of Bangla speakers report f, v, z and th, long and
+ * short vowels, and an extra vowel before s + another consonant. The pair s and sh follows common teaching practice.
+ */
 
 export const SOUNDS: SoundSet[] = [
   {
@@ -58,6 +61,78 @@ export const SOUNDS: SoundSet[] = [
       { sound: "sh", text: t("Push the lips forward, as if you want silence in a room: she.", "ঠোঁট সামনে গোল করুন, যেন কাউকে চুপ করতে বলছেন: she।") },
     ],
     pairs: [["see", "she"], ["sip", "ship"], ["seat", "sheet"], ["save", "shave"], ["sort", "short"], ["same", "shame"], ["mass", "mash"], ["sign", "shine"]],
+  },
+  {
+    id: "ee-i",
+    title: t("long ee and short i", "লম্বা ee আর ছোট i"),
+    how: [
+      { sound: "ee", text: t("Smile and hold it: sheep, leave. The lips are wide and tight.", "হাসির মতো ঠোঁট টেনে ধরে রাখুন: sheep, leave।") },
+      { sound: "i", text: t("Short and relaxed, the mouth a little more open: ship, live. It is not a shorter ee.", "ছোট আর ঢিলা, মুখ একটু বেশি খোলা: ship, live। এটা ছোট করা ee নয়।") },
+    ],
+    pairs: [["leave", "live"], ["seat", "sit"], ["reach", "rich"], ["sleep", "slip"], ["feel", "fill"], ["sheep", "ship"], ["heat", "hit"], ["steal", "still"]],
+  },
+  {
+    id: "oo-u",
+    title: t("long oo and short u", "লম্বা oo আর ছোট u"),
+    how: [
+      { sound: "oo", text: t("Lips round and forward, and hold: pool, food.", "ঠোঁট গোল করে সামনে, টেনে ধরুন: pool, food।") },
+      { sound: "u", text: t("Short, the lips almost relaxed: pull, good.", "ছোট, ঠোঁট প্রায় ঢিলা: pull, good।") },
+    ],
+    pairs: [["pool", "pull"], ["fool", "full"], ["Luke", "look"], ["suit", "soot"], ["cooed", "could"], ["shooed", "should"]],
+  },
+  {
+    id: "ar-u",
+    title: t("heart and hut", "heart আর hut"),
+    how: [
+      { sound: "ar", text: t("Open wide and hold, as for the doctor: heart, car.", "ডাক্তারকে গলা দেখানোর মতো বড় হাঁ, টেনে: heart, car।") },
+      { sound: "u", text: t("Short, the mouth half open: hut, cup.", "ছোট, মুখ আধখোলা: hut, cup।") },
+    ],
+    pairs: [["heart", "hut"], ["barn", "bun"], ["cart", "cut"], ["calm", "come"], ["march", "much"], ["dark", "duck"], ["last", "lust"], ["park", "puck"]],
+  },
+  {
+    id: "ay-e",
+    title: t("late and let", "late আর let"),
+    how: [
+      { sound: "ay", text: t("Two sounds in one: start with e and slide to i: late, paper.", "দুটো শব্দ মিলে একটা: e থেকে i-তে গড়িয়ে যান: late, paper।") },
+      { sound: "e", text: t("One short sound, no slide: let, pepper.", "একটাই ছোট শব্দ, গড়ায় না: let, pepper।") },
+    ],
+    pairs: [["late", "let"], ["paper", "pepper"], ["sale", "sell"], ["wait", "wet"], ["taste", "test"], ["age", "edge"], ["pain", "pen"], ["main", "men"]],
+  },
+  {
+    id: "oh-aw",
+    title: t("coat and caught", "coat আর caught"),
+    how: [
+      { sound: "oh", text: t("The lips move from half open to round: coat, go, make the end of the sound rounder.", "ঠোঁট আধখোলা থেকে গোল হয়: coat, go। শেষটা বেশি গোল।") },
+      { sound: "aw", text: t("The lips stay still and the sound is long: caught, law.", "ঠোঁট নড়ে না, শব্দ লম্বা: caught, law।") },
+    ],
+    pairs: [["coat", "caught"], ["low", "law"], ["boat", "bought"], ["so", "saw"], ["woke", "walk"], ["hole", "hall"], ["cold", "called"], ["bowl", "ball"]],
+  },
+  {
+    id: "clusters",
+    title: t("sport, not “isport”", "sport, “ইস্পোর্ট” নয়"),
+    how: [
+      { sound: "s + p, t, k", text: t("Begin with a long s and add the rest with nothing before it: ssssport, ssssteam.", "লম্বা s দিয়ে শুরু, আগে কিছু নয়: ssssport, ssssteam।") },
+      { sound: "two together", text: t("In blow and drive, go straight from the first letter to the second. No vowel between them.", "Blow আর drive-এ প্রথম অক্ষর থেকে সোজা দ্বিতীয়টায়। মাঝে স্বর নেই।") },
+    ],
+    pairs: [["sport", "support"], ["state", "estate"], ["steam", "esteem"], ["blow", "below"], ["drive", "derive"], ["prayed", "parade"], ["sleep", "asleep"], ["scape", "escape"]],
+  },
+  {
+    id: "ch-s",
+    title: t("ch and s", "ch আর s"),
+    how: [
+      { sound: "ch", text: t("The tongue stops the air first and then lets it go: chip, match.", "জিভ আগে বাতাস আটকায়, তারপর ছাড়ে: chip, match।") },
+      { sound: "s", text: t("The air never stops: sip, mass.", "বাতাস থামে না: sip, mass।") },
+    ],
+    pairs: [["chip", "sip"], ["match", "mass"], ["cheat", "seat"], ["chew", "sue"], ["chin", "sin"], ["chop", "sop"], ["chain", "sane"], ["leech", "lease"]],
+  },
+  {
+    id: "v-w",
+    title: t("v and w", "v আর w"),
+    how: [
+      { sound: "v", text: t("Top teeth on the lower lip, voice on: vest.", "ওপরের দাঁত নিচের ঠোঁটে, গলা কাঁপে: vest।") },
+      { sound: "w", text: t("No teeth. Make the lips small and round, as for a kiss, then open: west.", "দাঁত লাগে না। ঠোঁট ছোট করে গোল, তারপর খুলুন: west।") },
+    ],
+    pairs: [["vest", "west"], ["vine", "wine"], ["vet", "wet"], ["veil", "whale"], ["verse", "worse"], ["vow", "wow"], ["very", "wary"], ["viper", "wiper"]],
   },
 ];
 

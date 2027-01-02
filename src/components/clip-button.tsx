@@ -76,7 +76,7 @@ export function ClipButton({
       type="button"
       onClick={() => play()}
       aria-label={label}
-      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-sheet text-petrol ${state === "playing" ? "border-petrol" : ""} ${state === "failed" ? "text-brick" : ""}`}
+      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-sheet text-brand ${state === "playing" ? "border-brand" : ""} ${state === "failed" ? "text-wrong" : ""}`}
     >
       <SpeakerIcon />
     </button>

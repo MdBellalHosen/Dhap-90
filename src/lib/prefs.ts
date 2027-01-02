@@ -9,7 +9,7 @@ import { isLang, type Lang } from "./i18n";
 export const LANG_COOKIE = "dhap_lang";
 export const THEME_COOKIE = "dhap_theme";
 
-export const THEMES = ["system", "light", "dark"] as const;
+export const THEMES = ["system", "light", "dark", "contrast"] as const;
 export type Theme = (typeof THEMES)[number];
 
 export function isTheme(value: unknown): value is Theme {

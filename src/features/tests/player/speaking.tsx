@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { MicLevel } from "@/components/mic-level";
 import { useRecorder } from "@/components/use-recorder";
+import { useWakeLock } from "@/components/use-wake-lock";
 import type { Clip } from "@/features/lessons/types";
 import { PREPARE, type Step } from "@/features/prompts/steps";
 import { type Lang, num, pick } from "@/lib/i18n";
@@ -30,11 +31,13 @@ type Props = {
   /** Answers that arrived before the page was closed. */
   done: number[];
   examiner: ExaminerLines;
+  after: string;
+  leave: string;
 };
 
 export function SpeakingPlayer(props: Props) {
   return (
-    <Opening id={props.id} lang={props.lang}>
+    <Opening id={props.id} lang={props.lang} after={props.after}>
       {(first) => <Sitting {...props} first={first} />}
     </Opening>
   );
@@ -78,10 +81,10 @@ function useVoice() {
 
 type Phase = "ready" | "asking" | "preparing" | "answering" | "finishing";
 
-function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props & { first: ReceivedState }) {
+function Sitting({ id, lang, mode, title, steps, done, examiner, after, leave, first }: Props & { first: ReceivedState }) {
   const router = useRouter();
   const ui: Lang = mode === "test" ? "en" : lang;
-  const onDone = useCallback(() => router.replace(`/attempts/${id}/result`), [router, id]);
+  const onDone = useCallback(() => router.replace(after), [router, after]);
   const sitting = useSitting(id, first, onDone);
   const recorder = useRecorder();
   const uploads = useUploads(id);
@@ -95,6 +98,7 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
   const [unheard, setUnheard] = useState(false);
   const [left, setLeft] = useState(0);
   const [notes, setNotes] = useState("");
+  useWakeLock(phase !== "ready");
   const ends = useRef(0);
   const alive = useRef(true);
   useEffect(() => {
@@ -247,11 +251,11 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
               ? pick(ui, { en: "Start Speaking", bn: "Speaking শুরু করুন" })
               : pick(ui, { en: "Hand it in", bn: "জমা দিন" })}
           </button>
-          <Link href="/speaking" className="button button-plain">
+          <Link href={leave} className="button button-plain">
             {pick(ui, { en: "Not now", bn: "এখন না" })}
           </Link>
         </div>
-        <p role="alert" className="mt-4 max-w-prose font-semibold text-brick">
+        <p role="alert" className="mt-4 max-w-prose font-semibold text-wrong">
           {problem === "microphone" &&
             pick(ui, {
               en: "The browser gave no microphone. Press the lock or the camera sign beside the address, allow the microphone, and press Start again.",
@@ -280,10 +284,10 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
             {pick(ui, { en: `${step.no} of ${total}`, bn: `${num("bn", total)}-এর ${num("bn", step.no)}` })}
           </p>
         )}
-        <ExitMenu ui={ui} timed={false} />
+        <ExitMenu ui={ui} timed={false} leave={leave} />
       </header>
       {trouble && (
-        <p role="status" className="border-b border-line bg-petrol-wash px-5 py-2">
+        <p role="status" className="border-b border-line bg-brand-wash px-5 py-2">
           {uploads.failing === "signed_out" || sitting.handing === "signed_out"
             ? pick(ui, {
                 en: "You have been signed out. Sign in again in a new tab and keep this page open: your answers will be sent.",
@@ -336,7 +340,7 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
           </label>
         )}
         {phase === "answering" && step?.kind === "talk" && notes && (
-          <p className="rounded-lg bg-petrol-wash p-4 whitespace-pre-wrap">{notes}</p>
+          <p className="rounded-lg bg-brand-wash p-4 whitespace-pre-wrap">{notes}</p>
         )}
 
         <div className="grid justify-items-center gap-4">
@@ -350,7 +354,7 @@ function Sitting({ id, lang, mode, title, steps, done, examiner, first }: Props 
                 : pick(ui, { en: "Handing in", bn: "জমা দেওয়া হচ্ছে" }))}
           </p>
           {(phase === "preparing" || phase === "answering") && (
-            <p className={`text-4xl font-bold tabular-nums ${phase === "answering" && left <= 10 ? "text-brick" : ""}`}>{show(left)}</p>
+            <p className={`text-4xl font-bold tabular-nums ${phase === "answering" && left <= 10 ? "text-wrong" : ""}`}>{show(left)}</p>
           )}
           {phase === "answering" && <MicLevel value={recorder.level} lang={ui} />}
           {phase === "preparing" && (

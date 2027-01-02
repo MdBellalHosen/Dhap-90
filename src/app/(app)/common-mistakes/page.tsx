@@ -56,7 +56,7 @@ export default async function CommonMistakesPage() {
           practiceKey="all"
           exercises={exercises}
           start={{ en: `Correct ${exercises.length} of them`, bn: `এর ${num("bn", exercises.length)}টা ঠিক করুন` }}
-          back={{ href: "/practice", text: { en: "More practice", bn: "আরও practice" } }}
+          back={{ href: "/grammar", text: { en: "Back to Grammar", bn: "Grammar-এ ফিরুন" } }}
         >
           <div className="grid gap-8">
             {lessons.map((lesson) => (
@@ -69,11 +69,11 @@ export default async function CommonMistakesPage() {
                 <ul className="mt-2 divide-y divide-line border-y border-line">
                   {lesson.slips.map((slip) => (
                     <li key={slip.wrong} className="py-3">
-                      <p lang="en" className="flex gap-2 text-brick">
+                      <p lang="en" className="flex gap-2 text-wrong">
                         <Tick right={false} />
                         <span className="line-through decoration-1">{slip.wrong}</span>
                       </p>
-                      <p lang="en" className="flex gap-2 font-semibold text-petrol">
+                      <p lang="en" className="flex gap-2 font-semibold text-correct">
                         <Tick right />
                         {slip.right}
                       </p>

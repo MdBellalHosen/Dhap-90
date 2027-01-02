@@ -11,7 +11,7 @@ export function LanguageSwitch({ lang }: { lang: Lang }) {
       value={lang}
       action={setLang}
       options={[
-        { value: "en", label: "English", lang: "en" },
+        { value: "en", label: "English", short: "EN", lang: "en" },
         { value: "bn", label: "বাংলা", lang: "bn" },
         { value: "both", label: pick(lang, { en: "Both", bn: "দুটোই" }) },
       ]}

@@ -7,6 +7,7 @@ import { type Answered, optionText, Practice } from "@/features/lessons/practice
 import type { Exercise } from "@/features/lessons/types";
 import { type Lang, num, pick, type Text } from "@/lib/i18n";
 
+import type { SavedKind } from "./kinds";
 import { SaveNote } from "./save-note";
 
 /** A few questions behind a list, with a small result. */
@@ -21,7 +22,7 @@ export function QuickPractice({
   children,
 }: {
   lang: Lang;
-  kind: "collocations" | "slips" | "paraphrase" | "sounds" | "tone" | "challenge";
+  kind: SavedKind;
   practiceKey: string;
   exercises: Exercise[];
   /** The recording that the questions play from. */
@@ -54,7 +55,7 @@ export function QuickPractice({
   const wrong = answers.filter((one) => !one.mark.correct);
   return (
     <div className="mt-6 max-w-2xl">
-      <p className="text-3xl font-bold tabular-nums">
+      <p className="font-wide text-3xl tabular-nums">
         {num(lang, answers.length - wrong.length)} / {num(lang, answers.length)}
       </p>
       <SaveNote
@@ -67,8 +68,8 @@ export function QuickPractice({
           {wrong.map(({ exercise, value }) => (
             <li key={exercise.no} className="py-3" lang="en">
               <p>{exercise.prompt.replace(/___/g, "______")}</p>
-              <p className="text-brick">{optionText(value, lang)}</p>
-              <p className="font-semibold text-petrol">{optionText(exercise.accepted[0]!, lang)}</p>
+              <p className="text-wrong">{optionText(value, lang)}</p>
+              <p className="font-semibold text-correct">{optionText(exercise.accepted[0]!, lang)}</p>
             </li>
           ))}
         </ul>

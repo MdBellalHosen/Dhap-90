@@ -121,12 +121,12 @@ export function ChatPanel({ lang }: { lang: Lang }) {
         onClick={show}
         aria-expanded={open}
         aria-label={pick(lang, { en: "Ask: open the chat", bn: "জিজ্ঞেস করুন: chat খুলুন" })}
-        className={`button button-main fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 rounded-full shadow-md md:right-6 md:bottom-6 ${open ? "invisible" : ""}`}
+        className={`button button-main fixed right-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 size-12 p-0 shadow-md md:right-6 md:bottom-6 md:h-auto md:w-auto md:px-4 ${open ? "invisible" : ""}`}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5" />
         </svg>
-        {pick(lang, { en: "Ask", bn: "জিজ্ঞেস করুন" })}
+        <span className="max-md:sr-only">{pick(lang, { en: "Ask", bn: "জিজ্ঞেস করুন" })}</span>
       </button>
 
       {open && (
@@ -160,7 +160,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
           <div ref={list} className="min-h-0 grow overflow-y-auto px-4 py-4" tabIndex={0} role="log" aria-live="polite" aria-label={pick(lang, { en: "Messages", bn: "কথাবার্তা" })}>
             {state === null && !problem && <p className="text-soft">{pick(lang, { en: "Opening", bn: "খোলা হচ্ছে" })}</p>}
             {state?.testing && (
-              <p className="mb-4 rounded-lg bg-petrol-wash p-3">
+              <p className="mb-4 rounded-lg bg-brand-wash p-3">
                 {pick(lang, {
                   en: "A test is running, so the chat is off. It comes back when you have handed the test in.",
                   bn: "একটা test চলছে, তাই chat বন্ধ। Test জমা দিলে আবার চালু হবে।",
@@ -168,7 +168,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
               </p>
             )}
             {state && !state.ready && (
-              <p className="mb-4 rounded-lg bg-petrol-wash p-3">
+              <p className="mb-4 rounded-lg bg-brand-wash p-3">
                 {pick(lang, {
                   en: "The chat needs a free AI key. The README shows how to get one and where to put it.",
                   bn: "Chat চালাতে একটা free AI key লাগবে। কোথায় পাবেন আর কোথায় বসাবেন তা README-তে আছে।",
@@ -198,7 +198,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
               {state?.messages.map((message) => (
                 <li key={message.id} className={message.role === "user" ? "ml-10 justify-self-end" : "mr-4"}>
                   <span className="sr-only">{message.role === "user" ? pick(lang, { en: "You:", bn: "আপনি:" }) : pick(lang, { en: "Answer:", bn: "উত্তর:" })}</span>
-                  <p className={`whitespace-pre-wrap ${message.role === "user" ? "rounded-xl bg-petrol-wash px-3.5 py-2" : ""}`}>{message.content}</p>
+                  <p className={`whitespace-pre-wrap ${message.role === "user" ? "rounded-xl bg-brand-wash px-3.5 py-2" : ""}`}>{message.content}</p>
                   {message.actions.length > 0 && (
                     <ul className="mt-3 grid gap-2">
                       {message.actions.map((action, i) => (
@@ -220,7 +220,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
               {asking && (
                 <>
                   <li className="ml-10 justify-self-end">
-                    <p className="rounded-xl bg-petrol-wash px-3.5 py-2 whitespace-pre-wrap">{asking}</p>
+                    <p className="rounded-xl bg-brand-wash px-3.5 py-2 whitespace-pre-wrap">{asking}</p>
                   </li>
                   <li className="text-soft">
                     <Waiting lang={lang} />
@@ -229,7 +229,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
               )}
             </ol>
             {problem && (
-              <p role="alert" className="mt-4 font-semibold text-brick">
+              <p role="alert" className="mt-4 font-semibold text-wrong">
                 {pick(lang, {
                   en: "The message did not get through. Check your connection and send it again.",
                   bn: "Message পৌঁছায়নি। Internet দেখে আবার পাঠান।",
@@ -331,7 +331,7 @@ function ActionRow({
   return (
     <li className="rounded-lg border border-line p-3">
       <p>
-        <span className={`font-semibold ${action.state === "failed" ? "text-brick" : "text-petrol"}`}>{pick(lang, STATES[action.state])}: </span>
+        <span className={`font-semibold ${action.state === "failed" ? "text-wrong" : "text-brand"}`}>{pick(lang, STATES[action.state])}: </span>
         {pick(lang, action.label)}
       </p>
       {action.state === "waiting" && action.preview && action.preview.length > 0 && (
@@ -365,7 +365,7 @@ function ActionRow({
           </>
         )}
         {failed && (
-          <span role="alert" className="font-semibold text-brick">
+          <span role="alert" className="font-semibold text-wrong">
             {pick(lang, { en: "That did not work. Try again.", bn: "কাজ করেনি। আবার চেষ্টা করুন।" })}
           </span>
         )}

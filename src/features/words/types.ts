@@ -32,5 +32,7 @@ export type WrittenWord = {
   example: string;
   exampleBn: string;
   goesWith: string;
-  dayNo: number;
+  /** One of the two is always there: the plan day, or the set of a deck. */
+  dayNo: number | null;
+  setId: string | null;
 };

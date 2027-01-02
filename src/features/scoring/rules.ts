@@ -132,7 +132,7 @@ export const bandFrom = (average: number, offset: number) => toHalfBand(inScale(
 
 /** An AI estimate is never one number: half a band either way is normal. */
 export function rangeOf(band: number): [low: number, high: number] {
-  return [Math.max(1, band - 0.5), Math.min(9, band + 0.5)];
+  return [Math.max(1, band - 0.5), Math.min(9, band + (band >= 7 ? 1 : 0.5))];
 }
 
 const FILLERS = /\b(?:um+|uh+|uhm+|er+m?|erm|hmm+|mm+|you know|i mean|like,)\b/gi;

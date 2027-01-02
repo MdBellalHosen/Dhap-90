@@ -53,7 +53,7 @@ export function Practice({
           return (
             <li
               key={one.no}
-              className={`h-2 grow rounded-full ${done ? (done.mark.correct ? "bg-petrol" : "bg-brick") : i === place ? "bg-soft" : "bg-line"}`}
+              className={`h-2 grow rounded-full ${done ? (done.mark.correct ? "bg-brand" : "bg-wrong") : i === place ? "bg-soft" : "bg-line"}`}
             />
           );
         })}
@@ -137,7 +137,7 @@ export function Question({
 
   return (
     <div className="mt-2 max-w-2xl">
-      <p className="font-semibold text-petrol">
+      <p className="font-semibold text-brand">
         <Bi lang={lang} text={ASK[exercise.kind]} second="ml-2 font-normal text-soft" />
       </p>
       {exercise.say && (
@@ -150,7 +150,7 @@ export function Question({
             {pick(lang, { en: "Slower", bn: "আস্তে" })}
           </button>
           {state === "failed" && (
-            <span role="alert" className="font-semibold text-brick">
+            <span role="alert" className="font-semibold text-wrong">
               {pick(lang, { en: "The recording did not load. Press Listen again.", bn: "Recording load হয়নি। আবার চাপুন।" })}
             </span>
           )}
@@ -173,10 +173,10 @@ export function Question({
                 onClick={() => onAnswer(option)}
                 className={`flex min-h-12 items-center gap-3 rounded-lg border px-4 py-2 text-left disabled:cursor-default ${
                   answered && right
-                    ? "border-petrol bg-petrol-wash font-semibold"
+                    ? "border-correct bg-correct-wash font-semibold"
                     : answered && chosen
-                      ? "border-brick text-brick"
-                      : "border-line bg-sheet enabled:hover:border-petrol"
+                      ? "border-wrong text-wrong"
+                      : "border-line bg-sheet enabled:hover:border-brand"
                 }`}
               >
                 {answered && (right || chosen) && <Tick right={right} />}
@@ -218,7 +218,7 @@ export function Question({
       <div role="status">
         {answered && (
           <div className="mt-5 border-t border-line pt-4">
-            <p className={`flex gap-2 text-xl font-bold ${answered.mark.correct ? "text-petrol" : "text-brick"}`}>
+            <p className={`flex gap-2 text-xl font-bold ${answered.mark.correct ? "text-correct" : "text-wrong"}`}>
               <Tick right={answered.mark.correct} />
               {answered.mark.correct
                 ? pick(lang, { en: "Right", bn: "ঠিক" })
@@ -231,7 +231,7 @@ export function Question({
               </p>
             )}
             {exercise.say && (
-              <p lang="en" className="mt-2 border-l-4 border-petrol pl-3">
+              <p lang="en" className="mt-2 border-l-4 border-brand pl-3">
                 {exercise.say}
               </p>
             )}

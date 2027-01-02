@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Plan" };
 type State = "done" | "today" | "missed" | "ahead";
 
 const STATES: Record<State, { text: Text; style: string }> = {
-  done: { text: { en: "Done", bn: "শেষ" }, style: "bg-petrol text-on-petrol" },
-  today: { text: { en: "Today", bn: "আজ" }, style: "bg-marigold text-on-marigold" },
-  missed: { text: { en: "Not finished", bn: "শেষ হয়নি" }, style: "bg-sheet border-2 border-dashed border-brick" },
+  done: { text: { en: "Done", bn: "শেষ" }, style: "bg-brand text-on-brand" },
+  today: { text: { en: "Today", bn: "আজ" }, style: "bg-accent text-on-accent" },
+  missed: { text: { en: "Not finished", bn: "শেষ হয়নি" }, style: "bg-sheet border-2 border-dashed border-wrong" },
   ahead: { text: { en: "To come", bn: "সামনে" }, style: "bg-sheet border border-line" },
 };
 

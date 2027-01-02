@@ -49,11 +49,11 @@ export function TypingTrainer({ lang, text }: { lang: Lang; text: TypingText }) 
           const look =
             was === undefined
               ? i === typed.length
-                ? "border-b-2 border-petrol"
+                ? "border-b-2 border-brand"
                 : ""
               : was === letter
                 ? "text-soft"
-                : "bg-brick/15 text-brick underline decoration-2";
+                : "bg-wrong/15 text-wrong underline decoration-2";
           return (
             <span key={i} className={look}>
               {letter}

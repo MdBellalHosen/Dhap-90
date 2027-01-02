@@ -11,7 +11,7 @@ export function WordRows({ lang, words, children }: { lang: Lang; words: QuizWor
         <li key={word.id} className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[15rem_1fr]">
           <WordHead lang={lang} word={word} />
           <div>
-            <p lang="bn" className="text-xl font-semibold text-petrol">
+            <p lang="bn" className="text-xl font-semibold text-brand">
               {word.bn}
             </p>
             {word.meaning && <p lang="en">{word.meaning}</p>}

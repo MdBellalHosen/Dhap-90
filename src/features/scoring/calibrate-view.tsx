@@ -38,7 +38,7 @@ export function MeasureButton({ lang, ids }: { lang: Lang; ids: number[] }) {
         {at !== null &&
           pick(lang, { en: `Essay ${at} of ${ids.length}. Keep this page open.`, bn: `${num("bn", ids.length)}টার মধ্যে ${num("bn", at)} নম্বর। এই page খোলা রাখুন।` })}
         {failed && (
-          <span className="font-semibold text-brick">
+          <span className="font-semibold text-wrong">
             {pick(lang, {
               en: "It stopped: the AI service is busy or not set up. What is done is kept. Try again later.",
               bn: "থেমে গেছে: AI service ব্যস্ত, বা বসানো হয়নি। যা হয়েছে তা আছে। পরে আবার চেষ্টা করুন।",

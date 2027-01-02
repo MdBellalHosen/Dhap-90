@@ -70,7 +70,7 @@ function Versions({ lang, versions, current }: { lang: Lang; versions: Work[]; c
             <Link
               href={`/essays/${one.id}`}
               aria-current={one.id === current ? "page" : undefined}
-              className="button button-plain aria-[current=page]:border-petrol aria-[current=page]:bg-petrol-wash"
+              className="button button-plain aria-[current=page]:border-brand aria-[current=page]:bg-brand-wash"
             >
               {pick(lang, { en: `Version ${i + 1}`, bn: `Version ${num("bn", i + 1)}` })}
               <span className="font-normal">
@@ -113,11 +113,11 @@ function Comparison({ lang, before, after, no }: { lang: Lang; before: Work; aft
                   piece.kind === "same" ? (
                     piece.text
                   ) : kind === "gone" ? (
-                    <del key={i} className="text-brick decoration-1">
+                    <del key={i} className="text-wrong decoration-1">
                       {piece.text}
                     </del>
                   ) : (
-                    <ins key={i} className="bg-petrol-wash font-semibold no-underline">
+                    <ins key={i} className="bg-brand-wash font-semibold no-underline">
                       {piece.text}
                     </ins>
                   ),

@@ -6,6 +6,8 @@ import { SubmitButton } from "@/components/submit-button";
 import { getPlan } from "@/features/plan/queries";
 import { situationOn } from "@/features/plan/schedule";
 import { removeWord, setKnown } from "@/features/words/actions";
+import { DeckList } from "@/features/words/deck-list";
+import { readSet } from "@/features/words/decks";
 import { AddWord, ImportWords } from "@/features/words/own-words";
 import {
   countWordsDue,
@@ -13,10 +15,12 @@ import {
   type FoundWord,
   getWordCounts,
   getWordDays,
+  getWordSets,
   PAGE_SIZE,
   type Show,
   SHOWS,
 } from "@/features/words/queries";
+import { TOO_MANY_DUE } from "@/features/words/schedule";
 import { WordRows } from "@/features/words/word-rows";
 import { requireUser } from "@/lib/auth/session";
 import { appToday, formatDate } from "@/lib/dates";
@@ -28,7 +32,7 @@ export const metadata: Metadata = { title: "Words" };
 const SHOW_NAMES: Record<Show, Text> = {
   all: { en: "All words", bn: "সব শব্দ" },
   learning: { en: "Learning now", bn: "এখন শিখছি" },
-  known: { en: "Known", bn: "জানা" },
+  known: { en: "Firm", bn: "পাকা" },
   new: { en: "Not started", bn: "শুরু হয়নি" },
   hard: { en: "Hard for me", bn: "আমার জন্য কঠিন" },
   own: { en: "My own words", bn: "আমার নিজের শব্দ" },
@@ -44,10 +48,11 @@ export default async function WordsPage({ searchParams }: Props) {
   const show = SHOWS.find((one) => one === params.show) ?? "all";
   const page = Math.min(Math.max(Number.parseInt(String(params.page ?? "1"), 10) || 1, 1), 1000);
   const searching = Boolean(params.q !== undefined || params.show || params.page);
-  const [lang, due, days, counts, found, plan] = await Promise.all([
+  const [lang, due, days, sets, counts, found, plan] = await Promise.all([
     getLang(),
     countWordsDue(user.id),
     getWordDays(user.id),
+    getWordSets(user.id),
     getWordCounts(user.id),
     findWords(user.id, search, show, page),
     getPlan(user.id),
@@ -64,25 +69,26 @@ export default async function WordsPage({ searchParams }: Props) {
   return (
     <div className="grid max-w-3xl gap-12">
       <div>
-        <h1 className="text-4xl font-bold">{pick(lang, { en: "Words", bn: "শব্দ" })}</h1>
-        <p className="mt-3 max-w-prose">
-          <Bi
-            lang={lang}
-            text={{
-              en: "Twenty new words each study day. Every word comes back after 1, 3, 7, 14, 30 and 60 days, just before you would forget it.",
-              bn: "পড়ার দিনে বিশটা নতুন শব্দ। প্রতিটা শব্দ ১, ৩, ৭, ১৪, ৩০ আর ৬০ দিন পর ফিরে আসে, ঠিক ভুলে যাওয়ার আগে।",
-            }}
-          />
-        </p>
+        <h1 className="text-4xl">{pick(lang, { en: "Words", bn: "শব্দ" })}</h1>
+        {/* One bar for all words: firm, on their way, and not started. */}
+        <div aria-hidden="true" className="stepped mt-4 flex h-4 overflow-hidden rounded-md bg-line">
+          <span className="bg-brand" style={{ width: `${(counts.known / counts.all) * 100}%` }} />
+          <span className="bg-accent" style={{ width: `${(counts.learning / counts.all) * 100}%` }} />
+        </div>
+        <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
+          <Count lang={lang} colour="bg-brand" value={counts.known} name={{ en: "firm, still there after a month", bn: "পাকা, এক মাস পরও মনে আছে" }} />
+          <Count lang={lang} colour="bg-accent" value={counts.learning} name={{ en: "on their way", bn: "শেখা চলছে" }} />
+          <Count lang={lang} colour="bg-line" value={counts.all - counts.known - counts.learning} name={{ en: "not started", bn: "শুরু হয়নি" }} />
+        </dl>
         {!searching && (
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             {due > 0 && (
-              <Link href="/words/review" className="button button-main">
+              <Link href="/words/review" className="button button-main max-sm:w-full">
                 {pick(lang, { en: `Review ${due} words`, bn: `${num("bn", due)}টা শব্দ ঝালাই করুন` })}
               </Link>
             )}
             {next && (
-              <Link href={`/words/day/${next.dayNo}`} className={`button ${due > 0 ? "button-plain" : "button-main"}`}>
+              <Link href={`/words/day/${next.dayNo}`} className={`button max-sm:w-full ${due > 0 ? "button-plain" : "button-main"}`}>
                 {next.dayNo === today
                   ? pick(lang, {
                       en: `Learn today's ${next.total - next.learnt} words`,
@@ -94,15 +100,42 @@ export default async function WordsPage({ searchParams }: Props) {
                     })}
               </Link>
             )}
+            <Link href="/words/radio" className="button button-plain max-sm:w-full">
+              Word Radio
+            </Link>
           </div>
         )}
-        <p className="mt-4 text-soft">
-          {pick(lang, {
-            en: `Learning ${counts.learning}, known ${counts.known}, of ${days.reduce((sum, day) => sum + day.total, 0) + counts.own}.`,
-            bn: `শিখছেন ${num("bn", counts.learning)}টা, জানা ${num("bn", counts.known)}টা, মোট ${num("bn", days.reduce((sum, day) => sum + day.total, 0) + counts.own)}টা।`,
-          })}
+        {due > TOO_MANY_DUE && (
+          <p className="mt-4 max-w-prose border-l-4 border-accent pl-4">
+            {pick(lang, {
+              en: `${due} old words are waiting. Learn no new ones today: first bring these back, 30 at a time.`,
+              bn: `${num("bn", due)}টা পুরোনো শব্দ অপেক্ষায়। আজ নতুন শব্দ শিখবেন না: আগে এগুলো ঝালাই করুন, একবারে ৩০টা করে।`,
+            })}
+          </p>
+        )}
+        <p className="mt-4 max-w-prose text-soft">
+          <Bi
+            lang={lang}
+            text={{
+              en: "Every word comes back after 1, 3, 7, 14, 30 and 60 days, just before you would forget it. 3,000 words are a strong base; readers at band 8 know many more, so read and listen every day as well.",
+              bn: "প্রতিটা শব্দ ১, ৩, ৭, ১৪, ৩০ আর ৬০ দিন পর ফিরে আসে, ঠিক ভুলে যাওয়ার আগে। ৩,০০০ শব্দ শক্ত ভিত্তি; band 8-এর পাঠক আরও অনেক শব্দ জানেন, তাই রোজ পড়া আর শোনাও চালিয়ে যান।",
+            }}
+          />
         </p>
       </div>
+
+      {!searching && (
+        <section>
+          <h2 className="text-2xl">{pick(lang, { en: "Words by topic", bn: "বিষয় ধরে শব্দ" })}</h2>
+          <p className="mt-1 mb-3 max-w-prose">
+            {pick(lang, {
+              en: `${num("en", sets.reduce((sum, one) => sum + one.total, 0))} words outside the 90 days, 20 in each set. One set a day beside the plan, easiest first.`,
+              bn: `৯০ দিনের বাইরে আরও ${num("bn", sets.reduce((sum, one) => sum + one.total, 0))}টা শব্দ, প্রতি set-এ ২০টা। Plan-এর পাশে দিনে একটা set, সহজ থেকে শুরু।`,
+            })}
+          </p>
+          <DeckList lang={lang} sets={sets} />
+        </section>
+      )}
 
       <section id="list" className="scroll-mt-4">
         <h2 className="text-2xl font-bold">{pick(lang, { en: "Find a word", bn: "শব্দ খুঁজুন" })}</h2>
@@ -186,10 +219,11 @@ export default async function WordsPage({ searchParams }: Props) {
 function Details({ lang, word }: { lang: Lang; word: FoundWord }) {
   const learning = word.reviewId !== null && word.dueOn !== null;
   const known = word.reviewId !== null && word.dueOn === null;
+  const set = word.setId ? readSet(word.setId) : null;
   return (
     <div className="mt-1">
       {word.sentence && (
-        <p lang="en" className="border-l-4 border-petrol pl-3">
+        <p lang="en" className="border-l-4 border-brand pl-3">
           {word.sentence}
         </p>
       )}
@@ -204,6 +238,7 @@ function Details({ lang, word }: { lang: Lang; word: FoundWord }) {
               }),
             known && pick(lang, { en: "known", bn: "জানা" }),
             word.reviewId === null && word.dayNo !== null && pick(lang, { en: `Day ${word.dayNo}`, bn: `দিন ${num("bn", word.dayNo)}` }),
+            word.reviewId === null && set && pick(lang, { en: `${set.deck.name.en}, set ${set.set}`, bn: `${set.deck.name.bn}, set ${num("bn", set.set)}` }),
           ]
             .filter(Boolean)
             .join(", ")}
@@ -226,6 +261,16 @@ function Details({ lang, word }: { lang: Lang; word: FoundWord }) {
           </form>
         )}
       </div>
+    </div>
+  );
+}
+
+function Count({ lang, colour, value, name }: { lang: Lang; colour: string; value: number; name: Text }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <span aria-hidden="true" className={`size-3 self-center rounded-sm ${colour}`} />
+      <dt className="order-2 text-soft">{pick(lang, name)}</dt>
+      <dd className="order-1 text-xl font-bold tabular-nums">{num(lang, value)}</dd>
     </div>
   );
 }

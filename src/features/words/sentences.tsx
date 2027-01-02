@@ -77,14 +77,14 @@ export function OwnSentences({ lang, words, next }: { lang: Lang; words: QuizWor
             </button>
           </div>
           {state === "failed" && (
-            <p role="alert" className="font-semibold text-brick">
+            <p role="alert" className="font-semibold text-wrong">
               {pick(lang, { en: "Not saved. Check your connection and try again.", bn: "Save হয়নি। Internet দেখে আবার চেষ্টা করুন।" })}
             </p>
           )}
         </form>
       )}
       {state === "saved" && (
-        <p role="status" className="font-semibold text-petrol">
+        <p role="status" className="font-semibold text-brand">
           {pick(lang, { en: "Saved. You find them beside each word.", bn: "Save হয়েছে। প্রতিটা শব্দের পাশে পাবেন।" })}
         </p>
       )}

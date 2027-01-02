@@ -99,7 +99,7 @@ export default async function AiPage() {
               <li key={provider} className="grid gap-1 py-4">
                 <h3 className="text-lg font-semibold">
                   {name}{" "}
-                  <span className={`font-normal ${models.length > 0 ? "text-petrol" : "text-soft"}`}>
+                  <span className={`font-normal ${models.length > 0 ? "text-brand" : "text-soft"}`}>
                     {models.length > 0
                       ? pick(lang, { en: "is set up", bn: "বসানো আছে" })
                       : pick(lang, { en: `has no key yet (${key})`, bn: `-এর key এখনও নেই (${key})` })}
@@ -143,7 +143,7 @@ export default async function AiPage() {
                     <th scope="row" className="py-2 pr-4 font-semibold">{row.model}</th>
                     <td className="py-2 pr-4 text-right tabular-nums">{num(lang, row.today)}</td>
                     <td className="py-2 pr-4 text-right tabular-nums">{num(lang, row.month)}</td>
-                    <td className={`py-2 ${row.last === 200 || row.last === STOPPED ? "" : "text-brick"}`}>
+                    <td className={`py-2 ${row.last === 200 || row.last === STOPPED ? "" : "text-wrong"}`}>
                       {pick(lang, LAST[String(row.last)] ?? { en: `Error ${row.last}`, bn: `Error ${row.last}` })}
                     </td>
                   </tr>
@@ -173,7 +173,7 @@ export default async function AiPage() {
           )}
         </p>
         {calibration && calibration.rules !== RULES && (
-          <p className="mt-2 font-semibold text-brick">
+          <p className="mt-2 font-semibold text-wrong">
             {pick(lang, {
               en: "The instructions to the AI have changed since then. Measure again.",
               bn: "এরপর AI-এর নির্দেশ বদলেছে। আবার মাপুন।",

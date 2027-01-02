@@ -258,10 +258,10 @@ function DaysChart({ lang, week, active }: { lang: Lang; week: Week; active: num
                 {day.minutes > 0 ? (
                   <>
                     <span className="text-[0.9375rem] tabular-nums">{num(lang, day.minutes)}</span>
-                    <span className="w-full max-w-12 rounded-t bg-petrol" style={{ height: `${Math.max(4, (day.minutes / most) * 80)}%` }} />
+                    <span className="w-full max-w-12 rounded-t bg-brand" style={{ height: `${Math.max(4, (day.minutes / most) * 80)}%` }} />
                   </>
                 ) : (
-                  <span className={`mb-1 size-2.5 rounded-full ${day.active ? "bg-petrol" : "border border-soft"}`} />
+                  <span className={`mb-1 size-2.5 rounded-full ${day.active ? "bg-brand" : "border border-soft"}`} />
                 )}
               </span>
               <span className="w-full border-t border-line pt-1 text-[0.9375rem]">{dayName(day.date, lang)}</span>

@@ -204,7 +204,7 @@ export function ReminderForm({
         </div>
       )}
       {here.state === "needs_home_screen" && (
-        <p className="border-l-4 border-marigold pl-4">
+        <p className="border-l-4 border-accent pl-4">
           <Bi
             lang={lang}
             text={{
@@ -215,7 +215,7 @@ export function ReminderForm({
         </p>
       )}
       {here.state === "blocked" && (
-        <p className="border-l-4 border-marigold pl-4">
+        <p className="border-l-4 border-accent pl-4">
           <Bi
             lang={lang}
             text={{
@@ -237,7 +237,7 @@ export function ReminderForm({
         </p>
       )}
 
-      <p role="status" className={said?.bad ? "font-semibold text-brick" : "text-soft empty:hidden"}>
+      <p role="status" className={said?.bad ? "font-semibold text-wrong" : "text-soft empty:hidden"}>
         {said && pick(lang, said.text)}
       </p>
 

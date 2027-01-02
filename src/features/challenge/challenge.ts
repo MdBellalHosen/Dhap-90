@@ -40,14 +40,11 @@ export function challengeOf(date: DateString, pool: Pool): Exercise[] {
   return [...grammar, ...together, ...other, ...slip].map((one, i) => ({ ...one, no: i + 1 }));
 }
 
-/** Days in a row up to today. Today may still be open without breaking the row. */
-export function streakOf(days: Iterable<DateString>, today: DateString): number {
-  const done = new Set(days);
-  let day = done.has(today) ? today : addDays(today, -1);
-  let count = 0;
-  while (done.has(day)) {
-    count += 1;
-    day = addDays(day, -1);
-  }
-  return count;
+/** What to aim for in seven days. A day off is part of the plan, and never brings the count back to nothing. */
+export const WEEK_GOAL = 5;
+
+/** On how many of the seven days up to today something was done. */
+export function daysOfWeek(days: Iterable<DateString>, today: DateString): number {
+  const from = addDays(today, -6);
+  return [...new Set(days)].filter((day) => day >= from && day <= today).length;
 }

@@ -162,7 +162,7 @@ export function SpeedReading({ lang, text }: { lang: Lang; text: Reading }) {
                 <span>
                   <span className="block">{question.question}</span>
                   <strong>{question.right}</strong>
-                  {answers[i] !== question.right && <span className="block text-brick">{answers[i]}</span>}
+                  {answers[i] !== question.right && <span className="block text-wrong">{answers[i]}</span>}
                 </span>
               </li>
             ))}

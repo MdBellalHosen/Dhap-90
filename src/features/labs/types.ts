@@ -71,3 +71,26 @@ export type LetterSet = { id: string; title: Text; about: Text; exercises: Exerc
 
 /** One paragraph to copy on the keyboard. */
 export type TypingText = { id: string; level: string; title: Text; text: string };
+
+/** Why an answer that was said is not the answer. */
+export const TRAP_REASONS = ["changed", "refused", "time", "other", "condition"] as const;
+export type TrapReason = (typeof TRAP_REASONS)[number];
+
+/** Short talks in which several answers are heard and one stays. */
+export type TrapSet = {
+  id: string;
+  level: string;
+  title: Text;
+  voices: [string, string];
+  talks: { question: string; stays: string; out: { text: string; reason: TrapReason }[]; /** Bangla */ why: string; lines: string[] }[];
+};
+
+/** A short text with statements that are true, false or not given, and the sentence that decides each. */
+export type ProofText = {
+  id: string;
+  level: string;
+  title: Text;
+  sentences: string[];
+  /** `at` is the sentence that proves it. For "not given" it is the nearest one. */
+  statements: { text: string; verdict: "T" | "F" | "N"; at: number; why: Text }[];
+};

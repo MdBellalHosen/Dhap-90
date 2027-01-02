@@ -95,7 +95,7 @@ export function RestoreForm({ lang, today }: { lang: Lang; today: string }) {
   if (state.at === "look") {
     const { summary } = state;
     return (
-      <div className="rounded-xl border-2 border-brick bg-sheet p-5">
+      <div className="rounded-xl border-2 border-wrong bg-sheet p-5">
         <h3 className="text-lg font-bold">
           {pick(lang, { en: `Backup of ${day(summary.made, "en")}`, bn: `${day(summary.made, "bn")}-এর backup` })}
         </h3>
@@ -138,7 +138,7 @@ export function RestoreForm({ lang, today }: { lang: Lang; today: string }) {
       </label>
       <p role="status" className="mt-2">
         {state.at === "busy" && pick(lang, { en: "Putting it back. Keep this page open...", bn: "ফেরত আনা হচ্ছে। পাতাটা খোলা রাখুন..." })}
-        {state.at === "start" && state.error && <span className="text-brick">{pick(lang, state.error)}</span>}
+        {state.at === "start" && state.error && <span className="text-wrong">{pick(lang, state.error)}</span>}
       </p>
     </div>
   );

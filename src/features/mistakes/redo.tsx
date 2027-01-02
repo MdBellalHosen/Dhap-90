@@ -115,7 +115,7 @@ export function Redo({ lang, question }: { lang: Lang; question: RedoQuestion })
             </div>
           )}
           {failed && (
-            <p role="alert" className="font-semibold text-brick">
+            <p role="alert" className="font-semibold text-wrong">
               {pick(lang, {
                 en: "The answer was not checked. Look at your connection and press the button again.",
                 bn: "উত্তর দেখা যায়নি। Internet দেখে বোতামটা আবার চাপুন।",
@@ -126,7 +126,7 @@ export function Redo({ lang, question }: { lang: Lang; question: RedoQuestion })
 
         {checked && (
           <div ref={result} tabIndex={-1} className="mt-5 grid gap-3 border-t border-line pt-5 outline-none">
-            <p className={`flex gap-2 text-xl font-bold ${checked.correct ? "text-petrol" : "text-brick"}`}>
+            <p className={`flex gap-2 text-xl font-bold ${checked.correct ? "text-correct" : "text-wrong"}`}>
               <Tick right={checked.correct} />
               {checked.correct ? pick(lang, { en: "Right", bn: "ঠিক" }) : pick(lang, REASONS[checked.reason ?? "wrong"])}
             </p>
@@ -139,7 +139,7 @@ export function Redo({ lang, question }: { lang: Lang; question: RedoQuestion })
               <Bi lang={lang} text={checked.explain} />
             </p>
             {!question.passage && (
-              <blockquote lang="en" className="border-l-4 border-petrol pl-4">
+              <blockquote lang="en" className="border-l-4 border-brand pl-4">
                 {checked.evidence}
               </blockquote>
             )}

@@ -9,7 +9,7 @@ import { TESTS } from "@content/index";
 import { LESSONS } from "@content/lessons/index";
 import { PROMPTS } from "@content/prompts/index";
 
-import { pausesIn } from "@/components/use-recorder";
+import { voiceIn } from "@/components/use-recorder";
 import { lessonShape, testShape, toLesson, toTest } from "@/features/chat/author-shapes";
 import { checkOverview } from "@/features/labs/overview";
 import { checkLesson } from "@/features/lessons/check";
@@ -122,11 +122,11 @@ describe("silences", () => {
   const talk = (seconds: number) => Array.from({ length: seconds * 20 }, (_, i) => (i % 3 === 0 ? 0.2 : 0.3));
   const quiet = (seconds: number) => Array.from({ length: seconds * 20 }, () => 0.002);
   it("counts only long ones, and not those before or after the speech", () => {
-    expect(pausesIn([...quiet(2), ...talk(3), ...quiet(1.5), ...talk(2), ...quiet(0.5), ...talk(2), ...quiet(3)], 20)).toBe(1);
+    expect(voiceIn([...quiet(2), ...talk(3), ...quiet(1.5), ...talk(2), ...quiet(0.5), ...talk(2), ...quiet(3)], 20).pauses).toBe(1);
   });
   it("counts nothing when nobody speaks", () => {
-    expect(pausesIn(quiet(10), 20)).toBe(0);
-    expect(pausesIn([], 20)).toBe(0);
+    expect(voiceIn(quiet(10), 20).pauses).toBe(0);
+    expect(voiceIn([], 20).pauses).toBe(0);
   });
 });
 
@@ -164,7 +164,7 @@ describe("the practice sets", () => {
     }
   });
   it("has whole pairs, talks and ideas", () => {
-    for (const set of SOUNDS) expect(new Set(set.pairs.flat()).size).toBe(16);
+    for (const set of SOUNDS) expect(new Set(set.pairs.flat()).size).toBe(set.pairs.length * 2);
     for (const word of STRESS) expect(word.parts.join(""), word.word).toBe(word.word);
     for (const talk of SHADOWING) expect(talk.lines).toHaveLength(6);
     for (const idea of IDEAS) {

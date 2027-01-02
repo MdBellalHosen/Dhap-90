@@ -2,8 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import type { Screen } from "@/features/mock/types";
+
 import type { AttemptState, ReceivedState } from "../api";
 import { clearLocal, newest, type Progress, readLocal, writeLocal } from "./progress";
+
+/** A wide window that is used with a finger is a tablet. */
+function screenNow(): Screen {
+  if (window.innerWidth < 768) return "phone";
+  return window.matchMedia("(pointer: coarse)").matches ? "tablet" : "computer";
+}
 
 const SAVE_EVERY = 30_000;
 const RETRY_EVERY = 5_000;
@@ -100,7 +108,11 @@ export function useSitting(id: number, first: ReceivedState, onDone: () => void)
   const begin = useCallback(async (): Promise<boolean> => {
     try {
       const asked = Date.now();
-      const response = await fetch(`/api/attempts/${id}/begin`, { method: "POST" });
+      const response = await fetch(`/api/attempts/${id}/begin`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ screen: screenNow() }),
+      });
       if (!response.ok) return false;
       const state = (await response.json()) as AttemptState;
       const offset = state.now - (asked + Date.now()) / 2;

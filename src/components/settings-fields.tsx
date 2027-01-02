@@ -79,14 +79,14 @@ function Choices({
       {options.map((option) => (
         <label
           key={option.value}
-          className="flex min-h-14 items-center gap-3 rounded-lg border border-line bg-sheet px-4 py-2 has-checked:border-petrol has-checked:bg-petrol-wash"
+          className="flex min-h-14 items-center gap-3 rounded-lg border border-line bg-sheet px-4 py-2 has-checked:border-brand has-checked:bg-brand-wash"
         >
           <input
             type="radio"
             name={name}
             value={option.value}
             defaultChecked={value === option.value}
-            className="size-5 shrink-0 accent-petrol"
+            className="size-5 shrink-0 accent-brand"
           />
           <span>
             <span className="font-semibold">{option.name}</span> <span className="text-soft">{option.detail}</span>

@@ -4,9 +4,9 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.8 |
+| Version | 3.0 |
 | তারিখ | 2 January 2027 |
-| অবস্থা | ৭টা phase-এরই code তৈরি। App live, আসল AI key বসানো। দুটো কাজ বাকি, যা Admin-কে করতে হবে: AI-এর score মেপে দেখা (Calibration), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
+| অবস্থা | ৮টা phase-এরই code তৈরি। App live, আসল AI key বসানো। দুটো কাজ বাকি, যা Admin-কে করতে হবে: AI-এর score মেপে দেখা (Calibration), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
 | Live link | https://dhap-90.vercel.app |
@@ -460,11 +460,22 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 - **Test mode:** একবারই বাজবে, pause নেই, শেষে ২ মিনিট check [6]। Audio ঘড়ির সাথে বাঁধা: page refresh করলে যেখানে থাকার কথা সেখান থেকেই চলে।
 - উত্তর ভুল হলে transcript-এর ঠিক যে লাইনে উত্তর ছিল সেটা highlight হবে এবং সেখান থেকে audio বাজবে।
 
+**Listening পাতা (Phase 8):** ৪০-এ কত পেয়েছেন আর লক্ষ্যের জন্য আর কত নম্বর, ১০টা নিয়ম, band ধরে চার ধাপ (কোথায় আটকায়, রোজ কী করবেন, কখন পরের ধাপে যাবেন), আর প্রতিটা প্রশ্নের ধরন paper-এর কত ভাগ ও তাতে আপনি কেমন। Exercise:
+- **কোনটা টিকল?** তিনটা উত্তর শোনা যায়, দুটো ফিরিয়ে নেওয়া হয়। কোনটা টিকল, আর বাকিগুলো কেন গেল। ৪টা set, ২৪টা কথোপকথন।
+- **ছোট শব্দ:** of, to, was, have: শুনে ফাঁকা পূরণ। Dictation আর Shadowing-এর ১৪টা recording থেকে, প্রতিবার অন্য শব্দ বাদ।
+- **আপনার হারানো মুহূর্ত:** নিজের ভুল উত্তরগুলোর ঠিক ওই সেকেন্ড আবার শোনা। সব শব্দ লিখতে পারলে সমস্যা কানে নয়, অর্থে।
+
 ### 7.2 Reading
 - Academic: ৩ passage, মোট 2,150-2,750 শব্দ, ৪০ প্রশ্ন, ৬০ মিনিট [7]।
 - General Training: Section 1 দৈনন্দিন ছোট text, Section 2 কর্মক্ষেত্র, Section 3 একটা লম্বা text। চারটা Full Test-এ 14, 13 ও 13টা প্রশ্ন, মোট 1,700-2,500 শব্দ। Section 3-এ বসে ওই test-এর Academic passage 2।
 - **প্রশ্নের ধরন (১১):** multiple choice; True/False/Not Given; Yes/No/Not Given; matching information; matching headings; matching features; matching sentence endings; sentence completion; summary/note/table/flow-chart completion; diagram label; short answer [7]।
 - প্রতিটা উত্তরের সাথে থাকবে: passage-এর প্রমাণ বাক্য, বাংলা ব্যাখ্যা, আর ভুল option কেন ভুল।
+
+**Reading পাতা (Phase 8):** Listening পাতার মতোই, ১২টা নিয়ম সহ। Exercise:
+- **প্রমাণ দিন:** True, False না Not Given, আর কোন sentence তা দেখায়। দুটোই ঠিক হলে তবে নম্বর। ৮টা লেখা, ৪৮টা statement।
+- **খুঁজে বের করুন:** ২৫ সেকেন্ডে একটা নাম, সংখ্যা বা key word, না পড়ে। ১২টা লেখা।
+- **পাঁচবার পড়া:** একই ছোট লেখা পাঁচবার, ঘড়ি ধরে। ছোট একটা গবেষণায় ১৩ সপ্তাহে নতুন লেখাতেও গতি বেড়েছে।
+- **একই অর্থ:** ৩০টা sentence, তিনটার কোনটা একই কথা বলে। **লম্বা sentence:** ১৬টা, কে, কী করে, আসলে কী বোঝায়।
 
 ### 7.3 Writing
 - T1: কমপক্ষে 150 শব্দ, প্রায় ২০ মিনিট। T2: কমপক্ষে 250 শব্দ, প্রায় ৪০ মিনিট। T2-এর ওজন T1-এর দ্বিগুণ [8]।
@@ -480,6 +491,12 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 - Browser-এর speech recognition ব্যবহার হয় না, কারণ support আংশিক [10]। Transcript আর score দুটোই আসে server-এ পাঠানো recording থেকে।
 - মাঝপথে page বন্ধ হলে বা internet গেলে interview একই জায়গা থেকে চলে; যে উত্তর upload হয়নি সেটা device-এ থাকে, পরে আবার পাঠায়।
 
+**Speaking-এর নিয়ম ও exercise (Phase 8):** ২০টা নিয়ম, ভুল আর ঠিক উদাহরণ সহ, band ধরে চার ধাপ। সব exercise phone-এর ভেতরেই মাপে, recording কোথাও পাঠায় না, AI লাগে না।
+- **তিন চক্কর:** একই cue card তিনবার, ২, দেড় আর ১ মিনিটে (বা ৪, ৩, ২)। তিনবারের থামা, সবচেয়ে লম্বা চুপ আর কণ্ঠ কত সময় ছিল পাশাপাশি। একা করা যায় এমন কাজের মধ্যে সাবলীলতার প্রমাণ এটারই সবচেয়ে ভালো, তবে গবেষণাগুলো ছোট। ৪, ৩, ২ মিনিটেরটাই পরীক্ষিত; ছোট রূপটা আমাদের নিজের।
+- **ঝটপট উত্তর:** ৬টা প্রশ্ন, দুই সেকেন্ডের মধ্যে শুরু, দশ সেকেন্ড বা বেশি। **না থেমে এক মিনিট:** দুই সেকেন্ডের বেশি চুপ নয়।
+- **শব্দটা না বলে বোঝান:** ৩০টা শব্দ, প্রতিটায় তিনটা নিষেধ শব্দ।
+- **Pronunciation:** ১৪ জোড়া ধ্বনি, এখন চার কণ্ঠে শুনে চেনা।
+
 **Examiner-এর সাথে কথা (Phase 7):** পূর্ণ interview-এর প্রশ্ন আগে থেকে ঠিক করা। এখানে AI উত্তর শুনে পরের প্রশ্ন বানায়।
 - বিষয় আসে নিজেদের Part 1 topic আর cue card-এর Part 3 থেকে, ৫ বা ৮টা প্রশ্ন। প্রথম প্রশ্ন আমাদের তালিকার; একই বিষয়ে আবার এলে অন্যটা।
 - প্রতিবার AI পায় এ পর্যন্ত কথাবার্তা (লেখা) আর নতুন উত্তরের recording। ফেরত দেয় কী শুনেছে, ছোট একটা নিরপেক্ষ প্রতিক্রিয়া, আর একটা প্রশ্ন দুই ভাষায়।
@@ -490,13 +507,21 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 
 ### 7.5 Vocabulary (English-বাংলা)
 - প্রতিটা শব্দে: অর্থ (বাংলা ও English), part of speech, British IPA, audio, উদাহরণ ও তার অনুবাদ, আর একসাথে বসা শব্দ।
-- ১,৪৪০টা শব্দ নিজেরা বাছা, প্রতি সপ্তাহের topic ধরে, A1 থেকে C1। কোনো list কপি করা হয়নি, অর্থ আর উদাহরণও নতুন লেখা। পরে তালিকা বাড়াতে NGSL (2,809) ও NAWL (960) দেখা যেতে পারে; site বলছে এগুলো Creative Commons [11]।
+- ৩,০৬০টা শব্দ নিজেরা বাছা। ১,৪৪০টা ৯০ দিনের plan-এ, প্রতি সপ্তাহের topic ধরে, A1 থেকে C1। আর ১,৬২০টা plan-এর বাইরে ২৭টা deck-এ (প্রতিটায় ৬০, তিনটা set)। কোনো শব্দ দুবার নেই, কোনো list কপি করা হয়নি, অর্থ আর উদাহরণও নতুন লেখা। এতে "ইংরেজির ৯০%" বা band 8 নিশ্চিত হয় না: ওই স্তরের পাঠক আরও অনেক শব্দ জানেন, তাই app রোজ পড়া আর শোনার কথাও বলে। পরে তালিকা বাড়াতে NGSL (2,809) ও NAWL (960) দেখা যেতে পারে; site বলছে এগুলো Creative Commons [11]।
 - IPA বানানো eSpeak NG দিয়ে, তারপর আরেকটা খোলা উচ্চারণ-তালিকার (misaki) সাথে মিলিয়ে ভুলগুলো ঠিক করা। Audio একই উচ্চারণ থেকে Kokoro-তে।
 - Oxford 3000/5000 ব্যবহার হবে না, কারণ পুনঃব্যবহারের অনুমতি নিশ্চিত নয়।
-- Review: 1, 3, 7, 14, 30, 60 দিন পর। ভুল হলে আবার দিন 1। সহজ নিয়মই যথেষ্ট, কারণ এক meta-analysis-এ সমান আর বাড়তে থাকা বিরতির ফল একই এসেছে [12]।
-- তিন ধরনের quiz: অর্থ বাছা, শূন্যস্থানে শব্দ লেখা (প্রথম অক্ষর দেওয়া থাকে), নিজের sentence লেখা।
+- Review: 1, 3, 7, 14, 30, 60 দিন পর। ভুল হলে কাল আবার, তারপর দুই ধাপ নিচ থেকে (Phase 8-এর আগে একেবারে শুরু থেকে হতো)। ১২০টার বেশি জমে গেলে app নতুন শব্দ থামাতে বলে। সহজ নিয়মই যথেষ্ট, কারণ এক meta-analysis-এ সমান আর বাড়তে থাকা বিরতির ফল একই এসেছে [12]।
+- চার ধরনের quiz: শুনে অর্থ বলা, অর্থ বাছা, শূন্যস্থানে শব্দ লেখা (প্রথম অক্ষর দেওয়া থাকে), নিজের sentence লেখা।
+- **আগে যাচাই:** একটা set শেখার আগে নিজেকে যাচাই করা যায়; যেগুলো পারেন সেগুলো বাদ যায়।
+- **Word Radio:** শব্দ, দুই সেকেন্ড সময়, অর্থ, আবার শব্দ, কিছু না চেপে। Phone-এ বাংলা কণ্ঠ থাকলে অর্থটাও বলে।
 - আগে থেকে জানা শব্দে চিহ্ন দিলে সেটা এক মাস পর একবারই আসে। ৬০ দিনের ধাপ পার হলে শব্দটা "জানা"।
 - খোঁজা, filter, নিজের শব্দ যোগ, CSV import/export।
+
+### 7.6 Grammar (Phase 8)
+- আলাদা পাতা, ৯৬টা lesson ছয় level-এ (A1 থেকে C2)। এর ৭২টা plan-এ, ২৪টা শুধু এখানে: future perfect, inversion, cleft sentence, participle clause, কথার grammar ইত্যাদি।
+- **Level check:** প্রতি level-এ ৮টা প্রশ্ন, B1 থেকে শুরু। ৭০% পেলে ওপরে, না পেলে নিচে। প্রতিবার অন্য প্রশ্ন।
+- বাংলাভাষীদের ১০টা বড় ভুল, irregular verb ও word family-র practice, আর এক পাতায় সব tense, preposition, article ও linker।
+- Band 8 কঠিন grammar চায় না, চায় বেশির ভাগ sentence-এ ভুল না থাকুক। তাই মাপা হয় কতটা নির্ভুল, কতটা কঠিন তা নয়।
 
 ---
 
@@ -504,6 +529,7 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 
 ### 8.1 দেওয়ার ধরন
 - **Full Mock:** Listening → Reading → Writing → Speaking, প্রায় ২ ঘণ্টা ৪৫ মিনিট।
+- **Mock Test পাতা (Phase 8):** আসল পরীক্ষার ক্রমে Listening, Reading, Writing একটানা, তারপর Speaking, যা এক সপ্তাহের মধ্যে অন্য দিনেও দেওয়া যায়। শুরুর আগে তৈরি হওয়ার তালিকা। প্রতিটা paper জমা দিলেই score দেখায়, তারপর পরেরটা।
 - **আলাদা part:** চারটার যেকোনো একটা আলাদা করে দেওয়া যাবে। চারটা শেষ হলে overall band আসবে।
 - **Express (২৫ মিনিট) ও Mini (৫০ মিনিট):** ব্যস্ত দিনের জন্য, একটা করে। British Council-ও এই দুই মাপের mock দেয় [38]। ৪০টার কম প্রশ্ন বলে এতে band নয়, কতটা ঠিক সেটা দেখায়।
   - Express: Listening Part 1 আর Reading-এর একটা সহজ passage।
@@ -523,6 +549,10 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 | Timer | সবসময় দেখা যাবে | [16] |
 | Text size, রং, volume | বদলানো যাবে | [16] |
 | Help | Instruction | [15] |
+| ১০ ও ৫ মিনিটের সতর্কতা | Reading ও Writing-এ পর্দাজুড়ে একটা লাইন, ৮ সেকেন্ড | [15] |
+| Hide | পর্দা ঢেকে রাখা, ঘড়ি চলতে থাকে। Computer-এ | [15] |
+| কালোতে হলুদ লেখা | চোখের আরামের জন্য তৃতীয় রং | [16] |
+| Copy, paste | Writing test-এ শুধু নিজের লেখা থেকে। বাইরের লেখা paste হয় না | design |
 | Flag, word count | আমাদের যোগ করা, আসল test-এ আছে কিনা নিশ্চিত করা হয়নি | design |
 
 ```
@@ -546,7 +576,8 @@ L = Listening, R = Reading, W = Writing, S = Speaking, T1/T2 = Writing Task 1/2,
 - সময় শেষ হলে নিজে থেকে submit। Internet না থাকলে উত্তর device-এ থাকে, সংযোগ ফিরলে নিজে থেকে জমা হয়।
 - একই test দুই tab-এ খুললে পুরোনো tab নতুন উত্তর মুছতে পারবে না।
 - **পরীক্ষার সময় বাংলা অনুবাদ ও chat বন্ধ।** Submit-এর পর দুটোই খুলবে।
-- Listening audio আগে পুরো load হবে, তারপর শুরু।
+- Listening audio আগে পুরো load হবে, তারপর শুরু। পরীক্ষা চলাকালে phone-এর পর্দা নিজে নিভে যায় না, যদি browser সেটা করতে দেয়।
+- কোন যন্ত্রে দেওয়া (phone, tablet, computer) তা ফলের সাথে থাকে। Phone-এ শুরু করলে আগেই বলে দেয়: আসল পরীক্ষা computer-এ, শেষ দুটো mock laptop-এ দিন।
 
 ### 8.4 উত্তর মেলানো
 Cambridge বইয়ের "Marking the practice tests" অংশের নিয়ম [41] অনুযায়ী:
@@ -575,28 +606,36 @@ Submit করলেই Listening ও Reading-এর raw score আর band। Wri
 - প্রতি part-এ লাগা সময়
 - আগের mock-এর সাথে তুলনা
 - পরের ৭ দিনে কী করা উচিত, তিনটা কাজ
+- **দ্বিতীয় চেষ্টা (Phase 8):** উত্তর দেখার আগে শুধু হারানো প্রশ্নগুলো, ঘড়ি ছাড়া। ঠিক হলে নম্বর গেছে সময় বা মনোযোগে, আবার ভুল হলে জিনিসটা শেখা বাকি। Score বদলায় না।
+- **কেন গেল:** প্রতিটা ভুলে এক চাপে কারণ: শব্দ জানতাম না, ফাঁদ, প্রশ্ন ভুল বুঝেছি, জায়গা পাইনি, সময় ছিল না।
+
+### 8.6 Mock-এর এক পাতার report (Phase 8)
+এই ক্রমে: overall ও চার paper, লক্ষ্যের জন্য আর কত নম্বর; আগে কী ঠিক করবেন; Listening ও Reading-এর নম্বর কোথায় গেল (বানান বা s, ফাঁকা, দ্বিতীয়বারে ঠিক, শেখা বাকি) ও দুর্বল তিন ধরন; Writing ও Speaking-এর criterion।
+- **কোনটা আগে, সেটা code ঠিক করে:** প্রতি ধরনে হারানো নম্বর আর প্রতি criterion-এ লক্ষ্য থেকে দূরত্ব মিলিয়ে, এক skill থেকে দুটোর বেশি নয়।
+- **AI শুধু বুঝিয়ে বলে:** গোনা সংখ্যাগুলো পায়, উত্তরগুলো নয়। ফেরত দেয় দুই বাক্যের সারাংশ, কী ভালো, আর তিনটা কাজ: app-এর কোন পাতায়, কীভাবে, কতবার। পাতা বাছতে হয় আমাদের তালিকা থেকে; অন্য নাম, একই পাতা দুবার বা বাংলা ছাড়া উত্তর app মানে না। Band বাড়ার কথা দেওয়া নিষেধ।
+- পরে কোনো paper বদলালে পরামর্শ নতুন করে লেখা হয়। AI না চললে code-এর তালিকাটাই থাকে।
 
 ---
 
 ## 9. Scoring
 
 ### 9.1 Raw থেকে band
-ielts.org শুধু কয়েকটা গড় মান প্রকাশ করে এবং বলে সীমা test ভেদে একটু বদলায় [17]। নিচের পূর্ণ table আনুমানিক [18][19]। এটা database-এ থাকবে যাতে বদলানো যায়, আর ফলের পাশে "estimated band" লেখা থাকবে।
+ielts.org শুধু কয়েকটা গড় মান প্রকাশ করে এবং বলে সীমা test ভেদে একটু বদলায় [17]। নিচের পূর্ণ table আনুমানিক। Phase 8 থেকে Listening ও Academic Reading-এর সীমা IDP-র প্রকাশ করা table মেনে [19][52]; আগে 7.5, 6.5, 5.5 আর 4-এ এক-দুই নম্বর আলাদা ছিল। পুরোনো ফলও নতুন সীমায় মেলানো হয়েছে, হাতে বদলানো সীমা বাদে। এটা database-এ থাকবে যাতে বদলানো যায়, আর ফলের পাশে "estimated band" লেখা থাকবে।
 
 | Band | Listening | Academic Reading | GT Reading |
 |---|---|---|---|
 | 9 | 39-40 | 39-40 | 40 |
 | 8.5 | 37-38 | 37-38 | 39 |
 | 8 | 35-36 | 35-36 | 37-38 |
-| 7.5 | 33-34 | 33-34 | 36 |
-| 7 | 30-32 | 30-32 | 34-35 |
-| 6.5 | 27-29 | 27-29 | 32-33 |
-| 6 | 23-26 | 23-26 | 30-31 |
-| 5.5 | 20-22 | 19-22 | 27-29 |
-| 5 | 16-19 | 15-18 | 23-26 |
+| 7.5 | 32-34 | 32-34 | 36 |
+| 7 | 30-31 | 30-31 | 34-35 |
+| 6.5 | 26-29 | 26-29 | 32-33 |
+| 6 | 23-25 | 23-25 | 30-31 |
+| 5.5 | 18-22 | 18-22 | 27-29 |
+| 5 | 16-17 | 15-17 | 23-26 |
 | 4.5 | 13-15 | 13-14 | 19-22 |
-| 4 | 10-12 | 10-12 | 15-18 |
-| 3.5 | 8-9 | 8-9 | 12-14 |
+| 4 | 11-12 | 11-12 | 15-18 |
+| 3.5 | 8-10 | 8-10 | 12-14 |
 | 3 | 6-7 | 6-7 | 9-11 |
 | 2.5 | 4-5 | 4-5 | 6-8 |
 
@@ -632,7 +671,7 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 2. মোট band হিসাব করে code, AI নয়।
 3. শব্দসংখ্যা code গোনে। কম হলে AI-কে জানানো হয়।
 4. প্রমাণ হিসেবে দেওয়া বাক্য লেখায় সত্যিই আছে কিনা code মিলিয়ে দেখে; না থাকলে বাদ দেয়।
-5. ফল range হিসেবে দেখায় (হিসাবের band থেকে আধা band নিচে ও ওপরে), "AI estimate" লেখা সহ।
+5. ফল range হিসেবে দেখায় (হিসাবের band থেকে আধা band নিচে ও ওপরে; 7 বা বেশি হলে ওপরে এক band, কারণ ভালো লেখায় AI প্রায়ই কম দেয়), "AI estimate" লেখা সহ।
 6. Pronunciation শুধু তখনই score পায় যখন AI audio শুনেছে। শুধু transcript থাকলে "score করা যায়নি", আর band হয় বাকি তিনটা থেকে।
 7. Lesson-এর ছোট লেখা আর বলায় band নেই, শুধু কী ভালো, কী ঠিক করবেন।
 
@@ -692,7 +731,7 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 
 ---
 
-## 11. অতিরিক্ত ৩৪টা section
+## 11. অতিরিক্ত ৪৭টা section
 
 | # | Section | কাজ | Phase |
 |---|---|---|---|
@@ -705,10 +744,10 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 7 | Dictation Lab | শুনে লেখা, শব্দে শব্দে মেলানো। ৮টা set, A1 থেকে C1 | 3, তৈরি |
 | 8 | Spelling and Numbers | নাম, নম্বর, তারিখ, বানান। ৬টা set, Dictation পাতায় | 3, তৈরি |
 | 9 | Shadowing | শুনে সাথে সাথে বলা, recording তুলনা। এখন ৬টা talk, বাক্য ধরে বা একটানা | 4, তৈরি |
-| 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress। এখন ৬টা ধ্বনির জোড়া শুনে চেনা, ১৬টা শব্দের stress, নিজের উচ্চারণ record করে তুলনা | 4, তৈরি |
+| 10 | Pronunciation Lab | f/p, v/b, z/j, th, s/sh, শব্দের stress। এখন ১৪টা ধ্বনির জোড়া শুনে চেনা, চার কণ্ঠে, ১৬টা শব্দের stress, নিজের উচ্চারণ record করে তুলনা | 4, তৈরি |
 | 11 | Speaking Examiner | Computer-এর examiner-এর সাথে পূর্ণ interview। প্রশ্নগুলো আগে record করা, উত্তর শুনে নতুন প্রশ্ন বানায় না | 4, তৈরি |
 | 12 | Cue Card Bank | P2 card, P3 প্রশ্ন সহ। এখন ৪০টা card, প্রতিটার P3 সহ, আর ৩৮টা Part 1 topic | 4 ও 7, তৈরি |
-| 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল। ৬টা লেখা, A2 থেকে C1 | 3, তৈরি |
+| 13 | Speed Reading | মিনিটে কত শব্দ ও কতটা বোঝা গেল। ১২টা লেখা, A2 থেকে C1 | 3 ও 8, তৈরি |
 | 14 | Paraphrase Trainer | একই কথা অন্যভাবে। এখন ৪টা set, ৩০টা প্রশ্ন | 4, তৈরি |
 | 15 | Collocation Bank | একসাথে বসা শব্দ, ১২টা topic-এ ১৪৪টা | 3, তৈরি |
 | 16 | Chart Lab | T1-এর chart, map, process দেখে overview লেখা। এখন ২৬টা chart, table, process ও map | 4, তৈরি |
@@ -723,13 +762,26 @@ const writing = (t1: number, t2: number) => toHalfBand((t1 + 2 * t2) / 3);
 | 25 | Free Resources | অফিসিয়াল practice page-এর link, আর Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা | 5, তৈরি |
 | 26 | Bangla to English Writer | আগে বাংলায় ভাবনা লেখা, তারপর ধাপে ধাপে English sentence। এখন ৩টা set, ২৪টা sentence, আর নিজের ভাবনা থেকে | 4, তৈরি |
 | 27 | Mock Vocabulary | Result-এর passage বা transcript থেকে বাছা শব্দ নিজের তালিকায়, কোন test থেকে এসেছে তা সহ | 3, তৈরি |
-| 28 | Daily Challenge | দিনে ৫টা নতুন প্রশ্ন, প্রায় ৫ মিনিট, আর টানা কত দিন হলো | 5, তৈরি |
+| 28 | Daily Challenge | দিনে ৫টা নতুন প্রশ্ন, প্রায় ৫ মিনিট। গোনা হয় গত ৭ দিনের কত দিন, লক্ষ্য ৫; এক দিন বাদ গেলে হিসাব শূন্য হয় না | 5 ও 8, তৈরি |
 | 29 | Readiness Meter | পরীক্ষা দেওয়ার মতো তৈরি কিনা, শেষ ৩ test থেকে | 2, তৈরি |
 | 30 | AI Tutor | যেকোনো প্রশ্নের পাশে "এটা বোঝাও" বোতাম | 4, তৈরি |
 | 31 | Examiner-এর সাথে কথা | AI উত্তর শুনে তার থেকেই পরের প্রশ্ন করে, শেষে feedback (অংশ 7.4) | 7, তৈরি |
 | 32 | সাপ্তাহিক রিপোর্ট | শেষ সাত দিন, আগের সপ্তাহের সাথে তুলনা, দুর্বল ধরন, এবার কী করবেন | 7, তৈরি |
 | 33 | Reminder | Phone বা computer-এ দিনে এক বা দুবার, কাজ বাকি থাকলে; শুক্রবার রিপোর্টের খবর; না চললে calendar file | 7, তৈরি |
 | 34 | Band 7 থেকে 8 | ১২টা lesson, প্রতি skill-এ তিনটা, Lessons পাতায়। Plan-এর বাইরে: ওই skill-এ 6.5 বা বেশি এলে খুলবেন | 7, তৈরি |
+| 35 | প্রমাণ দিন | TFNG, আর কোন sentence তা দেখায় (7.2) | 8, তৈরি |
+| 36 | খুঁজে বের করুন | না পড়ে নাম, সংখ্যা বা শব্দ খোঁজা (7.2) | 8, তৈরি |
+| 37 | পাঁচবার পড়া | একই লেখা পাঁচবার, গতির জন্য (7.2) | 8, তৈরি |
+| 38 | একই অর্থ ও লম্বা sentence | Paraphrase চেনা, আর বড় sentence ভাঙা (7.2) | 8, তৈরি |
+| 39 | কোনটা টিকল? | উত্তর বদলানোর ফাঁদ (7.1) | 8, তৈরি |
+| 40 | ছোট শব্দ | দ্রুত কথায় of, to, was ধরা (7.1) | 8, তৈরি |
+| 41 | আপনার হারানো মুহূর্ত | নিজের ভুলের ঠিক ওই সেকেন্ড (7.1) | 8, তৈরি |
+| 42 | তিন চক্কর | একই বিষয় তিনবার, কম সময়ে (7.4) | 8, তৈরি |
+| 43 | ঝটপট উত্তর ও না থেমে এক মিনিট | দ্রুত শুরু, কম চুপ (7.4) | 8, তৈরি |
+| 44 | শব্দটা না বলে বোঝান | শব্দ মনে না এলে কী করবেন (7.4) | 8, তৈরি |
+| 45 | Grammar level check | ১০ মিনিটে A1 থেকে C2-এর কোথায় (7.6) | 8, তৈরি |
+| 46 | Word Radio | হাত না লাগিয়ে শব্দ শোনা (7.5) | 8, তৈরি |
+| 47 | দ্বিতীয় চেষ্টা | হারানো প্রশ্ন ঘড়ি ছাড়া আবার (8.5) | 8, তৈরি |
 
 **Admin tools (আলাদা, সব তৈরি):** AI Calibrate, AI Usage ও Change Log, Settings, Backup (Settings-এর ভেতরে), আর Content Manager। Content Manager-এ দেখা যায় app-এ কী কত আছে, নিজের বানানো lesson ও test (সরিয়ে রাখা, ফেরানো), আর কী কী বদলানো হয়েছে (আগের মতো করা, "এটাও ঠিক" বলা উত্তর ফিরিয়ে নেওয়া)। নতুন কিছু বানানো হয় chat থেকে।
 
@@ -763,29 +815,35 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
                           [6.0-6.5]       ^ target 8.0
 ```
 
+Phase 8-এ দ্বিতীয় চেনা চিহ্ন যোগ হয়েছে: **৯০ দিনের কাপড়।** Today-র ওপরে নীল জমিনে একটা তাঁতের ফালি। এক দিন শেষ হলে একটা নকশা বোনা হয়, তারা মানে test-এর দিন, সোনালি মানে আজ। বোতাম আর বাছাইয়ের ঘরের কোণেও সেই ধাপকাটা নকশা। বাকি সব সাদামাটা।
+
 ### রং
 
-| নাম | Hex | ব্যবহার |
-|---|---|---|
-| Mist | `#F1F5F8` | পেছনের রং |
-| Sheet | `#FFFFFF` | পড়া ও লেখার জায়গা |
-| Ink | `#17324D` | লেখা |
-| Petrol | `#0A6070` | প্রধান বোতাম, link, চালু অবস্থা |
-| Marigold | `#F2B01E` | শুধু লক্ষ্যের দাগ ও আজকের দিন |
-| Brick | `#B23A3A` | ভুল উত্তর, সময় শেষের সতর্কতা |
+| নাম (code-এ) | হালকা | গাঢ় | ব্যবহার |
+|---|---|---|---|
+| `ground` | `#F4F7FC` | `#0B1428` | পেছনের রং |
+| `sheet` | `#FFFFFF` | `#142039` | পড়া ও লেখার জায়গা |
+| `ink` | `#10203F` | `#E6EDFA` | লেখা |
+| `brand` | `#1B4DB1` | `#8DB4FF` | বোতাম, link, চালু অবস্থা: school-এর নীল |
+| `accent` | `#FFB81C` | `#FFB81C` | আজকের দিন, লক্ষ্য, সতর্কতা: সোনালি |
+| `cloth` | `#12306F` | `#12306F` | ৯০ দিনের কাপড়, mock-এর শুরু |
+| `correct` | `#187238` | `#6FD08C` | ঠিক উত্তর |
+| `wrong` | `#BE1E37` | `#FF8FA0` | ভুল উত্তর, সময় শেষের সতর্কতা |
 
-- Dark mode: পেছনে `#10212F`, sheet `#182E40`, লেখা `#E4EDF3`। এখানে Petrol-এর বদলে `#5CC0CF` আর Brick-এর বদলে `#F2938F`, কারণ মূল রং দুটো গাঢ় পেছনে পড়া যায় না।
-- Marigold-এর ওপর লেখা সবসময় Ink, সাদা নয়।
+- তৃতীয় রং **কালোতে হলুদ**, পরীক্ষার computer-এর মতো: Settings-এ বা test-এর **Aa** থেকে।
+- Accent-এর ওপর লেখা সবসময় গাঢ়, সাদা নয়। লেখার সব রঙের contrast 4.5:1 বা বেশি।
 - ঠিক/ভুল শুধু রং দিয়ে নয়, icon ও লেখা দিয়েও বোঝাবে।
 
 ### Font
 - **Anek Latin + Anek Bangla:** একই পরিবারের দুই লিপি, তাই English ও বাংলা পাশাপাশি সমান ওজনের লাগে। Interface ও শিরোনামে।
+- **Anek-এর চওড়া রূপ:** বড় শিরোনাম ও score-এ, দুই লিপিতেই (repo-তে রাখা ছোট font file, licence OFL)।
 - **Literata:** শুধু লম্বা passage ও model answer-এ।
 - Body 17px, বাংলা line-height 1.7, English 1.55। লাইনের দৈর্ঘ্য সর্বোচ্চ ৭২ অক্ষর।
 
 ### Layout
 - Home মানে **Today**। প্রথমেই আজকের কাজ, পরিসংখ্যান নয়।
-- বাম পাশে menu: Today, Lessons, Words, Tests, Writing, Speaking, Plan, Mistakes, Practice, Progress, Bands and target, Book scores, Exam day, Free resources, AI and changes, Content, Settings। Phone-এ নিচে পাঁচটা tab: Today, Lessons, Words, Tests, More।
+- বাম পাশে menu, ভাগ করা: দিন (Today, Plan), Skills (Listening, Reading, Writing, Speaking, Grammar, Words), Tests (Mock Test, All tests, Mistakes), Study, You, Help, App। Phone-এ নিচে পাঁচটা tab: Today, Skills, Words, Mock, More।
+- Phone আগে: 320 pixel থেকে সব পাতা পাশে না সরিয়ে দেখা যায়, আঙুলের জন্য প্রশ্নের নম্বর 44 pixel, test-এ নম্বরের সারি আর Submit আলাদা লাইনে।
 - Today-র প্রতিটা কাজে সরাসরি link: lesson, শব্দ, review বা drill। একটা শেষ হলে বোতাম পরেরটায় নিয়ে যায়।
 - সব কিছু বাম দিকে align। একই মাপের card-এর সারি নয়; কাজগুলো একটা তালিকা, যার উচ্চতা সময়ের অনুপাতে।
 
@@ -873,22 +931,23 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | `modules` | no, title_en, title_bn, exit_en, exit_bn |
 | `lessons` | id, day_no, kind, week, module_no, level, title_en, title_bn, tasks (plan-এর ৯০ দিন) |
 | `study_lessons` | id (`g-01`, `d01-main`, `m0-01`), kind (`intro`, `grammar`, `skill`, Band 7 থেকে 8-এর `advanced`, chat-এ বানানো `own`), position, day_no, slot, exam (শুধু এক version-এর হলে), title_en, title_bn, minutes, body (নিয়ম, উদাহরণ, প্রশ্ন, উত্তর, নমুনা), edited, user_id, archived_at |
-| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`, `paraphrase`, `bangla`, `sounds`, `shadowing`, `chart`, `tone`, `typing`, `challenge`, `talk`), key, score, total, speed, done_on |
+| `practice_results` | id, user_id, kind (`lesson`, `dictation`, `numbers`, `speed`, `collocations`, `slips`, `paraphrase`, `bangla`, `sounds`, `shadowing`, `chart`, `tone`, `typing`, `challenge`, `talk`, আর Phase 8-এর `grammar_check`, `verbs`, `families`, `prove`, `find`, `five`, `same`, `unpack`, `small`, `traps`, `ear`, `laps`, `minute`, `quick`, `describe`), key, score, total, speed, done_on |
 | `plan_days` | id, user_id, lesson_id, day_no, date, tasks_done, completed_at |
 | `tests` | id, kind (`full`, `weekly`, `short`, `placement`, `drill`, একক task-এর `bank`), position, title_en, title_bn, writing, writing_general, speaking (prompt-এর id), user_id, archived_at |
 | `prompts` | id, skill, part, position, form, topic, title_en, title_bn, body (প্রশ্ন, chart, নমুনা উত্তর), audio |
 | `test_sections` | id, test_id, position, exam (শুধু এক version-এর হলে), skill, part_no, title, passage (দুই ভাষা), audio, audio_seconds, speakers, script, starts |
 | `question_groups` | id, section_id, position, type, instruction, word_limit, title, layout, options |
 | `questions` | id, group_id, number, prompt, options, accepted, extra_accepted, evidence, explain (দুই ভাষা) |
-| `attempts` | id, user_id, test_id, paper, mode, exam, parts, prompts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band |
-| `answers` | id, attempt_id, question_id, value, correct, reason (`blank`, `spelling`, `plural`, `too_long`, `wrong`) |
+| `mock_runs` | id, user_id, test_id, started_at, advice (AI-এর পরামর্শ, দুই ভাষা), advice_for (কোন ফল থেকে বানানো) |
+| `attempts` | id, user_id, test_id, paper, mode, exam, parts, prompts, started_at, deadline_at, submitted_at, responses, revision, part_seconds, raw, max, band, run_id (কোন mock-এর), screen (`phone`, `tablet`, `computer`) |
+| `answers` | id, attempt_id, question_id, value, correct, reason (`blank`, `spelling`, `plural`, `too_long`, `wrong`), second ও second_right (দ্বিতীয় চেষ্টা), cause (নিজের বলা কারণ) |
 | `submissions` | id, user_id, skill, lesson_id, attempt_id, prompt_id, version_of, text, word_count, state, problem, state_at |
 | `recordings` | id, user_id, attempt_id, lesson_id, no, part, question, mime, seconds, pauses, size, data (sound), transcript |
 | `ai_scores` | id, submission_id, provider, model, rules, criteria, average, offset, feedback (দুই ভাষা), fluency |
 | `calibration_essays` | id, user_id, part, question, text, known, given, model, rules |
 | `ai_calls` | id, at, purpose, provider, model, status, ms, tokens_in, tokens_out (কোনো লেখা থাকে না) |
 | `band_tables` | id, paper, raw_min, raw_max, band |
-| `words` | id, user_id (নিজের শব্দ হলে), en, pos, bn, meaning, example, example_bn, goes_with, ipa, day_no, audio, clip, source |
+| `words` | id, user_id (নিজের শব্দ হলে), en, pos, bn, meaning, example, example_bn, goes_with, ipa, day_no বা set_id (plan-এর দিন, বা deck-এর set), audio, clip, source |
 | `word_reviews` | id, user_id, word_id, step, due_on, right, wrong, sentence |
 | `mistakes` | id, user_id, question_id, exercise_key (lesson-এর প্রশ্ন হলে), skill, last_value, reason, note, right_answer, step, due_on, times_wrong, fixed_at |
 | `book_scores` | id, user_id, book, test_no, skill, raw, band, taken_on |
@@ -969,7 +1028,7 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 |---|---|---|
 | Module 0 lesson | 10 | 10 |
 | প্রশ্নের ধরনের কৌশল lesson | 16 | 16 |
-| Grammar lesson | 72 | 72 |
+| Grammar lesson | 72 | 96 |
 | Skill lesson | 68 | 144 |
 | শব্দ | 1,440 | 3,769 |
 | Placement test | 1 | 2 |
@@ -985,7 +1044,7 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 
 | Content | আছে | শুরুর লক্ষ্যের হিসাবে |
 |---|---|---|
-| Module 0, Grammar, শব্দ | ১০টা lesson আর quiz, ৭২টা, ১,৪৪০টা | পূরণ |
+| Module 0, Grammar, শব্দ | ১০টা lesson আর quiz, ৯৬টা, ৩,০৬০টা | পূরণ, শব্দ লক্ষ্যের দ্বিগুণের বেশি |
 | Skill lesson | ৭৭টা: সপ্তাহ ১-এর চার skill, সপ্তাহ ২ থেকে ১০-এর প্রতিটা Writing ও Speaking, GT চিঠির ৯টা | পূরণ। সপ্তাহ ১১-১২ মূলত ঘড়ি ধরে লেখা আর বলা, app-এর প্রশ্ন দিয়েই হয় |
 | Writing prompt | ৮১টা (Academic T1 ২৬, GT চিঠি ২৪, T2 ৩১) | পূরণ |
 | Speaking | ৪০টা cue card (P3 সহ), ৩৮টা P1 topic | পূরণ |
@@ -993,10 +1052,12 @@ family|n|পরিবার|parents, children and relatives|My family lives in a
 | Band 7 থেকে 8-এর lesson | ১২টা | পরে যোগ করা |
 | Weekly Test | ৯টা, চার skill | পূরণ |
 | ছোট mock | Express ১টা, Mini ১টা | |
-| Practice set | ৪২টা drill (১৮টা Listening, ২৪টা Reading), Dictation ও Numbers ১৪টা, Speed Reading ৬টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ৬টা, Shadowing ৬টা, Typing ৬টা, চিঠির practice ৩টা, Idea Bank ১২টা topic | পূরণ: Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৫৪টা। চাইলে chat থেকে নিজেও বানানো যায় |
+| Practice set | ৪২টা drill (১৮টা Listening, ২৪টা Reading), Dictation ও Numbers ১৪টা, Speed Reading ১২টা, collocation ১৪৪টা, Paraphrase ৪টা, বাংলা থেকে English ৩টা, ধ্বনির জোড়া ১৪টা, কোনটা টিকল ৪টা, প্রমাণ দিন ৮টা, Shadowing ৬টা, Typing ৬টা, চিঠির practice ৩টা, Idea Bank ১২টা topic | পূরণ: Listening ও Reading মিলিয়ে ৪৮টা set-এর লক্ষ্যে ৫৪টা। চাইলে chat থেকে নিজেও বানানো যায় |
 | Placement test | ১টা | পূরণ |
 
 সব মিলিয়ে ৬২টা test ও drill, ১,৪০০টা প্রশ্ন। এর ১৬০টা General Training-এর। বাকি ১,২৪০টা Academic বা দুই version-এরই।
+
+Phase 8-এর ১,৬২০টা শব্দ, ২৪টা grammar lesson আর exercise-গুলোও AI-এর লেখা। Program মিলিয়েছে: শব্দ দুবার নেই, উদাহরণে শব্দটা আছে, প্রতিটা প্রশ্নের উত্তর option-এ আছে, প্রমাণের sentence লেখায় আছে। **কোনটা টিকল?**-র চারটা recording speech-to-text দিয়ে শুনে লেখার সাথে মেলানো হয়েছে। নতুন শব্দগুলোর audio আলাদা করে শোনা হয়নি।
 
 Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার চেয়ে সহজ আর ছোট (Listening ২০, Reading ১৩ প্রশ্ন), কারণ সেটা প্রথম সপ্তাহের পড়া দেখে।
 
@@ -1023,6 +1084,7 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | 5. পূর্ণতা (তৈরি) | বাকি ৫টা section, Content Manager, GT mode, Express ও Mini mock, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | তখনকার ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
 | 6. মজবুত করা (তৈরি) | ২৪টা নতুন Listening ও Reading drill, AI key পরীক্ষা, শিক্ষকের যাচাইয়ের sheet, test-গুলো নতুন করে মেলানো | প্রতিটা প্রশ্নের ধরনে অন্তত দুটো drill, ভুল key-র কারণ app নিজে বলে, যেকোনো test কাগজে যাচাই করানো যায় |
 | 7. চর্চা ধরে রাখা (তৈরি) | Examiner-এর সাথে কথা, reminder, সাপ্তাহিক রিপোর্ট, Band 7 থেকে 8-এর ১২টা lesson, Full Test 5, 6, 7, 8 | AI উত্তর থেকে পরের প্রশ্ন করে, phone-এ সময়মতো message আসে, রিপোর্ট বলে দেয় এবার কী করবেন, আটটা Full Mock দেওয়া যায় |
+| 8. Band 8-এর জন্য (তৈরি) | Reading, Listening ও Grammar-এর নিজের পাতা, Speaking-এর নিয়ম ও exercise, Mock Test পাতা ও এক পাতার report, ১,৬২০টা নতুন শব্দ, ২৪টা grammar lesson, নতুন theme, phone-এর menu | চার skill-এর প্রতিটায় "এখন কোথায়, কী করব" দেখা যায়, পুরো mock এক টানে দিয়ে সাথে সাথে score আর তিনটা পরামর্শ আসে, সব পাতা 320 pixel-এ ঠিক থাকে |
 
 Vercel-এর সাথে repo জোড়া, তাই `main`-এ merge হলেই database আপডেট হয়ে নতুন version live হয়। কোনো command চালাতে হয় না।
 
@@ -1112,5 +1174,6 @@ Vercel-এর সাথে repo জোড়া, তাই `main`-এ merge হ�
 49. Dhaka Tribune, One Skill Retake in Bangladesh: https://www.dhakatribune.com/bangladesh/326390/british-council-ielts-launches-one-skill-retake-in
 50. WebKit, Web Push for Home Screen web apps (iOS 16.4): https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
 51. Vercel Schedules, limits (December 2026-এর পাতা): https://vercel.com/docs/schedules/limits
+52. IDP, Listening score table: https://ielts.idp.com/vietnam/results/scores/listening/en-gb
 
 এই app IELTS, British Council, IDP বা Cambridge-এর সাথে যুক্ত নয় এবং তাদের অনুমোদিত নয়।

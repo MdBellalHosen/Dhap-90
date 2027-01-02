@@ -305,7 +305,7 @@ export function Partner({
         {phase === "answering" && (
           <>
             <div className="flex items-center gap-5">
-              <p className={`text-4xl font-bold tabular-nums ${spent > MOST_SECONDS - 15 ? "text-brick" : ""}`}>{clock(spent)}</p>
+              <p className={`text-4xl font-bold tabular-nums ${spent > MOST_SECONDS - 15 ? "text-wrong" : ""}`}>{clock(spent)}</p>
               <MicLevel value={recorder.level} lang={lang} />
             </div>
             <div className="flex flex-wrap items-center gap-4">
@@ -356,7 +356,7 @@ export function Partner({
 
         {phase === "trouble" && trouble && (
           <div role="alert" className="grid gap-4">
-            <p className="max-w-prose font-semibold text-brick">{pick(lang, TROUBLE[trouble])}</p>
+            <p className="max-w-prose font-semibold text-wrong">{pick(lang, TROUBLE[trouble])}</p>
             <div className="flex flex-wrap items-center gap-4">
               {trouble !== "silent" && (
                 <button type="button" className="button button-main" onClick={() => held.current !== null && void send(held.current)}>
@@ -397,7 +397,7 @@ export function Partner({
                 type="checkbox"
                 checked={listenOnly}
                 onChange={(event) => setListenOnly(event.target.checked)}
-                className="size-5 accent-petrol"
+                className="size-5 accent-brand"
               />
               {pick(lang, { en: "Only listen, as in the exam", bn: "পরীক্ষার মতো শুধু শুনব" })}
             </label>

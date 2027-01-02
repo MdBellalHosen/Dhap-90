@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
 import { AskButton } from "@/features/chat/ask-button";
+import { setCause } from "@/features/mock/actions";
+import { type Cause, CAUSE_NAMES, CAUSES } from "@/features/mock/types";
 import { WordLookup } from "@/features/words/lookup";
 import { type Lang, pick } from "@/lib/i18n";
 
@@ -32,12 +34,14 @@ export function PartReview({
   section,
   items,
   title,
+  attempt,
 }: {
   lang: Lang;
   section: ReviewSection;
   items: ReviewItem[];
   /** Kept with words the learner picks from the text. */
   title: string;
+  attempt: number;
 }) {
   const wrong = items.filter((item) => !item.correct).length;
   const [onlyWrong, setOnlyWrong] = useState(wrong > 0);
@@ -73,7 +77,7 @@ export function PartReview({
               type="checkbox"
               checked={onlyWrong}
               onChange={(event) => setOnlyWrong(event.target.checked)}
-              className="size-4.5 accent-petrol"
+              className="size-4.5 accent-brand"
             />
             {pick(lang, { en: "Show only what went wrong", bn: "শুধু ভুলগুলো দেখান" })}
           </label>
@@ -84,7 +88,7 @@ export function PartReview({
               <span className="text-xl font-bold">{item.number}</span>
               <div className="grid min-w-0 gap-2">
                 <p lang="en">{item.text}</p>
-                <p className={`flex gap-2 font-semibold ${item.correct ? "text-petrol" : "text-brick"}`}>
+                <p className={`flex gap-2 font-semibold ${item.correct ? "text-correct" : "text-wrong"}`}>
                   <Tick right={item.correct} />
                   <span>
                     {item.given ? (
@@ -105,9 +109,17 @@ export function PartReview({
                     <strong lang="en">{item.right}</strong>
                   </p>
                 )}
+                {item.secondRight !== null && !item.correct && (
+                  <p className="text-soft">
+                    {item.secondRight
+                      ? pick(lang, { en: "Right on your second try: you can do this one.", bn: "দ্বিতীয়বারে ঠিক করেছেন: এটা আপনি পারেন।" })
+                      : pick(lang, { en: "Also wrong on your second try: this one has to be learnt.", bn: "দ্বিতীয়বারেও ভুল: এটা শিখতে হবে।" })}
+                  </p>
+                )}
                 <p>
                   <Bi lang={lang} text={item.explain} />
                 </p>
+                {!item.correct && <CauseChoice lang={lang} attempt={attempt} question={item.id} cause={item.cause} />}
                 <div className="flex flex-wrap gap-x-5 gap-y-1">
                   {hasSource && (
                     <button type="button" className="link min-h-9" onClick={() => show(item)}>
@@ -202,6 +214,48 @@ export function PartReview({
         </div>
       )}
     </div>
+  );
+}
+
+/** One tap: why was this mark lost? The report of a mock counts the answers. */
+function CauseChoice({ lang, attempt, question, cause }: { lang: Lang; attempt: number; question: string; cause: Cause | null }) {
+  const [chosen, setChosen] = useState<Cause | "">(cause ?? "");
+  const [failed, setFailed] = useState(false);
+  const [, startTransition] = useTransition();
+  return (
+    <label className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="text-soft">{pick(lang, { en: "Why did you lose it?", bn: "কেন গেল?" })}</span>
+      <select
+        className="field w-auto"
+        value={chosen}
+        onChange={(event) => {
+          const value = event.target.value as Cause | "";
+          const before = chosen;
+          setChosen(value);
+          startTransition(async () => {
+            try {
+              setFailed(false);
+              await setCause({ attempt, question, cause: value || null });
+            } catch {
+              setChosen(before);
+              setFailed(true);
+            }
+          });
+        }}
+      >
+        <option value="">{pick(lang, { en: "Choose", bn: "বাছুন" })}</option>
+        {CAUSES.map((one) => (
+          <option key={one} value={one}>
+            {pick(lang, CAUSE_NAMES[one])}
+          </option>
+        ))}
+      </select>
+      {failed && (
+        <span role="alert" className="text-wrong">
+          {pick(lang, { en: "Not saved", bn: "Save হয়নি" })}
+        </span>
+      )}
+    </label>
   );
 }
 

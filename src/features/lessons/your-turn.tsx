@@ -97,7 +97,7 @@ export function YourTurn({
           {task.checklist.map((item) => (
             <li key={item.en}>
               <label className="flex min-h-11 items-start gap-3 py-1">
-                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-petrol" />
+                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-brand" />
                 <span>
                   <Bi lang={lang} text={item} />
                 </span>
@@ -138,7 +138,7 @@ export function YourTurn({
             : pick(lang, { en: "Finish", bn: "শেষ করুন" })}
         </button>
         {failed && (
-          <p role="alert" className="mt-3 font-semibold text-brick">
+          <p role="alert" className="mt-3 font-semibold text-wrong">
             {pick(lang, {
               en: "It was not saved. Check your connection and press the button again.",
               bn: "Save হয়নি। Internet দেখে বোতামটা আবার চাপুন।",

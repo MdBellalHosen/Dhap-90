@@ -1,3 +1,4 @@
+import type { Cause } from "@/features/mock/types";
 import { addDays, type DateString, formatDate } from "@/lib/dates";
 import { num, type Text } from "@/lib/i18n";
 
@@ -18,6 +19,9 @@ export type ReviewItem = {
   right: string;
   correct: boolean;
   reason: Reason | null;
+  /** Null when there was no second try. */
+  secondRight: boolean | null;
+  cause: Cause | null;
   evidence: string;
   explain: Text;
   /** Only typed answers can be argued about. */
@@ -26,7 +30,7 @@ export type ReviewItem = {
   acceptedByYou: boolean;
 };
 
-type Answer = { questionId: string; value: string; correct: boolean; reason: Reason | null };
+type Answer = { questionId: string; value: string; correct: boolean; reason: Reason | null; secondRight?: boolean | null; cause?: Cause | null };
 
 export function rightAnswer(section: FullSection, number: number): string {
   for (const group of section.groups) {
@@ -64,6 +68,8 @@ export function reviewItems(section: FullSection, answers: Answer[]): ReviewItem
           right: rightAnswer(section, question.number),
           correct: answer.correct,
           reason: answer.reason,
+          secondRight: answer.secondRight ?? null,
+          cause: answer.cause ?? null,
           evidence: question.evidence,
           explain: question.explain,
           written,

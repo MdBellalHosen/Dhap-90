@@ -70,7 +70,7 @@ export function RedoExercise({
       />
       {after === "failed" && (
         <div role="alert" className="mt-4">
-          <p className="font-semibold text-brick">
+          <p className="font-semibold text-wrong">
             {pick(lang, { en: "The result was not saved.", bn: "ফল save হয়নি।" })}
           </p>
           <button type="button" className="button button-plain mt-2" onClick={() => void send(answered!.value, answered!.also)}>

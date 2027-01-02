@@ -27,7 +27,8 @@ export default async function LessonsPage() {
     getPlan(user.id),
   ]);
   const intro = lessons.filter((lesson) => lesson.kind === "intro");
-  const grammar = lessons.filter((lesson) => lesson.kind === "grammar");
+  // Those without a day are in the Grammar section only.
+  const grammar = lessons.filter((lesson) => lesson.kind === "grammar" && lesson.dayNo !== null);
   const skills = lessons.filter((lesson) => lesson.kind === "skill");
   const advanced = lessons.filter((lesson) => lesson.kind === "advanced");
   const own = lessons.filter((lesson) => lesson.kind === "own");
@@ -88,6 +89,11 @@ export default async function LessonsPage() {
             />
           </p>
           <Weeks lang={lang} lessons={grammar} results={results} openWeek={openWeek} />
+          <p className="mt-4">
+            <Link href="/grammar" className="link">
+              {pick(lang, { en: "All grammar by level, with more lessons and a level check", bn: "Level ধরে সব grammar, আরও lesson আর level check" })}
+            </Link>
+          </p>
         </section>
       )}
 
@@ -219,7 +225,7 @@ function List({ lang, lessons, results }: { lang: Lang; lessons: LessonSummary[]
               </span>
             </span>
             {result && (
-              <span className={`flex items-center gap-2 font-semibold ${how === "passed" ? "text-petrol" : "text-brick"}`}>
+              <span className={`flex items-center gap-2 font-semibold ${how === "passed" ? "text-correct" : "text-wrong"}`}>
                 {how === "passed" && <Tick right />}
                 {result.total > 0 && (
                   <span className="tabular-nums">

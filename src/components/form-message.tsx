@@ -14,7 +14,7 @@ export function FormMessage({
   return (
     <p
       role={state.error ? "alert" : "status"}
-      className={state.error ? "font-semibold text-brick" : "font-semibold text-petrol"}
+      className={state.error ? "font-semibold text-wrong" : "font-semibold text-brand"}
     >
       {state.error ? pick(lang, state.error) : state.saved ? pick(lang, saved) : ""}
     </p>

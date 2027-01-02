@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 import { Bi } from "@/components/bi";
-import { getChallenge, getStreak } from "@/features/challenge/queries";
+import { WEEK_GOAL } from "@/features/challenge/challenge";
+import { getChallenge, getWeek } from "@/features/challenge/queries";
 import { QuickPractice } from "@/features/labs/quick-practice";
 import { getResults } from "@/features/results/queries";
 import { requireUser } from "@/lib/auth/session";
@@ -14,10 +15,10 @@ export const metadata: Metadata = { title: "Daily Challenge" };
 export default async function ChallengePage() {
   const user = await requireUser();
   const today = appToday();
-  const [lang, exercises, streak, results] = await Promise.all([
+  const [lang, exercises, week, results] = await Promise.all([
     getLang(),
     getChallenge(user.id),
-    getStreak(user.id),
+    getWeek(user.id),
     getResults(user.id, "challenge"),
   ]);
   const last = results.get(today);
@@ -35,12 +36,9 @@ export default async function ChallengePage() {
         />
       </p>
       <p className="mt-5 text-2xl font-bold">
-        {streak.days === 0
-          ? pick(lang, { en: "Start a row today", bn: "আজ থেকে শুরু করুন" })
-          : pick(lang, {
-              en: `${streak.days} ${streak.days === 1 ? "day" : "days"} in a row`,
-              bn: `টানা ${num("bn", streak.days)} দিন`,
-            })}
+        {week.days === 0
+          ? pick(lang, { en: `Start today. The goal is ${WEEK_GOAL} days in a week`, bn: `আজ শুরু করুন। লক্ষ্য সপ্তাহে ${num("bn", WEEK_GOAL)} দিন` })
+          : pick(lang, { en: `${week.days} of the last 7 days`, bn: `গত ৭ দিনের ${num("bn", week.days)} দিন` })}
       </p>
       {last && (
         <p className="mt-1">

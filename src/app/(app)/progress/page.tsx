@@ -211,10 +211,10 @@ export default async function ProgressPage() {
                 value: pick(lang, { en: `${totals.days} of 90`, bn: `৯০ দিনের ${num("bn", totals.days)}` }),
               },
               {
-                name: { en: "In a row", bn: "পরপর" },
+                name: { en: "In the last 7 days", bn: "গত ৭ দিনে" },
                 value: pick(lang, {
-                  en: totals.streak === 1 ? "1 day" : `${totals.streak} days`,
-                  bn: `${num("bn", totals.streak)} দিন`,
+                  en: totals.week === 1 ? "1 day" : `${totals.week} days`,
+                  bn: `${num("bn", totals.week)} দিন`,
                 }),
               },
               {

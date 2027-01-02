@@ -171,7 +171,7 @@ export function OnceRecording({
         </div>
       )}
       {failed && (
-        <p role="alert" className="mt-3 font-semibold text-brick">
+        <p role="alert" className="mt-3 font-semibold text-wrong">
           {pick(lang, {
             en: "The recording did not load. Check your connection and press the button again.",
             bn: "Recording load হয়নি। Internet দেখে বোতামটা আবার চাপুন।",
@@ -271,7 +271,7 @@ export function PracticeRecording({
         className="slider mt-2"
       />
       {failed && (
-        <p role="alert" className="mt-2 font-semibold text-brick">
+        <p role="alert" className="mt-2 font-semibold text-wrong">
           {pick(lang, {
             en: "The recording did not load. Check your connection, then press Play again.",
             bn: "Recording load হয়নি। Internet দেখে আবার চালান।",

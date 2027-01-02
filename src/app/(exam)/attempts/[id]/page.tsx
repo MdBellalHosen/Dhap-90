@@ -24,10 +24,12 @@ export default async function AttemptPage({ params }: Props) {
   const user = await requireUser();
   const attempt = await getAttempt(user.id, Number((await params).id));
   if (!attempt) notFound();
-  if (attempt.submittedAt) redirect(`/attempts/${attempt.id}/result`);
+  // A paper of a mock leads on to the next one, and a single test to its result.
+  const after = attempt.runId === null ? `/attempts/${attempt.id}/result` : `/mock/run/${attempt.runId}`;
+  if (attempt.submittedAt) redirect(after);
 
   const lang = await getLang();
-  if (attempt.paper === "writing" || attempt.paper === "speaking") return <Work attempt={attempt} lang={lang} />;
+  if (attempt.paper === "writing" || attempt.paper === "speaking") return <Work attempt={attempt} lang={lang} after={after} />;
 
   const sections = await getPaper(getDb(), attempt);
   if (sections.length === 0) notFound();
@@ -40,11 +42,14 @@ export default async function AttemptPage({ params }: Props) {
       title={pick(lang, attempt.title)}
       sections={withoutAnswers(sections)}
       allowed={secondsAllowed(attempt.paper, attempt.mode, sections)}
+      after={after}
+      leave={attempt.runId === null ? "/tests" : after}
     />
   );
 }
 
-async function Work({ attempt, lang }: { attempt: Attempt; lang: Lang }) {
+async function Work({ attempt, lang, after }: { attempt: Attempt; lang: Lang; after: string }) {
+  const leave = attempt.runId === null ? `/${attempt.paper}` : after;
   const list = await getPrompts(getDb(), attempt.prompts ?? []);
   if (list.length === 0) notFound();
   const title = pick(attempt.mode === "test" ? "en" : lang, attempt.kind === "bank" ? list.at(-1)!.title : attempt.title);
@@ -62,6 +67,8 @@ async function Work({ attempt, lang }: { attempt: Attempt; lang: Lang }) {
         title={title}
         tasks={tasks}
         allowed={writingSeconds(attempt.mode, tasks.map((task) => task.part))}
+        after={after}
+        leave={leave}
       />
     );
   }
@@ -76,6 +83,8 @@ async function Work({ attempt, lang }: { attempt: Attempt; lang: Lang }) {
       steps={stepsFor(list, attempt.parts)}
       done={saved.map((row) => row.no)}
       examiner={examinerLines()}
+      after={after}
+      leave={leave}
     />
   );
 }

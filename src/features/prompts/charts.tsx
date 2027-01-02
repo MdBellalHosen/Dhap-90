@@ -291,7 +291,7 @@ function Process({ chart }: { chart: Extract<Chart, { kind: "process" }> }) {
 
 const FILLS: Record<Place["tone"], string> = {
   building: "var(--sheet)",
-  water: "var(--petrol-wash)",
+  water: "var(--brand-wash)",
   green: "var(--grass)",
   road: "var(--line)",
   open: "transparent",
@@ -303,7 +303,7 @@ function Maps({ chart }: { chart: Extract<Chart, { kind: "map" }> }) {
       {chart.plans.map((plan) => (
         <div key={plan.name} className="w-full max-w-lg">
           <p className="mb-1 text-center font-semibold">{plan.name}</p>
-          <svg viewBox="0 0 400 280" role="img" aria-label={describeChart({ ...chart, plans: [plan] })} className="w-full border-2 border-ink bg-mist">
+          <svg viewBox="0 0 400 280" role="img" aria-label={describeChart({ ...chart, plans: [plan] })} className="w-full border-2 border-ink bg-ground">
             {plan.items.map((item, i) => {
               const [x, y, w, h] = item.at.map((n) => n * 4) as [number, number, number, number];
               const tall = h > w * 1.8;

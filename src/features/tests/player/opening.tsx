@@ -12,10 +12,13 @@ import { clearLocal } from "./progress";
 export function Opening({
   id,
   lang,
+  after,
   children,
 }: {
   id: number;
   lang: Lang;
+  /** Where a sitting that is already over leads. */
+  after: string;
   children: (first: ReceivedState) => React.ReactNode;
 }) {
   const router = useRouter();
@@ -34,7 +37,7 @@ export function Opening({
         if (stopped) return;
         if (next.submitted) {
           clearLocal(id);
-          return router.replace(`/attempts/${id}/result`);
+          return router.replace(after);
         }
         setState({ ...next, received: (asked + Date.now()) / 2 });
       } catch {
@@ -44,7 +47,7 @@ export function Opening({
     return () => {
       stopped = true;
     };
-  }, [id, round, router]);
+  }, [id, after, round, router]);
 
   if (state === null) {
     return <p className="p-6">{pick(lang, { en: "Opening the test", bn: "Test খোলা হচ্ছে" })}</p>;

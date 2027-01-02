@@ -47,9 +47,9 @@ describe("study totals", () => {
   const day = (date: string, done: boolean) => ({ date, done, tasks: [task], tasksDone: done ? ["reading"] : [] });
   const plan = [day("2027-01-01", true), day("2027-01-02", false), day("2027-01-03", true), day("2027-01-04", false), day("2027-01-05", false)];
 
-  it("counts the row up to now, and leaves today open", () => {
-    expect(studyTotals(plan, "2027-01-04", false)).toEqual({ days: 2, streak: 1, minutes: 120 });
-    expect(studyTotals(plan, "2027-01-05", true)).toEqual({ days: 2, streak: 0, minutes: 60 });
-    expect(studyTotals([], "2027-01-05", true)).toEqual({ days: 0, streak: 0, minutes: 0 });
+  it("counts the finished days, and those of the last seven", () => {
+    expect(studyTotals(plan, "2027-01-04", false)).toEqual({ days: 2, week: 2, minutes: 120 });
+    expect(studyTotals(plan, "2027-01-05", true)).toEqual({ days: 2, week: 2, minutes: 60 });
+    expect(studyTotals([], "2027-01-05", true)).toEqual({ days: 0, week: 0, minutes: 0 });
   });
 });
