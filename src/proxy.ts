@@ -13,5 +13,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!login|_next/static|_next/image|icon.svg|apple-icon.png|icons/|manifest.webmanifest|robots.txt).*)"],
+  // sw.js and the reminders are asked for by the browser and by Vercel's clock, and neither can sign in.
+  matcher: [
+    "/((?!login|_next/static|_next/image|icon.svg|apple-icon.png|icons/|manifest.webmanifest|robots.txt|sw.js$|api/reminders/run$).*)",
+  ],
 };

@@ -26,6 +26,8 @@ const HOME: [string, string][] = [
   ["/bangla-to-english", "/writing"],
   ["/pronunciation", "/speaking"],
   ["/shadowing", "/speaking"],
+  ["/talk", "/speaking"],
+  ["/report", "/progress"],
 ];
 
 function isInside(path: string, href: string): boolean {

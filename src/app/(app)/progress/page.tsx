@@ -79,6 +79,11 @@ export default async function ProgressPage() {
     <div className="grid max-w-4xl gap-12">
       <div>
         <h1 className="text-4xl font-bold">{pick(lang, { en: "Progress", bn: "অগ্রগতি" })}</h1>
+        <p className="mt-2">
+          <Link href="/report" className="link py-1">
+            {pick(lang, { en: "Report on the last seven days", bn: "শেষ সাত দিনের রিপোর্ট" })}
+          </Link>
+        </p>
         {scores.length === 0 && (
           <div className="mt-3 max-w-prose">
             <p>

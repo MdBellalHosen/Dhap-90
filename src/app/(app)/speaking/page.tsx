@@ -20,6 +20,11 @@ export const metadata: Metadata = { title: "Speaking" };
 
 const HELPERS: { href: string; name: Text; about: Text }[] = [
   {
+    href: "/talk",
+    name: { en: "Talk with the examiner", bn: "Examiner-এর সাথে কথা" },
+    about: { en: "The AI hears your answer and asks on from there.", bn: "AI আপনার উত্তর শুনে সেখান থেকেই পরের প্রশ্ন করে।" },
+  },
+  {
     href: "/pronunciation",
     name: { en: "Pronunciation Lab", bn: "Pronunciation Lab" },
     about: { en: "f and p, v and b, z and j, th, s and sh, and the stress of words.", bn: "f ও p, v ও b, z ও j, th, s ও sh, আর শব্দের stress।" },
@@ -66,6 +71,11 @@ export default async function SpeakingPage() {
         <form action={startInterview} className="mt-5">
           <SubmitButton>{pick(lang, { en: "Start a full interview, 11 to 14 minutes", bn: "পুরো interview শুরু করুন, ১১ থেকে ১৪ মিনিট" })}</SubmitButton>
         </form>
+        <p className="mt-4">
+          <Link href="/talk" className="link py-1">
+            {pick(lang, { en: "Or practise a talk: the AI asks about what you say", bn: "বা কথা চালানো অনুশীলন করুন: আপনি যা বলবেন, AI তা নিয়েই প্রশ্ন করবে" })}
+          </Link>
+        </p>
       </div>
 
       {sittings.length > 0 && (

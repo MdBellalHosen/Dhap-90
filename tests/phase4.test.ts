@@ -31,7 +31,8 @@ const prompt = (id: string) => PROMPTS.find((one) => one.id === id)!;
 describe("the plan and what is in the app", () => {
   it("has all four papers for every test day from Day 14 on", () => {
     const full = { "full-1": 28, "full-2": 56, "full-3": 84, "full-4": 90 } as Record<string, number>;
-    const complete = TESTS.filter((test) => {
+    // Full Tests 5 to 8 are extra: no day of the plan asks for them.
+    const complete = TESTS.filter((test) => !/^full-[5-8]$/.test(test.id)).filter((test) => {
       const count = (skill: string) =>
         test.sections.filter((one) => one.skill === skill).flatMap((one) => one.groups.flatMap((group) => group.questions)).length;
       const [listening, reading] = test.kind === "full" ? [40, 40] : [20, 13];

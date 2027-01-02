@@ -19,6 +19,8 @@ export type UserSettings = {
   hidden?: string[];
   /** Lines of the exam-day list that are ticked, such as "bag/id". */
   ready?: string[];
+  /** When to remind, as hours of the day, earliest first. Missing: the usual times. */
+  remindAt?: number[];
   /** The day of the last backup file. */
   backupOn?: DateString;
   /** Tests whose answers a person has checked. `code` stands for the test as it was on that day. */

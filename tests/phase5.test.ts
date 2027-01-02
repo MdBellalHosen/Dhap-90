@@ -67,9 +67,9 @@ describe("General Training", () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain("full-2/general-28");
   });
-  it("has a version of every full test", () => {
-    const full = TESTS.filter((test) => test.kind === "full");
-    expect(full).toHaveLength(4);
+  it("has a version of every full test in the plan", () => {
+    const full = TESTS.filter((test) => test.kind === "full" && test.general?.sections?.length);
+    expect(full.map((test) => test.id)).toEqual(["full-1", "full-2", "full-3", "full-4"]);
     for (const test of full) {
       expect(test.general?.sections?.flatMap((one) => one.groups.flatMap((group) => group.questions.map((q) => q.number)))).toEqual(
         Array.from({ length: 40 }, (_, i) => i + 1),

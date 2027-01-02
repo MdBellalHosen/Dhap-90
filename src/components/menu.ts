@@ -46,7 +46,7 @@ export const MORE: (MenuItem & { about: Text })[] = [
     href: "/progress",
     text: { en: "Progress", bn: "অগ্রগতি" },
     icon: "M4 19l5-6 4 3 7-10",
-    about: { en: "Your bands, and whether you are ready.", bn: "আপনার band, আর পরীক্ষার জন্য তৈরি কিনা।" },
+    about: { en: "Your bands, your week, and whether you are ready.", bn: "আপনার band, সপ্তাহের রিপোর্ট, আর পরীক্ষার জন্য তৈরি কিনা।" },
   },
   {
     href: "/bands",
@@ -88,7 +88,7 @@ export const MORE: (MenuItem & { about: Text })[] = [
     href: "/settings",
     text: { en: "Settings", bn: "Settings" },
     icon: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
-    about: { en: "Target, exam, backup, colours, sign out.", bn: "লক্ষ্য, পরীক্ষা, backup, রং, sign out।" },
+    about: { en: "Target, exam, reminder, backup, colours, sign out.", bn: "লক্ষ্য, পরীক্ষা, reminder, backup, রং, sign out।" },
   },
 ];
 

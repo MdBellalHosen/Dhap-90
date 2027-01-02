@@ -21,6 +21,7 @@ import {
   recordings,
   studyLessons,
   submissions,
+  talks,
   tests,
   testSections,
   users,
@@ -96,6 +97,7 @@ export const SAVED = {
     table: chatMessages,
     rows: (db: Conn, user: number) => db.select().from(chatMessages).where(eq(chatMessages.userId, user)),
   },
+  talks: { table: talks, rows: (db: Conn, user: number) => db.select().from(talks).where(eq(talks.userId, user)) },
   changeLog: { table: changeLog, rows: (db: Conn, user: number) => db.select().from(changeLog).where(eq(changeLog.userId, user)) },
 } satisfies Record<string, { table: PgTable; rows: (db: Conn, user: number) => PromiseLike<Row[]> }>;
 
