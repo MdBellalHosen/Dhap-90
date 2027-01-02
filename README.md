@@ -2,6 +2,8 @@
 
 ৯০ দিনের IELTS প্রস্তুতির personal web app। IELTS কী তা না জানলেও শুরু করা যায়। শূন্য থেকে advanced, English ও বাংলা দুই ভাষায়, এক জন Admin-এর জন্য, free hosting-এ।
 
+**Live: https://dhap-90.vercel.app** (শুধু Admin login করতে পারেন)
+
 পূর্ণ পরিকল্পনা [PRD.md](./PRD.md)-তে।
 
 ## এখন কী চলে
@@ -167,32 +169,31 @@ Key কাউকে দেখাবেন না, chat-এও লিখবেন
 
 ## Vercel-এ live করা
 
-1. Neon-এ নতুন project খুলে connection string নিন।
-2. নিজের PC-র `.env.local`-এ সেই `DATABASE_URL` বসিয়ে `npm run db:migrate` ও `npm run db:seed` চালান।
-3. Vercel-এ **Add New → Project** থেকে এই repo import করুন।
-4. **Environment Variables**-এ ওপরের প্রথম পাঁচটা মান আর `GEMINI_API_KEY` বসান।
-5. Deploy করুন, তারপর live link-এ login করুন। এভাবে GitHub থেকেই deploy করুন: audio প্রায় 95 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমায় আটকে যেতে পারে।
-6. Vercel-এর **Settings → Functions**-এ function-এর region আর Neon project-এর region কাছাকাছি রাখুন (বাংলাদেশ থেকে দুটোই Singapore ভালো)। দূরে থাকলে page আর score আসতে দেরি হয়।
+নিজের PC-তে কোনো command চালাতে হয় না।
 
-কোনো setting বাদ গেলে login page-ই বলে দেবে কোনটা। Menu-র নাম Vercel বা Neon বদলাতে পারে।
+1. **GitHub:** Vercel-এর GitHub app-কে এই repo দেখার অনুমতি দিন। GitHub → **Settings → Applications → Vercel → Configure → Repository access**।
+2. **Vercel:** **Add New → Project** থেকে এই repo import করে **Deploy** চাপুন। App চালু হবে, আর login page দেখাবে কোন setting বাকি।
+3. **Database:** Vercel-এ project-এর **Storage → Create Database → Neon**। Region **Singapore**, plan **Free**, তারপর এই project-এর সাথে জুড়ুন। `DATABASE_URL` Vercel নিজেই বসায়।
+4. **Login:** live link খুলে নিজের email আর নতুন password দিন, **লাইনগুলো বানান** চাপুন, তারপর copy করুন। Vercel-এর **Settings → Environment Variables**-এ প্রথম **Key** ঘরে paste করে **Save**। Password app-এ জমা থাকে না, লাইনে থাকে শুধু তার hash।
+5. **AI (এখন বা পরে):** একই জায়গায় `GEMINI_API_KEY` বসান।
+6. **Redeploy:** **Deployments**-এ সবার ওপরেরটার **⋯ → Redeploy**। এই সময় table, plan, lesson, শব্দ আর test নিজে থেকে database-এ ঢোকে। এরপর live link-এ login করুন।
 
-### নতুন phase merge করার আগে
+জেনে রাখুন:
 
-App live থাকলে **আগে database আপডেট করুন, তারপর merge করুন।** Merge হলেই Vercel নতুন code চালু করে, আর তখন নতুন table না থাকলে app error দেখাবে। নিজের PC-তে, `.env.local`-এ Neon-এর `DATABASE_URL` রেখে:
+- Setting বদলালে প্রতিবার redeploy লাগে।
+- Function চলে Singapore-এ (`vercel.json`)। Database অন্য region-এ বানালে সেটাও বদলান, নইলে page আসতে দেরি হয়।
+- GitHub থেকেই deploy করুন। Audio প্রায় 95 MB, তাই নিজের PC থেকে `vercel` command দিয়ে পাঠালে free plan-এর 100 MB সীমায় আটকে যেতে পারে।
+- Menu-র নাম Vercel বা Neon বদলাতে পারে।
 
-```bash
-git fetch
-git checkout phase-6-practice
-npm install
-npm run db:migrate
-npm run db:seed
-```
+### নতুন phase merge করার সময়
 
-এরপর GitHub-এ branch-টা merge করুন। এতে পুরোনো version চলতে থাকে, আর command দুটো বারবার চালালেও ক্ষতি নেই: plan, lesson, শব্দ আর test নতুন হয়; আপনার progress, উত্তর, score, recording, review, নিজের শব্দ আর chat-এ বদলানো সবকিছু থেকে যায়।
+শুধু merge করুন। Vercel build-এর শুরুতে `scripts/prepare.ts` database আপডেট করে, তারপর নতুন version চালু হয়। কোথাও ভুল হলে build থেমে যায়, পুরোনো version চলতে থাকে। আপনার progress, উত্তর, score, recording, review, নিজের শব্দ আর chat-এ বদলানো সবকিছু থেকে যায়।
+
+Branch-এর preview build database ছোঁয় না। তাই নতুন table লাগে এমন branch-এর preview-তে error দেখাতে পারে, merge করলে ঠিক হয়।
 
 ### Email বা password বদলানো
 
-1. `npm run admin:hash` আবার চালান।
+1. নিজের PC-তে `npm run admin:hash` চালান। PC-তে code না থাকলে: Vercel থেকে `ADMIN_PASSWORD_HASH` মুছে redeploy করুন, live link-এ আবার লাইন বানানোর পাতা আসবে।
 2. Vercel-এ `ADMIN_EMAIL` বা `ADMIN_PASSWORD_HASH` বদলান।
 3. Redeploy করুন।
 
@@ -209,7 +210,7 @@ npm run db:seed
 
 - **রাখা:** **Settings → Save a backup**। একটা JSON file নামবে: plan, উত্তর, score, essay, ভুল, শব্দ, chat, setting আর নিজের বানানো সবকিছু। মাসে একবার Today পাতা মনে করিয়ে দেয়। File-টা নিজের কাছে রাখুন। এই repo public, তাই এখানে কখনও নয় (`.gitignore`-এ বাদ দেওয়া আছে)।
 - **ফেরানো:** একই জায়গায় **Bring back a backup**-এ file-টা দিন। File-এ কী আছে দেখাবে, এখনকার অবস্থার একটা copy আগে নামাবে, তারপর সব বদলাবে। মাঝে ভুল হলে কিছুই বদলায় না।
-- **নতুন database-এ নিতে:** নতুন Neon project বানিয়ে `db:migrate` আর `db:seed` চালান, Vercel-এ `DATABASE_URL` বদলে redeploy করুন, login করে backup ফেরান।
+- **নতুন database-এ নিতে:** Vercel-এ `DATABASE_URL` বদলে redeploy করুন (table আর lesson নিজে থেকে ঢোকে), তারপর login করে backup ফেরান।
 - **যা থাকে না:** Speaking-এর sound। কী বলেছিলেন সেই লেখা আর score থাকে।
 
 ## Commands
@@ -218,6 +219,7 @@ npm run db:seed
 |---|---|
 | `npm run dev` | নিজের PC-তে চালানো |
 | `npm run build` | Production build |
+| `npm run vercel-build` | Vercel নিজে চালায়: production হলে আগে database আপডেট, তারপর build |
 | `npm test` | Login, plan, marking, band, AI-এর নিয়ম, backup, শব্দ ও content-এর test |
 | `npm run typecheck` | TypeScript-এর ভুল ধরা |
 | `npm run lint` | Code-এর নিয়ম দেখা |
@@ -243,7 +245,7 @@ Dhap-90/
     audio/            recording-এর সময় আর IPA
   drizzle/            database migration
   public/audio/       Listening, examiner আর শব্দের MP3
-  scripts/            migrate, seed, admin-hash, content-check, audio
+  scripts/            prepare (Vercel build-এর শুরুতে), migrate, seed, admin-hash, content-check, audio
   src/
     app/              page আর login
     components/       Band Rail, menu, form
@@ -309,9 +311,10 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 
 | সমস্যা | সমাধান |
 |---|---|
-| "The app is not set up yet" | যে নামগুলো দেখাচ্ছে সেগুলো Vercel-এ ঠিক করে redeploy |
-| "The database did not answer" | `DATABASE_URL` দেখুন। নতুন code merge করার পর হলে `npm run db:migrate` আর `npm run db:seed` চালান |
-| "The lessons are not in the database yet", "The tests are not in the database yet" | `npm run db:seed` চালান |
+| Login page-এ "One last step: set up the app" | যে নামগুলো দেখাচ্ছে সেগুলো Vercel-এ বসিয়ে redeploy |
+| "The database did not answer" | কয়েক সেকেন্ড পর আবার চেষ্টা করুন। না হলে `DATABASE_URL` দেখে redeploy। নিজের PC-তে হলে `npm run db:migrate` |
+| "The lessons are not in the database yet", "The tests are not in the database yet" | Vercel-এ redeploy করুন। নিজের PC-তে হলে `npm run db:seed` |
+| Vercel-এ build থেমে গেছে | Build log-এর শেষ লাইন দেখুন। Database ঘুমিয়ে থাকলে আবার **Redeploy** করলেই হয় |
 | Listening-এ "The browser paused the sound" | **Continue the recording** চাপুন। Page refresh করলে browser শব্দ আটকায় |
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
 | ঠিক উত্তরকে ভুল ধরেছে | **My answer is also right** চাপুন (test-এ Result page-এ, lesson-এ প্রশ্নের নিচে) |
@@ -319,7 +322,7 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় **Key-গুলো পরীক্ষা করুন** চাপলে কারণ দেখাবে। তারপর আবার score চান |
 | "The key was refused" | Key আবার copy করুন, আগে-পরে ফাঁকা জায়গা ছাড়া, Vercel-এ বসিয়ে redeploy |
 | "There is no such model any more" | `GEMINI_MODEL`-এ AI Studio-তে দেখানো নতুন free model-এর নাম বসিয়ে redeploy |
-| "The file could not be read to the end" (backup ফেরানোর সময়) | কিছুই বদলায়নি। File-টা পুরো নেমেছে কিনা দেখুন, আর app নতুন version হলে আগে `npm run db:migrate` চালান |
+| "The file could not be read to the end" (backup ফেরানোর সময়) | কিছুই বদলায়নি। File-টা পুরো নেমেছে কিনা দেখুন, আর file-টা app-এর নতুন version-এর হলে আগে redeploy করুন |
 | Database-এর জায়গা ফুরাচ্ছে | **Speaking** পাতা থেকে পুরোনো sound মুছুন, লেখা আর score থেকে যাবে |
 | "Too many wrong tries" | ৫ বার ভুল হলে ১৫ মিনিট বন্ধ থাকে, অপেক্ষা করুন |
 | প্রথম page খুলতে দেরি | Neon ঘুম থেকে জাগছে, আবার চেষ্টা করুন |

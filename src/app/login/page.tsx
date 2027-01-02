@@ -6,9 +6,11 @@ import { Bi } from "@/components/bi";
 import { LanguageSwitch } from "@/components/language-switch";
 import { DEFAULT_SETTINGS } from "@/features/settings/types";
 import { getUser } from "@/lib/auth/session";
+import { missingSettings } from "@/lib/env";
 import { getLang } from "@/lib/prefs";
 
 import { LoginForm } from "./login-form";
+import { SetUp } from "./set-up";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -17,6 +19,7 @@ export default async function LoginPage() {
   const user = await getUser().catch(() => null);
   if (user) redirect("/");
   const lang = await getLang();
+  const missing = missingSettings();
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center gap-8 px-5 py-10">
@@ -35,7 +38,7 @@ export default async function LoginPage() {
         </p>
       </div>
       <BandRail lang={lang} target={DEFAULT_SETTINGS.targetBand} />
-      <LoginForm lang={lang} />
+      {missing.length > 0 ? <SetUp lang={lang} missing={missing} /> : <LoginForm lang={lang} />}
       <LanguageSwitch lang={lang} />
     </main>
   );

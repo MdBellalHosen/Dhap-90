@@ -6,7 +6,9 @@ import { redirect } from "next/navigation";
 import type { FormState } from "@/features/plan/actions";
 import { login, type LoginResult } from "@/lib/auth/login";
 import { endSession, startSession } from "@/lib/auth/session";
-import { ConfigError } from "@/lib/env";
+import { setUpProblem, settingLines } from "@/lib/auth/set-up";
+import { ConfigError, missingSettings } from "@/lib/env";
+import type { Text } from "@/lib/i18n";
 
 /** The form empties itself after every try, so the email is handed back to it. */
 export type SignInState = FormState & { email: string };
@@ -38,8 +40,8 @@ export async function signIn(_previous: SignInState, form: FormData): Promise<Si
     return {
       email,
       error: {
-        en: "The database did not answer. Try again in a few seconds. If it keeps happening, check DATABASE_URL and run npm run db:migrate.",
-        bn: "Database সাড়া দেয়নি। কয়েক সেকেন্ড পর আবার চেষ্টা করুন। বারবার হলে DATABASE_URL দেখুন আর npm run db:migrate চালান।",
+        en: "The database did not answer. Try again in a few seconds. If it keeps happening, check DATABASE_URL in Vercel, then redeploy.",
+        bn: "Database সাড়া দেয়নি। কয়েক সেকেন্ড পর আবার চেষ্টা করুন। বারবার হলে Vercel-এ DATABASE_URL দেখে redeploy করুন।",
       },
     };
   }
@@ -64,4 +66,22 @@ export async function signIn(_previous: SignInState, form: FormData): Promise<Si
 export async function signOut(): Promise<void> {
   await endSession();
   redirect("/login");
+}
+
+export type SetUpState = { email: string; lines?: string; error?: Text };
+
+/**
+ * Turns an email and a password into the settings for Vercel. Works only while the app has none of its own, and keeps
+ * nothing: the password is not stored or logged, and only its hash goes back.
+ */
+export async function makeSettings(_previous: SetUpState, form: FormData): Promise<SetUpState> {
+  const read = (name: string) => String(form.get(name) ?? "").slice(0, 200);
+  const email = read("email").trim().toLowerCase();
+  const password = read("password");
+  if (!missingSettings().some((name) => name !== "DATABASE_URL")) {
+    return { email, error: { en: "These settings are there already.", bn: "এই setting-গুলো আগেই বসানো আছে।" } };
+  }
+  const error = setUpProblem({ email, password, again: read("again") });
+  if (error) return { email, error };
+  return { email, lines: await settingLines(email, password) };
 }

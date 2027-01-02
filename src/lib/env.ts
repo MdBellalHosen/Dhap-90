@@ -26,3 +26,14 @@ export function authEnv() {
 
   return { email, passwordHash, secret };
 }
+
+/** The settings that still have to be made before anybody can sign in. */
+export function missingSettings(): string[] {
+  try {
+    authEnv();
+    return [];
+  } catch (error) {
+    if (error instanceof ConfigError) return error.names;
+    throw error;
+  }
+}
