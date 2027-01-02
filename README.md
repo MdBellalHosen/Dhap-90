@@ -43,7 +43,7 @@
 
 - কণ্ঠগুলো British আর American। Australia ও New Zealand-এর কণ্ঠ শোনার জায়গা **Free resources**-এ আছে।
 
-**AI-এর অংশ আসল key দিয়ে এখনও পরীক্ষা করা হয়নি।** Code পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা ঠিক উত্তর, ভুল উত্তর, ব্যস্ত থাকা আর বন্ধ থাকা সব অভিনয় করে। আসল AI কত ভালো বিচার করে তা আপনার key বসানোর পরই দেখা যাবে। Key বসিয়ে এই ক্রমে এগোন: **AI ও পরিবর্তন → Key-গুলো পরীক্ষা করুন**, তারপর একটা essay score করান, তারপর **Calibration**।
+**AI-এর score এখনও মেপে দেখা হয়নি।** 2 January 2027-এ আসল key দিয়ে প্রথম চালানোর সময় `gemini-4-hydrogen` উত্তর দেয়নি আর `gemini-3.8-flash` ব্যস্ত ছিল। তাই app এখন চারটা model ব্যবহার করে, আর কেউ আটকালে সাথে সাথে অন্যটাকে জিজ্ঞেস করে। এই নিয়মটা পরীক্ষা হয়েছে একটা নকল AI server দিয়ে, যা আটকে থাকা, ব্যস্ত থাকা আর ভুল উত্তর অভিনয় করে। AI কত ভালো বিচার করে তা জানতে একটা essay score করান, তারপর **AI ও পরিবর্তন → Calibration**।
 
 **Lesson, শব্দ আর প্রশ্ন AI দিয়ে লেখা।** Program দিয়ে মেলানো হয়েছে। সব Full, Weekly, ছোট ও Placement Test-এর ৮০১টা প্রশ্ন AI উত্তর না দেখে আবার সমাধান করেছে: ৭৯৬টা মিলেছে, বাকি ৫টার কথা অস্পষ্ট ছিল, সেগুলো ঠিক করা হয়েছে। কিন্তু যে AI লিখেছে সে-ই মিলিয়েছে, **কোনো শিক্ষক এখনও দেখেননি**। কণ্ঠগুলো computer-এর।
 
@@ -89,7 +89,7 @@
 | Hosting | Vercel Hobby |
 | Listening ও শব্দের audio | Kokoro TTS দিয়ে একবার বানানো MP3, repo-র ভেতরে |
 | উচ্চারণের চিহ্ন (IPA) | eSpeak NG দিয়ে একবার বানানো |
-| AI score ও chat | Gemini (free plan), ব্যস্ত থাকলে Groq, তারপর OpenRouter |
+| AI score ও chat | চারটা free Gemini model, ব্যস্ত থাকলে Groq, তারপর OpenRouter |
 | নিজের speaking recording | Neon database-এ, অন্য কোনো service লাগে না |
 
 ## যা লাগবে
@@ -154,7 +154,7 @@ Browser-এ http://localhost:3000 খুলুন।
 | `GEMINI_API_KEY` | Writing ও Speaking-এর score আর chat-এর জন্য। না দিলে app চলে, শুধু AI বন্ধ থাকে |
 | `GROQ_API_KEY` | ইচ্ছা হলে। Gemini ব্যস্ত থাকলে এটা কাজ করে |
 | `OPENROUTER_API_KEY` | ইচ্ছা হলে। সবার শেষে জিজ্ঞেস করা হয় |
-| `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL` | ইচ্ছা হলে। কোনো model বন্ধ হয়ে গেলে নতুন নাম এখানে, comma দিয়ে একাধিক |
+| `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL` | ইচ্ছা হলে। কোনো model বন্ধ হয়ে গেলে নতুন নাম এখানে, comma দিয়ে একাধিক। যে ক্রমে লিখবেন সেই ক্রমে জিজ্ঞেস করা হবে |
 
 `.env.local` কখনও GitHub-এ দেবেন না। `.gitignore`-এ এটা বাদ দেওয়া আছে।
 
@@ -164,6 +164,8 @@ Browser-এ http://localhost:3000 খুলুন।
 2. Key-টা `.env.local`-এ `GEMINI_API_KEY=`-এর পরে, আর Vercel-এর **Environment Variables**-এ বসান। তারপর redeploy।
 3. App-এ **AI ও পরিবর্তন** খুলে **Key-গুলো পরীক্ষা করুন** চাপুন। প্রতিটা service-কে ছোট একটা প্রশ্ন আর তিন সেকেন্ডের একটা recording পাঠায়, আর কিছু না চললে কেন চলছে না তা সহজ কথায় বলে।
 4. ইচ্ছা হলে [Groq](https://console.groq.com) আর [OpenRouter](https://openrouter.ai) থেকেও একই ভাবে। Groq বাংলাদেশ থেকে চলে কিনা আমরা যাচাই করতে পারিনি।
+
+**App কাকে আগে জিজ্ঞেস করে:** chat-এ সবচেয়ে দ্রুত model (`gemini-3.5-flash-lite`), score-এ সবচেয়ে ভালোটা (`gemini-4-hydrogen`)। একটা ব্যস্ত বললে সাথে সাথে পরেরটা, আর একটা চুপ থাকলে (chat-এ ৬ সেকেন্ড, Writing-এ ১৫ সেকেন্ড) পাশাপাশি আরেকটা। যে আগে ঠিক উত্তর দেয় সেটাই নেওয়া হয়। আটকে থাকা model এক ঘণ্টা সবার শেষে থাকে।
 
 Key কাউকে দেখাবেন না, chat-এও লিখবেন না। **Free plan-এ Google আপনার লেখা আর কথা নিজের product ভালো করতে ব্যবহার করতে পারে**, তাই essay বা speaking-এ ব্যক্তিগত গোপন কথা রাখবেন না।
 
@@ -301,7 +303,7 @@ Dhap-90/
 |---|---|
 | [Vercel Hobby](https://vercel.com/docs/plans/hobby) | মাসে 100 GB transfer, 1M function call |
 | [Neon](https://neon.com/pricing) | Project প্রতি 1 GB, মাসে 100 CU-hour |
-| [Gemini](https://aistudio.google.com) | `gemini-4-hydrogen` ও `gemini-3.8-flash` free plan-এ আছে। দিনে কতবার, সেটা নিজের AI Studio account-এ দেখা যায় |
+| [Gemini](https://aistudio.google.com/docs/pricing) | `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.6-flash` ও `gemini-3.5-flash-lite` free plan-এ আছে, প্রতিটার আলাদা সীমা। দিনে কতবার, সেটা নিজের AI Studio account-এ দেখা যায় |
 | [Groq](https://console.groq.com/docs/rate-limits) | মিনিটে 10, দিনে 100 request |
 | [OpenRouter](https://openrouter.ai/docs/faq) | মিনিটে 20, দিনে 50 request |
 
@@ -319,6 +321,7 @@ Vercel Hobby শুধু **ব্যক্তিগত বা অ-বাণি�
 | পরীক্ষার মাঝে internet গেল | চালিয়ে যান। উত্তর device-এ থাকে, সংযোগ ফিরলে জমা হয় |
 | ঠিক উত্তরকে ভুল ধরেছে | **My answer is also right** চাপুন (test-এ Result page-এ, lesson-এ প্রশ্নের নিচে) |
 | Speaking-এ "The microphone is not available" | Browser-এর address bar থেকে এই site-কে microphone-এর অনুমতি দিন। Lesson-এ অনুমতি ছাড়াও ঘড়ি ধরে বলা যায় |
+| Chat বা score আসতে দেরি | **AI ও পরিবর্তন** পাতায় নিচের table-এ দেখুন কোন model ব্যস্ত বা চুপ। ইচ্ছা হলে একটা free `GROQ_API_KEY` যোগ করুন, তাতে Google ব্যস্ত থাকলেও কাজ চলে |
 | Score আসেনি | লেখা বা recording save আছে। **AI ও পরিবর্তন** পাতায় **Key-গুলো পরীক্ষা করুন** চাপলে কারণ দেখাবে। তারপর আবার score চান |
 | "The key was refused" | Key আবার copy করুন, আগে-পরে ফাঁকা জায়গা ছাড়া, Vercel-এ বসিয়ে redeploy |
 | "There is no such model any more" | `GEMINI_MODEL`-এ AI Studio-তে দেখানো নতুন free model-এর নাম বসিয়ে redeploy |

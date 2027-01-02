@@ -223,10 +223,7 @@ export function ChatPanel({ lang }: { lang: Lang }) {
                     <p className="rounded-xl bg-petrol-wash px-3.5 py-2 whitespace-pre-wrap">{asking}</p>
                   </li>
                   <li className="text-soft">
-                    {pick(lang, {
-                      en: "Thinking. A new lesson or test can take a minute.",
-                      bn: "ভাবছে। নতুন lesson বা test বানাতে এক মিনিট লাগতে পারে।",
-                    })}
+                    <Waiting lang={lang} />
                   </li>
                 </>
               )}
@@ -280,6 +277,21 @@ export function ChatPanel({ lang }: { lang: Lang }) {
       )}
     </>
   );
+}
+
+/** Says what is going on, so that a slow answer does not look like a broken one. */
+function Waiting({ lang }: { lang: Lang }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 7_000);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return slow
+    ? pick(lang, {
+        en: "Still working. If one AI service is slow, the app asks another as well. A new lesson or test takes about a minute.",
+        bn: "এখনও চলছে। একটা AI service ধীর হলে app আরেকটাকেও জিজ্ঞেস করে। নতুন lesson বা test বানাতে প্রায় এক মিনিট লাগে।",
+      })
+    : pick(lang, { en: "Thinking", bn: "ভাবছে" });
 }
 
 const STATES: Record<ShownMessage["actions"][number]["state"], Text> = {

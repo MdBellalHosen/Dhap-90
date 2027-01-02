@@ -10,7 +10,10 @@ export type Ask = {
   turns: Turn[];
   /** JSON Schema of the answer. */
   schema?: object;
+  /** How long the model may think before it answers. Without it the strongest models think for a minute or more. */
+  effort?: Effort;
 };
+export type Effort = "low" | "medium";
 
 export type Answer = { text: string; tokensIn: number; tokensOut: number };
 
@@ -31,8 +34,15 @@ const geminiMime = (mime: string) => {
 
 const isSound = (part: string | Sound): part is Sound => typeof part !== "string";
 
+/** Gemini 2.5 and older have another setting for this. */
+const knowsLevels = (model: string) => !/^gemini-[12][.-]/.test(model);
+
 export function buildRequest(route: Route, ask: Ask, withSchema = true): { url: string; init: RequestInit } {
   if (route.provider === "gemini") {
+    const config = {
+      ...(ask.schema && withSchema ? { responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: ask.schema } } } : {}),
+      ...(ask.effort && knowsLevels(route.model) ? { thinkingConfig: { thinkingLevel: ask.effort } } : {}),
+    };
     return {
       url: `${host("gemini")}/v1beta/models/${route.model}:generateContent`,
       init: {
@@ -48,9 +58,7 @@ export function buildRequest(route: Route, ask: Ask, withSchema = true): { url: 
                 : { text: part },
             ),
           })),
-          ...(ask.schema && withSchema
-            ? { generationConfig: { responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: ask.schema } } } }
-            : {}),
+          ...(Object.keys(config).length > 0 ? { generationConfig: config } : {}),
         }),
       },
     };
@@ -72,6 +80,7 @@ export function buildRequest(route: Route, ask: Ask, withSchema = true): { url: 
         ],
         // The free plan of Groq counts this against its limit for the minute.
         ...(groq ? { max_completion_tokens: 3500 } : {}),
+        ...(groq && ask.effort && route.model.includes("gpt-oss") ? { reasoning_effort: ask.effort } : {}),
         ...(groq && ask.schema && withSchema ? { response_format: { type: "json_object" } } : {}),
       }),
     },

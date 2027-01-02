@@ -7,7 +7,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { getDb } from "@/db";
 import { changeLog } from "@/db/schema";
 import { KeyTest } from "@/features/ai/key-test";
-import { aiRoutes, type Provider } from "@/features/ai/routes";
+import { aiRoutes, type Provider, STOPPED } from "@/features/ai/routes";
 import { getUsage } from "@/features/ai/usage";
 import { undoFromList } from "@/features/chat/server-actions";
 import { RULES } from "@/features/scoring/instructions";
@@ -51,6 +51,8 @@ const LAST: Record<string, Text> = {
   "401": { en: "The key was refused", bn: "Key মানেনি" },
   "403": { en: "The key was refused", bn: "Key মানেনি" },
   "404": { en: "There is no such model any more", bn: "এই নামের model আর নেই" },
+  "503": { en: "Too busy to answer", bn: "ব্যস্ত ছিল, উত্তর দেয়নি" },
+  "499": { en: "Another one was faster", bn: "অন্যটা আগে উত্তর দিয়েছে" },
   "0": { en: "No answer came", bn: "উত্তর আসেনি" },
 };
 
@@ -141,7 +143,7 @@ export default async function AiPage() {
                     <th scope="row" className="py-2 pr-4 font-semibold">{row.model}</th>
                     <td className="py-2 pr-4 text-right tabular-nums">{num(lang, row.today)}</td>
                     <td className="py-2 pr-4 text-right tabular-nums">{num(lang, row.month)}</td>
-                    <td className={`py-2 ${row.last === 200 ? "" : "text-brick"}`}>
+                    <td className={`py-2 ${row.last === 200 || row.last === STOPPED ? "" : "text-brick"}`}>
                       {pick(lang, LAST[String(row.last)] ?? { en: `Error ${row.last}`, bn: `Error ${row.last}` })}
                     </td>
                   </tr>

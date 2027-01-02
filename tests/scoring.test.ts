@@ -115,12 +115,12 @@ describe("keeping the AI honest", () => {
 describe("the AI services", () => {
   const env = { GEMINI_API_KEY: "g", GROQ_API_KEY: "q", OPENROUTER_API_KEY: " " };
   it("asks Gemini first, and leaves out a service without a key", () => {
-    expect(routesFrom(env).map((route) => route.provider)).toEqual(["gemini", "gemini", "groq"]);
+    expect(routesFrom(env).map((route) => route.provider)).toEqual(["gemini", "gemini", "gemini", "gemini", "groq"]);
     expect(routesFrom({})).toEqual([]);
     expect(routesFrom({ GEMINI_API_KEY: "g", GEMINI_MODEL: "one" }).map((route) => route.model)).toEqual(["one"]);
   });
   it("sends the sound to Gemini and keeps the key out of the address", () => {
-    const [gemini, , groq] = routesFrom(env);
+    const [gemini, , , , groq] = routesFrom(env);
     const ask = {
       system: "s",
       turns: [{ role: "user" as const, parts: ["hello", { mime: "audio/mp4;codecs=mp4a", data: Buffer.from("x") }] }],

@@ -4,9 +4,9 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.6 |
+| Version | 2.7 |
 | তারিখ | 2 January 2027 |
-| অবস্থা | ৬টা phase-এরই code তৈরি। দুটো কাজ বাকি, যা Admin-কে করতে হবে: আসল AI key বসিয়ে দেখা (code এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
+| অবস্থা | ৬টা phase-এরই code তৈরি। App live, আসল AI key বসানো। দুটো কাজ বাকি, যা Admin-কে করতে হবে: AI-এর score মেপে দেখা (Calibration), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
 | Live link | https://dhap-90.vercel.app |
@@ -810,7 +810,7 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | Login | নিজস্ব: scrypt hash + signed cookie | Better Auth (2FA চাইলে) |
 | Live করা | Production build-এর শুরুতে database নিজে আপডেট হয় (`scripts/prepare.ts`), preview build database ছোঁয় না | নিজের PC থেকে `db:migrate` ও `db:seed` |
 | প্রথমবার setup | Setting না থাকলে login page-ই email ও password থেকে Vercel-এ বসানোর লাইন বানায়, কিছু জমা রাখে না | `npm run admin:hash` |
-| AI score ও chat | `gemini-4-hydrogen`, ব্যস্ত হলে `gemini-3.8-flash` | Groq `openai/gpt-oss-120b`, তারপর `openrouter/free` |
+| AI score ও chat | Score: `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`। Chat: একই চারটা, `gemini-3.5-flash-lite` সবার আগে | Groq `openai/gpt-oss-120b`, তারপর `openrouter/free` |
 | Speech-to-text | Gemini audio input | Groq `whisper-large-v3` |
 | Listening audio | Kokoro, নিজের PC-তে একবার তৈরি | `gemini-3.8-flash-tts` |
 | Test | Vitest, Playwright | |
@@ -824,7 +824,7 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | Vercel Hobby [24] | 100 GB transfer, 1M function call, 4 CPU-hour / মাস, function সর্বোচ্চ 300 s | একজনের জন্য যথেষ্ট |
 | Vercel function [24] | Request সর্বোচ্চ 4.5 MB, সময় সর্বোচ্চ 300 s | প্রতিটা উত্তরের recording আলাদা পাঠানো হয়, score-এর কাজ 300 s-এর ভেতরে থামে |
 | Neon Free [23] | Project প্রতি 1 GB, মাসে 100 CU-hour | যথেষ্ট, background polling করা যাবে না। একটা পূর্ণ Speaking-এ প্রায় 3 MB লাগার হিসাব (32 kbps); Speaking পাতা থেকে পুরোনো sound মোছা যায়, লেখা ও score থাকে |
-| Gemini [26] | দুটো model-ই free plan-এ আছে। Request limit প্রকাশিত নয় | নিজের AI Studio account-এ দেখতে হবে। বাংলাদেশ Gemini API-র দেশের তালিকায় আছে, বয়স ১৮+ হতে হয় [43] |
+| Gemini [26] | চারটা model-ই free plan-এ আছে। Request limit প্রকাশিত নয় | নিজের AI Studio account-এ দেখতে হবে। বাংলাদেশ Gemini API-র দেশের তালিকায় আছে, বয়স ১৮+ হতে হয় [43] |
 | Groq [27] | `gpt-oss-120b` ও `whisper-large-v3`: মিনিটে 10, দিনে 100 request; লেখায় মিনিটে 8K token | Fallback |
 | OpenRouter [28] | মিনিটে 20, দিনে 50 request | শেষ ভরসা |
 
@@ -837,13 +837,15 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 - Model-এর নাম code-এ নয়, `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL`-এ বদলানো যায়। কোনো model বন্ধ হলে **AI ও পরিবর্তন** পাতায় সেটা দেখায়।
 
 ### 14.3 AI কাজ না করলে
-1. Gemini 429 বা error দিলে একবার retry।
-2. তারপর Groq, তারপর OpenRouter। Audio-র ক্ষেত্রে Whisper transcript, তখন Pronunciation score বাদ।
-3. সব ব্যর্থ হলে উত্তর save থাকে, কারণটা দেখায়, সাথে আবার score চাওয়ার বোতাম।
-4. কোন model score দিয়েছে তা result-এ লেখা থাকে।
-5. Key না বসালেও app চলে: লেখা, বলা, নমুনা উত্তর আর নিজে মেলানোর তালিকা থাকে, শুধু AI-এর score আর chat বন্ধ থাকে।
-6. "ব্যস্ত" আর "মানেনি" আলাদা করে বলে। Key ভুল হলে অপেক্ষা করে লাভ নেই, তাই তখন key পরীক্ষা করতে পাঠায়।
-7. **Key পরীক্ষা (AI ও পরিবর্তন পাতায়):** প্রতিটা service ও model-কে ছোট একটা প্রশ্ন, আর যারা শোনে তাদের তিন সেকেন্ডের একটা recording পাঠায়। কিছু না চললে কারণ আর করণীয় দুই ভাষায়: key ভুল, জায়গা থেকে চলে না, সীমা শেষ, model নেই, privacy setting, টাকা চাইছে, উত্তর আসেনি।
+1. **কেউ চুপ থাকলে app বসে থাকে না।** কেউ error দিলে সাথে সাথে পরেরটা। উত্তর না এলে chat-এ ৬, Writing-এ ১৫, নতুন lesson বা test-এ ২০, Speaking-এ ৩০ সেকেন্ড পরে পাশাপাশি আরেকটা। প্রথম ঠিক উত্তরটা নেওয়া হয়, বাকিগুলো থামে।
+2. ক্রম: চারটা Gemini model, তারপর Groq, তারপর OpenRouter। "High demand" (503) বললে একটু পরে আবার চাওয়া হয়, chat-এ একবার, বাকিতে দুবার। Audio কেউ শুনতে না পারলে Whisper transcript, তখন Pronunciation score বাদ।
+3. চুপ থাকা model এক ঘণ্টা, ব্যস্ত বা সীমা শেষ হওয়া model দশ মিনিট সবার শেষে থাকে।
+4. কতটা ভাববে তা বলে দেওয়া হয়: chat-এ low, বাকিতে medium। না বললে `gemini-4-hydrogen` high ধরে নেয়, আর উত্তর আসতে এক মিনিটের বেশি লাগতে পারে।
+5. সব ব্যর্থ হলে উত্তর save থাকে, কারণটা দেখায়, সাথে আবার score চাওয়ার বোতাম।
+6. কোন model score দিয়েছে তা result-এ লেখা থাকে।
+7. Key না বসালেও app চলে: লেখা, বলা, নমুনা উত্তর আর নিজে মেলানোর তালিকা থাকে, শুধু AI-এর score আর chat বন্ধ থাকে।
+8. "ব্যস্ত" আর "মানেনি" আলাদা করে বলে। Key ভুল হলে অপেক্ষা করে লাভ নেই, তাই তখন key পরীক্ষা করতে পাঠায়।
+9. **Key পরীক্ষা (AI ও পরিবর্তন পাতায়):** প্রতিটা service ও model-কে ছোট একটা প্রশ্ন, আর যারা শোনে তাদের তিন সেকেন্ডের একটা recording পাঠায়। কিছু না চললে কারণ আর করণীয় দুই ভাষায়: key ভুল, জায়গা থেকে চলে না, সীমা শেষ, model নেই, privacy setting, টাকা চাইছে, উত্তর আসেনি।
 
 ### 14.4 Database
 
