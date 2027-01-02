@@ -8,7 +8,8 @@ export function connect() {
   if (!connectionString) throw new Error("DATABASE_URL is not set");
 
   const pool = new Pool({
-    connectionString,
+    // Neon writes "require". The driver already treats it as "verify-full", and warns about it in every new process.
+    connectionString: connectionString.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full"),
     max: 5,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 15_000,

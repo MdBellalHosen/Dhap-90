@@ -28,6 +28,7 @@ const errorsOf = (problems: { level: string; where: string; text: string }[]): s
 export async function writeLesson(input: { topic: string; level: string; count: number; withRule: boolean }): Promise<AuthoredLesson> {
   const { value } = await askJson(
     "author",
+    "author",
     lessonShape,
     {
       system: `${RULES}\n\n${EXERCISES}`,
@@ -73,6 +74,7 @@ const checkMade = (made: AuthoredTest): string | null => {
 
 export async function writeTest(input: { topic: string; level: string; type: TestType }): Promise<AuthoredTest> {
   const { value } = await askJson(
+    "author",
     "author",
     testShape,
     {

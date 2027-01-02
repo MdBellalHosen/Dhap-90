@@ -46,7 +46,7 @@ async function ask(route: Route, task: Probe["task"], question: Ask, fits: (valu
   const result = (finding: Finding, ms: number): Probe => ({ provider: route.provider, model: route.model, task, finding, ms });
 
   let plain = false;
-  let reply = await call(route, buildRequest(route, question, true), read);
+  let reply = await call(route, buildRequest(route, { ...question, effort: "low" }, true), read);
   if (reply.status === 400 && findingOf(reply.status, reply.body) === "other") {
     // The same way out as for a real score: describe the form in words only.
     plain = true;

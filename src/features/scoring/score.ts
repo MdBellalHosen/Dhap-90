@@ -74,8 +74,8 @@ export async function judgeWriting(purpose: string, work: Omit<WritingWork, "wor
     turns: [{ role: "user" as const, parts: [writingQuestion({ ...work, words })] }],
   };
   const { value, provider, model } = await (work.letter
-    ? askJson(purpose, letterShape, ask)
-    : askJson(purpose, writingShape, ask));
+    ? askJson(purpose, "score", letterShape, ask)
+    : askJson(purpose, "score", writingShape, ask));
   const { criteria, limits } = limitWriting(
     WRITING_KEYS.map((key) => toCriterion(key, value[key], work.text)),
     {
@@ -111,7 +111,7 @@ async function judgeSpeaking(list: Recording[]): Promise<{ score: NewScore; tran
   let listenersBusy = false;
   if (sounds.every((sound) => sound !== null)) {
     try {
-      heard = await askJson("speaking", heardShape, {
+      heard = await askJson("speaking", "listen", heardShape, {
         system: speakingInstructions(true),
         turns: [{ role: "user", parts: list.flatMap((one, i) => [answerHead(one), sounds[i]!]) }],
       });
@@ -139,7 +139,7 @@ async function judgeSpeaking(list: Recording[]): Promise<{ score: NewScore; tran
   const spoken = spokenOf(answers);
   const result =
     heard ??
-    (await askJson("speaking", readShape, {
+    (await askJson("speaking", "score", readShape, {
       readOnly: listenersBusy,
       system: speakingInstructions(false),
       turns: [
@@ -216,7 +216,7 @@ async function judgeLesson(row: Submission): Promise<{ score: NewScore; transcri
   let heard = false;
   if (recording?.data) {
     try {
-      result = await askJson("lesson", lessonShape, {
+      result = await askJson("lesson", "score", lessonShape, {
         system: lessonInstructions(level, true),
         turns: [{ role: "user", parts: [head, { mime: recording.mime, data: recording.data }] }],
       });
@@ -227,7 +227,7 @@ async function judgeLesson(row: Submission): Promise<{ score: NewScore; transcri
       text = await transcribe({ mime: recording.mime, data: recording.data });
     }
   }
-  result ??= await askJson("lesson", lessonShape, {
+  result ??= await askJson("lesson", "score", lessonShape, {
     system: lessonInstructions(level, false),
     turns: [{ role: "user", parts: [`${head}\n\n<learner>\n${text.replaceAll("</learner>", "")}\n</learner>`] }],
   });
