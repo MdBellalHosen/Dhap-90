@@ -91,8 +91,8 @@ export default async function TestsPage() {
       {tests.length === 0 && (
         <p>
           {pick(lang, {
-            en: "The tests are not in the database yet. Run npm run db:seed, then open this page again.",
-            bn: "Database-এ এখনও test নেই। npm run db:seed চালান, তারপর এই page আবার খুলুন।",
+            en: "The tests are not in the database yet. Redeploy the app in Vercel, then open this page again. On your own computer, run npm run db:seed.",
+            bn: "Database-এ এখনও test নেই। Vercel-এ redeploy করে এই page আবার খুলুন। নিজের PC-তে হলে npm run db:seed চালান।",
           })}
         </p>
       )}

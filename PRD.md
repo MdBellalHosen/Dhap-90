@@ -4,11 +4,12 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 2.5 |
+| Version | 2.6 |
 | তারিখ | 2 January 2027 |
 | অবস্থা | ৬টা phase-এরই code তৈরি। দুটো কাজ বাকি, যা Admin-কে করতে হবে: আসল AI key বসিয়ে দেখা (code এখনও শুধু নকল AI server দিয়ে পরীক্ষা করা), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
 | Role | শুধু Admin (একটা account) |
 | Hosting | Vercel Hobby (free) |
+| Live link | https://dhap-90.vercel.app |
 | মাসিক খরচ | $0, যতক্ষণ free limit-এর ভেতরে এবং ব্যক্তিগত ব্যবহারে থাকে |
 | নাম | Dhap 90 |
 
@@ -807,6 +808,8 @@ Overall   4 --+-- 5 --+-- 6 ==+== 7 --+-- 8 --+-- 9
 | Listening-এর audio file | Repo-র `public/audio/`, login ছাড়া খোলে না | Vercel Blob, file অনেক হলে |
 | Speaking-এর recording | Neon-এর `recordings` table, যাতে আর কোনো service না লাগে | Vercel Blob, জায়গা ফুরালে |
 | Login | নিজস্ব: scrypt hash + signed cookie | Better Auth (2FA চাইলে) |
+| Live করা | Production build-এর শুরুতে database নিজে আপডেট হয় (`scripts/prepare.ts`), preview build database ছোঁয় না | নিজের PC থেকে `db:migrate` ও `db:seed` |
+| প্রথমবার setup | Setting না থাকলে login page-ই email ও password থেকে Vercel-এ বসানোর লাইন বানায়, কিছু জমা রাখে না | `npm run admin:hash` |
 | AI score ও chat | `gemini-4-hydrogen`, ব্যস্ত হলে `gemini-3.8-flash` | Groq `openai/gpt-oss-120b`, তারপর `openrouter/free` |
 | Speech-to-text | Gemini audio input | Groq `whisper-large-v3` |
 | Listening audio | Kokoro, নিজের PC-তে একবার তৈরি | `gemini-3.8-flash-tts` |
@@ -993,7 +996,7 @@ Weekly Test 1 ইচ্ছে করেই আসল পরীক্ষার �
 | 5. পূর্ণতা (তৈরি) | বাকি ৫টা section, Content Manager, GT mode, Express ও Mini mock, home screen install, backup, সপ্তাহ ৯-১১-এর Listening ও Reading, Full Mock 2, 3, 4 | সব ৩০টা section চালু, backup থেকে data ফেরে, চারটা Full Mock দেওয়া যায় |
 | 6. মজবুত করা (তৈরি) | ২৪টা নতুন Listening ও Reading drill, AI key পরীক্ষা, শিক্ষকের যাচাইয়ের sheet, test-গুলো নতুন করে মেলানো | প্রতিটা প্রশ্নের ধরনে অন্তত দুটো drill, ভুল key-র কারণ app নিজে বলে, যেকোনো test কাগজে যাচাই করানো যায় |
 
-প্রতিটা phase-এ deploy হবে, তাই শুরু থেকেই ব্যবহার করা যাবে।
+Vercel-এর সাথে repo জোড়া, তাই `main`-এ merge হলেই database আপডেট হয়ে নতুন version live হয়। কোনো command চালাতে হয় না।
 
 **এরপর যা করা ভালো, এই ক্রমে:**
 1. আসল AI key বসিয়ে **Key-গুলো পরীক্ষা করুন** চাপা, একটা essay আর একটা Speaking score করানো, তারপর Calibration।
