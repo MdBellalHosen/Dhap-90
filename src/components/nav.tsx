@@ -5,32 +5,9 @@ import { usePathname } from "next/navigation";
 
 import { type Lang, num, pick } from "@/lib/i18n";
 
+import { HOME } from "./back";
 import { GROUPS, type MenuItem, PLACES, TABS } from "./menu";
 import { Mark } from "./weave";
-
-/** Pages that belong to another place in the menu. */
-const HOME: [string, string][] = [
-  ["/attempts/", "/mock"],
-  ["/review", "/"],
-  ["/challenge", "/"],
-  ["/dictation", "/listening"],
-  ["/numbers", "/listening"],
-  ["/speed-reading", "/reading"],
-  ["/collocations", "/words"],
-  ["/common-mistakes", "/grammar"],
-  ["/typing", "/practice"],
-  ["/essays", "/writing"],
-  ["/letters", "/writing"],
-  ["/chart-lab", "/writing"],
-  ["/ideas", "/writing"],
-  ["/models", "/writing"],
-  ["/paraphrase", "/writing"],
-  ["/bangla-to-english", "/writing"],
-  ["/pronunciation", "/speaking"],
-  ["/shadowing", "/speaking"],
-  ["/talk", "/speaking"],
-  ["/report", "/progress"],
-];
 
 const SKILLS = GROUPS.find((group) => group.key === "skills")!.items.filter((item) => item.href !== "/words");
 

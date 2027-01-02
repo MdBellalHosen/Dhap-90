@@ -4,7 +4,7 @@
 
 | বিষয় | মান |
 |---|---|
-| Version | 3.0 |
+| Version | 3.1 |
 | তারিখ | 2 January 2027 |
 | অবস্থা | ৮টা phase-এরই code তৈরি। App live, আসল AI key বসানো। দুটো কাজ বাকি, যা Admin-কে করতে হবে: AI-এর score মেপে দেখা (Calibration), আর একজন শিক্ষকের হাতে content যাচাই (অংশ 15)। দুটোর জন্যই app-এ এখন আলাদা বোতাম আছে |
 | Role | শুধু Admin (একটা account) |
@@ -843,6 +843,7 @@ Phase 8-এ দ্বিতীয় চেনা চিহ্ন যোগ হ�
 ### Layout
 - Home মানে **Today**। প্রথমেই আজকের কাজ, পরিসংখ্যান নয়।
 - বাম পাশে menu, ভাগ করা: দিন (Today, Plan), Skills (Listening, Reading, Writing, Speaking, Grammar, Words), Tests (Mock Test, All tests, Mistakes), Study, You, Help, App। Phone-এ নিচে পাঁচটা tab: Today, Skills, Words, Mock, More।
+- **ফিরুন (Back):** phone ও tablet-এ ওপরে সবসময় একটা button, কারণ home screen থেকে খোলা app-এ browser-এর bar থাকে না। যে পাতা থেকে এসেছেন সেখানেই নেয়, যেখানে ছিলেন সেই জায়গায়। শেষ হওয়া test, দ্বিতীয় চেষ্টা আর mock-এর শুরুর পাতা বাদ দিয়ে যায়, যাতে কিছু ভুলে দুবার শুরু না হয়। আগে কিছু খোলা না থাকলে এক ধাপ ওপরের পাতায়। Test চলার সময় এর বদলে **Exit**।
 - Phone আগে: 320 pixel থেকে সব পাতা পাশে না সরিয়ে দেখা যায়, আঙুলের জন্য প্রশ্নের নম্বর 44 pixel, test-এ নম্বরের সারি আর Submit আলাদা লাইনে।
 - Today-র প্রতিটা কাজে সরাসরি link: lesson, শব্দ, review বা drill। একটা শেষ হলে বোতাম পরেরটায় নিয়ে যায়।
 - সব কিছু বাম দিকে align। একই মাপের card-এর সারি নয়; কাজগুলো একটা তালিকা, যার উচ্চতা সময়ের অনুপাতে।

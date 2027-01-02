@@ -87,7 +87,7 @@ export function Find({ lang, id, paragraphs, cues: fresh, back }: { lang: Lang; 
 
   return (
     <div ref={box} className="scroll-mt-4">
-      <div className="sticky top-0 z-5 -mx-4 mb-4 border-b border-line bg-ground px-4 pt-3 pb-3 md:mx-0 md:px-0">
+      <div className="sticky top-(--bar) z-5 -mx-4 mb-4 border-b border-line bg-ground px-4 pt-3 pb-3 md:mx-0 md:px-0">
         <Steps lang={lang} at={at} marks={marks.map((one) => one.right)} total={cues.length} />
         <div className="flex items-center justify-between gap-4">
           <p className="text-2xl font-bold" lang="en" role="status">
