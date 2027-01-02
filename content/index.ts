@@ -32,7 +32,7 @@ function weekly(no: number, writing: string, speaking: string, sections: Test["s
   return {
     id: `weekly-${no}`,
     kind: "weekly",
-    title: { en: `Weekly Test ${no}`, bn: `Weekly Test ${no}` },
+    title: { en: `Weekly Test ${no}`, bn: `সাপ্তাহিক Test ${no}` },
     sections,
     writing: [writing],
     speaking: [speaking],

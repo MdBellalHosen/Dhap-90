@@ -77,19 +77,19 @@ export function KeyTest({ lang }: { lang: Lang }) {
         <ul className="mt-3 divide-y divide-line border-y border-line">
           {together(probes).map((group) => {
             const [{ provider, finding }] = group;
-            const seconds = Math.max(0.1, Math.round(Math.max(...group.map((probe) => probe.ms)) / 100) / 10);
+            const seconds = Math.max(0.1, Math.max(...group.map((probe) => probe.ms)) / 1000);
             const tasks = [...new Set(group.map((probe) => probe.task))].map((task) => pick(lang, TASKS[task]));
             return (
               <li key={`${provider} ${finding}`} className="py-3">
                 <p>
                   <strong>{NAMES[provider]}</strong>{" "}
                   <span className="text-soft">
-                    {[...new Set(group.map((probe) => probe.model))].join(", ")}: {tasks.join(pick(lang, { en: " and ", bn: " আর " }))}
+                    {[...new Set(group.map((probe) => probe.model))].join(", ")}: {tasks.join(", ")}
                   </span>
                 </p>
                 <p className={works(finding) ? "text-petrol" : "max-w-prose text-brick"}>
                   {works(finding) ? (
-                    pick(lang, { en: `${SAYS.ok.en}, ${seconds} seconds`, bn: `${SAYS.ok.bn}, ${num("bn", seconds)} সেকেন্ড` })
+                    pick(lang, { en: `${SAYS.ok.en}, ${seconds.toFixed(1)} seconds`, bn: `${SAYS.ok.bn}, ${num("bn", Number(seconds.toFixed(1)))} সেকেন্ড` })
                   ) : (
                     <Bi lang={lang} text={SAYS[finding]} second="block text-[0.9em]" />
                   )}

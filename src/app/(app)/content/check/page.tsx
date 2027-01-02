@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Check the answers" };
 
 const KINDS: { kind: TestSummary["kind"]; name: Text }[] = [
   { kind: "full", name: { en: "Full tests", bn: "Full Test" } },
-  { kind: "weekly", name: { en: "Weekly tests", bn: "Weekly Test" } },
+  { kind: "weekly", name: { en: "Weekly tests", bn: "সাপ্তাহিক test" } },
   { kind: "short", name: { en: "Short tests", bn: "ছোট test" } },
   { kind: "placement", name: { en: "Placement Test", bn: "Placement Test" } },
   { kind: "drill", name: { en: "Drills", bn: "Drill" } },

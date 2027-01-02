@@ -19,6 +19,7 @@ export function partName(section: FullSection): string {
 
 export function SheetSection({ section }: { section: FullSection }) {
   const script = section.script?.flatMap((item) => (item.kind === "line" ? [item] : []));
+  const alone = new Set(script?.map((line) => line.speaker)).size === 1;
   return (
     <section lang="en" className="mt-10 print:mt-6">
       <h2 className="border-b-2 border-ink pb-1 text-2xl font-bold print:text-xl">{partName(section)}</h2>
@@ -32,7 +33,14 @@ export function SheetSection({ section }: { section: FullSection }) {
           ))}
         </div>
       )}
-      {script && (
+      {script && alone && (
+        <div className="mt-4 grid max-w-prose gap-2 print:max-w-none">
+          {script.map((line, i) => (
+            <p key={i}>{line.en}</p>
+          ))}
+        </div>
+      )}
+      {script && !alone && (
         <dl className="mt-4 grid max-w-prose grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 print:max-w-none">
           {script.map((line, i) => (
             <Fragment key={i}>
@@ -119,7 +127,7 @@ function Blank({ layout }: { layout: Layout }) {
       ));
     case "table":
       return (
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto" tabIndex={0} role="group" aria-label="Table to complete">
           <table className="text-left">
             {layout.head && (
               <thead>
