@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Bi } from "@/components/bi";
 import { SubmitButton } from "@/components/submit-button";
 import { getDb } from "@/db";
+import { getCodes } from "@/features/checking/queries";
+import { countChecked } from "@/features/checking/state";
 import { getPrompts } from "@/features/prompts/queries";
 import { StartWork } from "@/features/prompts/start";
 import { bandRange } from "@/features/scoring/feedback-view";
@@ -61,12 +63,14 @@ function noteOf(test: TestSummary, exam: Exam): Text {
 
 export default async function TestsPage() {
   const user = await requireUser();
-  const [lang, tests, finished, unfinished] = await Promise.all([
+  const [lang, tests, finished, unfinished, codes] = await Promise.all([
     getLang(),
     getTests(),
     getFinished(user.id),
     getUnfinished(user.id),
+    getCodes(),
   ]);
+  const checked = countChecked(user.settings.checked, codes, tests.map((test) => test.id));
   const placement = tests.find((test) => test.kind === "placement");
   const weekly = tests.filter((test) => test.kind === "weekly");
   const full = tests.filter((test) => test.kind === "full");
@@ -247,11 +251,22 @@ export default async function TestsPage() {
           <Bi
             lang={lang}
             text={{
-              en: "They are new, and come from no book. AI wrote them and a program checked them, but no teacher has read them yet. The voices are made by a computer. If an answer looks wrong to you, trust the passage. For a measure of your level, take the official practice tests too.",
-              bn: "এগুলো নতুন লেখা, কোনো বই থেকে নেওয়া নয়। AI লিখেছে, program মিলিয়ে দেখেছে, কিন্তু কোনো শিক্ষক এখনও পড়ে দেখেননি। কণ্ঠগুলো computer-এর তৈরি। কোনো উত্তর ভুল মনে হলে passage-কেই ঠিক ধরুন। নিজের মান যাচাই করতে অফিসিয়াল practice test-ও দিন।",
+              en: `They are new, and come from no book. AI wrote them and a program checked them. ${
+                checked === 0
+                  ? "No teacher has read them yet."
+                  : `A person has checked the answers of ${checked} of the ${tests.length} tests and drills.`
+              } The voices are made by a computer. If an answer looks wrong to you, trust the passage. For a measure of your level, take the official practice tests too.`,
+              bn: `এগুলো নতুন লেখা, কোনো বই থেকে নেওয়া নয়। AI লিখেছে, program মিলিয়ে দেখেছে। ${
+                checked === 0
+                  ? "কোনো শিক্ষক এখনও পড়ে দেখেননি।"
+                  : `${num("bn", tests.length)}টা test ও drill-এর মধ্যে ${num("bn", checked)}টার উত্তর একজন মানুষ মিলিয়ে দেখেছেন।`
+              } কণ্ঠগুলো computer-এর তৈরি। কোনো উত্তর ভুল মনে হলে passage-কেই ঠিক ধরুন। নিজের মান যাচাই করতে অফিসিয়াল practice test-ও দিন।`,
             }}
           />
         </p>
+        <Link href="/content/check" className="link mt-2 inline-block">
+          {pick(lang, { en: "Have them checked", bn: "কাউকে দিয়ে মিলিয়ে নিন" })}
+        </Link>
       </section>
     </div>
   );

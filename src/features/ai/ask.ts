@@ -9,9 +9,12 @@ import { parseJson, schemaFor } from "./json";
 import { type Answer, type Ask, buildRequest, buildTranscription, readAnswer, type Sound } from "./request";
 import { aiRoutes, type Provider, type Route } from "./routes";
 
-/** no_key: nothing is set up. busy: every free plan is used up or slow. broken: answers came, but none could be used. */
+/**
+ * no_key: nothing is set up. busy: a free plan is used up or slow. refused: every service said no, mostly because
+ * of a wrong key. broken: answers came, but none could be used.
+ */
 export class AiError extends Error {
-  constructor(readonly reason: "no_key" | "busy" | "broken") {
+  constructor(readonly reason: "no_key" | "busy" | "refused" | "broken") {
     super(`AI: ${reason}`);
   }
 }
@@ -22,7 +25,8 @@ const RETRY_AFTER = 2_500;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function note(route: Pick<Route, "provider" | "model">, purpose: string, status: number, from: number, answer?: Answer) {
+/** Counts one call, for the table on the page "AI and changes". */
+export async function note(route: Pick<Route, "provider" | "model">, purpose: string, status: number, from: number, answer?: Answer) {
   await getDb()
     .insert(aiCalls)
     .values({
@@ -80,6 +84,7 @@ export async function askJson<S extends z.ZodType>(
   const schema = schemaFor(shape);
   const system = `${ask.system}\n\nAnswer with one JSON object and nothing else. It must fit this JSON Schema:\n${JSON.stringify(schema)}`;
   let answered = false;
+  let busy = false;
 
   for (const [i, route] of routes.entries()) {
     let turns = ask.turns;
@@ -97,7 +102,10 @@ export async function askJson<S extends z.ZodType>(
         await wait(RETRY_AFTER);
         continue;
       }
-      if (!answer) break;
+      if (!answer) {
+        busy ||= isPassing(status);
+        break;
+      }
 
       answered = true;
       const found = shape.safeParse(parseJson(answer.text));
@@ -113,7 +121,7 @@ export async function askJson<S extends z.ZodType>(
       ];
     }
   }
-  throw new AiError(answered ? "broken" : "busy");
+  throw new AiError(answered ? "broken" : busy ? "busy" : "refused");
 }
 
 /** Words from a recording, when no service that listens is free. */
@@ -129,10 +137,11 @@ export async function transcribe(sound: Sound): Promise<string> {
       const response = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
       await note(route, "transcribe", response.status, from);
       if (response.ok) return ((await response.json()) as { text?: string }).text?.trim() ?? "";
-      if (!isPassing(response.status)) break;
+      if (!isPassing(response.status)) throw new AiError("refused");
       // Ten recordings a minute are free: wait for the next place.
       pause = Math.min(30, Number(response.headers.get("retry-after")) || 5) * 1000;
-    } catch {
+    } catch (error) {
+      if (error instanceof AiError) throw error;
       await note(route, "transcribe", 0, from);
     }
     await wait(pause);

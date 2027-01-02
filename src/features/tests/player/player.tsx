@@ -14,7 +14,8 @@ import type { Mode, Paper } from "../types";
 import { CloseButton, DisplayMenu, ExitMenu, HandIn, keepSize, Menu, readSize, TimeLeft } from "./chrome";
 import { Opening } from "./opening";
 import { Passage } from "./passage";
-import { rangeOf, QuestionGroupView } from "./question-group";
+import { QuestionGroupView } from "./question-group";
+import { rangeOf } from "./range";
 import {
   OnceRecording,
   PracticeRecording,

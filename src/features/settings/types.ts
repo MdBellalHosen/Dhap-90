@@ -21,6 +21,8 @@ export type UserSettings = {
   ready?: string[];
   /** The day of the last backup file. */
   backupOn?: DateString;
+  /** Tests whose answers a person has checked. `code` stands for the test as it was on that day. */
+  checked?: Record<string, { by: string; on: DateString; code: string }>;
 };
 
 export const examOf = (settings: Partial<UserSettings>): Exam => settings.exam ?? "academic";

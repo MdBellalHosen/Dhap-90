@@ -10,6 +10,7 @@ import { splitGaps } from "../gaps";
 import type { Responses } from "../marking";
 import type { PlayerGroup } from "../queries";
 import type { Layout, Option } from "../types";
+import { rangeOf } from "./range";
 
 type Props = {
   group: PlayerGroup;
@@ -34,13 +35,6 @@ const TRUTH = {
 } as const;
 
 const LETTERED = new Set(["matching", "map", "match_info", "headings", "features", "endings"]);
-
-export function rangeOf(numbers: number[]): string {
-  const first = numbers[0];
-  const last = numbers.at(-1);
-  if (numbers.length === 1) return `Question ${first}`;
-  return `Questions ${first}${numbers.length === 2 ? " and " : " to "}${last}`;
-}
 
 export function QuestionGroupView({ group, responses, onAnswer, onFocus, lang }: Props) {
   const numbers = group.questions.map((question) => question.number);
