@@ -36,7 +36,7 @@ It was unreliable: it became rusty and had a habit of {9} open
 Hooks were replaced by metal {10}
 Each one fits into the next like a {11}
 # Later success
-In the 1930s advertisements said that the zip would help {12} to dress alone
+In the 1930s advertisements said that the zip would teach children to {12} themselves
 The company YKK produces even its own thread, machines and {13}
 `,
       `
@@ -45,7 +45,7 @@ The company YKK produces even its own thread, machines and {13}
 9 | bursting | it had an unpleasant habit of bursting open without warning | To burst open is to open suddenly, by force. | Burst open মানে চাপে হঠাৎ খুলে যাওয়া।
 10 | teeth | he put rows of small metal teeth | One tooth, many teeth. | একটা tooth, অনেক teeth।
 11 | spoon | every tooth fitted into the next like one spoon into another | Each has a hollow and a bump. | প্রতিটায় গর্ত আর উঁচু অংশ।
-12 | children | the zip was advertised for children's clothes | "The little ones" are the children. | "The little ones" মানে বাচ্চারা।
+12 | dress | it would teach the little ones to dress themselves | The little ones are the children. | The little ones মানে ছোট ছেলেমেয়েরা।
 13 | brass | It makes its own brass, its own thread and its own machines | The notes name the other two, so only the metal is left. | বাকি দুটো note-এ আছে, তাই বাকি থাকে শুধু ধাতুটা।
 `,
     ),
